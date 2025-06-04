@@ -14,7 +14,7 @@ Route::post('/login', [LoginController::class, 'login'])->name('login.post');
 Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
 Route::get('/register', [RegisterController::class, 'index'])->name('register');
 
-Route::middleware(['auth', 'is_admin'])->group(function () {
+Route::middleware(['web','auth', 'is_admin'])->group(function () {
     Route::get('/admin/dashboard', [DashboardController::class, 'index']);
 });
 
