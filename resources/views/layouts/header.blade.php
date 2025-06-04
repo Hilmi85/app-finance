@@ -32,7 +32,7 @@
         </form>
     </div>
 
-    <!-- KANAN: Menu lainnya -->
+    <!-- KANAN: Menu lainnya -->z
     <div class="flex items-center space-x-6 ml-auto">
         <button aria-label="Change language" class="text-[#475569] hover:text-[#1E293B]">
             <img alt="Flag of USA" class="w-5 h-5 rounded-sm" src="https://flagcdn.com/us.svg" />

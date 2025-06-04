@@ -1,12 +1,12 @@
 <?php
-namespace App\Http\Controllers\Pages;
+namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Http\Controllers\Pages\Request;
+use Illuminate\Http\Controllers\Admin\Request;
 
 class DashboardController extends Controller
 {
     public function index() {
-        return view('pages.dashboard');
+        return view('admin.dashboard');
     }
 }
