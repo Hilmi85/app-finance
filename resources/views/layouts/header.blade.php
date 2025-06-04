@@ -1,13 +1,8 @@
-<header class="w-full fixed top-0 left-0 z-40 h-16 bg-white shadow-sm flex items-center justify-between px-6 md:px-8">
-    <!-- KIRI: Tombol menu toggle (khusus mobile) -->
-    <div class="flex items-center md:hidden">
-        <button aria-label="Open menu" class="text-[#475569] hover:text-[#1E293B]">
-            <i class="fas fa-bars text-xl"></i>
-        </button>
-    </div>
+{{-- NAVBAR --}}
+<header id="topNav" class="w-full fixed top-0 left-0 z-40 h-16 bg-white shadow-sm flex items-center justify-between px-6 md:px-8 transition-all duration-300 ease-in-out ml-64">
 
     <!-- TENGAH: Sidebar toggle + search -->
-    <div class="flex items-center flex-1 justify-start ml-60 max-w-md">
+    <div class="flex items-center flex-1 justify-start max-w-md">
         <!-- TOMBOL TOGGLE SIDEBAR -->
         <button id="sidebarToggle" class="text-gray-600 hover:text-black focus:outline-none md:mr-4">
             <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none"
@@ -32,8 +27,8 @@
         </form>
     </div>
 
-    <!-- KANAN: Menu lainnya -->z
-    <div class="flex items-center space-x-6 ml-auto">
+    <!-- KANAN: Menu lainnya -->
+    <div name="" class="flex items-center space-x-6 ml-auto mr-60">
         <button aria-label="Change language" class="text-[#475569] hover:text-[#1E293B]">
             <img alt="Flag of USA" class="w-5 h-5 rounded-sm" src="https://flagcdn.com/us.svg" />
         </button>
@@ -47,7 +42,7 @@
             <span class="absolute top-0 right-0 block w-2 h-2 rounded-full bg-[#EF4444]"></span>
         </button>
 
-        <button aria-label="User profile" class="rounded-full overflow-hidden w-8 h-8">
+        <button aria-label="User profile" class="rounded-full overflow-hidden w-12 h-8">
             <img
                 alt="User profile picture"
                 class="w-full h-full object-cover"
@@ -55,4 +50,5 @@
             />
         </button>
     </div>
+
 </header>

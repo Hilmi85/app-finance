@@ -11,48 +11,101 @@
         body {
             font-family: 'Inter', sans-serif;
         }
+        html, body {
+            overflow-x: hidden;
+        }
+
+        .scrollbar-hide::-webkit-scrollbar {
+        display: none;
+        }
+        .scrollbar-hide {
+        -ms-overflow-style: none; /* IE and Edge */
+        scrollbar-width: none; /* Firefox */
+        }
+
+
+        /* SIDEBAR */
+         #sidebar.collapsed {
+            width: 64px !important; /* hanya ikon */
+        }
+
+        #sidebar.collapsed .sidebar-label {
+            display: none;
+        }
+
+    #sidebar {
+        transition: width 0.3s ease;
+    }
+
+    #sidebar.collapsed .sidebar-label {
+        display: none;
+    }
+
+    #mainContent {
+        transition: margin-left 0.3s ease;
+    }
+
+    #mainContent.shrink {
+        margin-left: 64px !important;
+    }
+
+    /* Menyesuaikan posisi search bar dan toggle */
+    #topNav {
+        transition: margin-left 0.3s ease;
+    }
+
+    #topNav.shrink {
+        margin-left: 64px !important;
+    }
+
     </style>
 </head>
 <body class="bg-[#F9FAFC] text-[#1E293B]">
 
     {{-- Header/Navbar di atas --}}
     @include('layouts.header')
-z
-    <div class="flex">
-        {{-- Sidebar kiri --}}
-        @include('layouts.navbar')
 
-        {{-- Konten dashboard --}}
-        <div id="mainContent" class="flex-1 ml-64 transition-all duration-300 ease-in-out overflow-y-auto h-screen">
-            @yield('content')
-        </div>
-    </div>
+    <div class="flex pt-16">
+    @include('layouts.navbar') <!-- Sidebar -->
+
+    <main id="mainContent" class="flex-1 transition-all duration-300 ease-in-out ml-64 px-4">
+        @yield('content')
+    </main>
+</div>
 
     {{-- Sidebar toggle logic --}}
     <script>
-        document.addEventListener('DOMContentLoaded', () => {
-        const sidebar = document.getElementById("sidebar");
-        const toggleBtn = document.getElementById("toggleSidebar");
-        const toggleIcon = document.getElementById("toggleIcon");
-        const labels = document.querySelectorAll(".sidebar-label");
+        document.addEventListener("DOMContentLoaded", function () {
+            const sidebarToggle = document.getElementById("sidebarToggle");
+            const sidebar = document.getElementById("sidebar");
+            const mainContent = document.getElementById("mainContent");
+            const topNav = document.getElementById("topNav");
 
-        toggleBtn.addEventListener("click", () => {
-            sidebar.classList.toggle("w-64");
-            sidebar.classList.toggle("w-20");
+            function toggleSidebar() {
+                sidebar.classList.toggle("collapsed");
 
-            labels.forEach(label => {
-                label.classList.toggle("hidden");
-            });
+                if (sidebar.classList.contains("collapsed")) {
+                    mainContent.classList.remove("ml-64");
+                    mainContent.classList.add("ml-16");
 
-            toggleIcon.classList.toggle("fa-angle-left");
-            toggleIcon.classList.toggle("fa-angle-right");
+                    topNav.classList.remove("ml-64");
+                    topNav.classList.add("shrink");
+                } else {
+                    mainContent.classList.remove("ml-16");
+                    mainContent.classList.add("ml-64");
+
+                    topNav.classList.remove("shrink");
+                    topNav.classList.add("ml-64");
+                }
+            }
+
+            sidebarToggle?.addEventListener("click", toggleSidebar);
+            document.getElementById("mobileMenuBtn")?.addEventListener("click", toggleSidebar);
         });
-    });
-
-
-
 
     </script>
-
 </body>
+
+<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
 </html>
