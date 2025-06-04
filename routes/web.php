@@ -1,16 +1,21 @@
 <?php
-
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Staff\StaffController;
 
 Route::get('/', function () {
     return view('welcome');
 });
 
-Route::get('/login', [LoginController::class, 'index']);
-Route::get('/register', action: [RegisterController::class, 'index']);
+Route::get('/login', [LoginController::class, 'index'])->name('login');
+Route::get('/register', [RegisterController::class, 'index'])->name('register');
 
-Route::get('/admin/dashboard', [DashboardController::class, 'index']);
-Route::get('/staff/dashboard', [\App\Http\Controllers\Staff\StaffController::class, 'index']);
+Route::middleware(['auth', 'is_admin'])->group(function () {
+    Route::get('/admin/dashboard', [DashboardController::class, 'index']);
+});
+
+Route::middleware(['auth', 'is_staff'])->group(function () {
+    Route::get('/staff/dashboard', [StaffController::class, 'index']);
+});
