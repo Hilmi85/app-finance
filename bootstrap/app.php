@@ -14,9 +14,15 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware) {
         $middleware->alias([
+            'auth' => \App\Http\Middleware\Authenticate::class,
             'is_admin' => IsAdmin::class,
             'is_staff' => IsStaff::class,
         ]);
+        // $middleware->append([
+        //     'auth' => \App\Http\Middleware\Authenticate::class,
+        //     'is_admin' => IsAdmin::class,
+        //     'is_staff' => IsStaff::class,
+        // ]);
     })
     ->withExceptions(function (Exceptions $exceptions) {
         //

@@ -151,14 +151,13 @@
             <h2><i class="fas fa-university"></i> Finance App</h2>
             <p>Please sign in to your account</p>
         </div>
-
-        <form method="POST" action="">
+        <form method="POST" action="{{ route('login.post') }}">
             @csrf
 
             <div class="mb-3">
-                <label for="username"><i class="fas fa-user"></i> Username</label>
-                <input type="text" class="form-control @error('username') is-invalid @enderror" id="username" name="username" value="{{ old('username') }}" placeholder="Enter your username" required autofocus />
-                @error('username')
+                <label for="email"><i class="fas fa-envelope"></i> Email</label>
+                <input type="email" class="form-control @error('email') is-invalid @enderror" id="email" name="email" value="{{ old('email') }}" placeholder="Enter your email" required autofocus />
+                @error('email')
                     <div class="form-error">{{ $message }}</div>
                 @enderror
             </div>
@@ -177,23 +176,8 @@
             </div>
 
             <button type="submit" class="btn btn-primary w-100">
-                <i class="fas fa-sign-in-alt me-1"></i> Login
+                 Login
             </button>
-
-            <div class="text-center mt-4">
-                <a href="#" class="text-decoration-none">
-                    <i class="fas fa-key me-1"></i> Forgot your password?
-                </a>
-            </div>
-
-            <hr class="my-4" />
-
-            <div class="text-center">
-                <span class="text-muted">Don't have an account?</span>
-                <a href="/register" class="fw-semibold text-decoration-none ms-1">
-                    Create Account
-                </a>
-            </div>
         </form>
     </div>
 
