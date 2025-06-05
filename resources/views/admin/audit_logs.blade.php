@@ -19,7 +19,6 @@
                 </tr>
             </thead>
             <tbody>
-                {{-- Contoh data statis --}}
                 <tr>
                     <td class="border-t px-4 py-2">1</td>
                     <td class="border-t px-4 py-2">Admin User</td>
