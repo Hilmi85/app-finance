@@ -48,4 +48,9 @@ public function getAuthIdentifierName()
     return 'email';
 }
 
+public function role()
+{
+    return $this->belongsTo(Role::class); // atau Role::class, 'role_id', 'id' jika nama kolomnya custom
+}
+
 }

@@ -14,6 +14,7 @@ use App\Http\Controllers\Admin\JournalController;
 use App\Http\Controllers\Admin\SettingsController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
+use App\Http\Controllers\Staff\StaffController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -67,4 +68,8 @@ Route::middleware(['web', 'auth', 'is_admin'])->group(function () {
     Route::get('/admin/journals/entries', [JournalController::class, 'entries'])->name('journals.entries');
 
     Route::get('/admin/settings', [SettingsController::class, 'index'])->name('settings');
+});
+
+Route::middleware(['web', 'auth', 'is_staff'])->group(function () {
+    Route::get('/staff/dashboard', [StaffController::class, 'index'])->name('roles.index');
 });

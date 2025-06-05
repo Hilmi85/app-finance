@@ -146,9 +146,6 @@
   </div>
 </section>
 
-
-
-
   {{-- Exchange Rate --}}
   <section class="md:col-span-2 bg-white rounded-lg p-4 shadow-sm select-none flex flex-col max-h-[440px] overflow-y-auto">
     <h3 class="font-semibold text-sm text-[#1E293B] mb-4">Exchange Rate</h3>
