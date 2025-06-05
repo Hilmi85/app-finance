@@ -89,6 +89,22 @@
                     @endif
                 </div>
             </div>
+            
+            <div class="mt-4">
+                <p class="text-sm text-gray-600 mb-1">Status: 
+                    @if ($user->status == 'is_active')
+                        <span class="text-green-600 font-semibold">Aktif</span>
+                    @elseif ($user->status == 'is_active')
+                        <span class="text-yellow-600 font-semibold">Tidak Aktif</span>
+                    @else
+                        <span class="text-red-600 font-semibold">Tidak Diketahui</span>
+                    @endif
+                </p>
+                <p class="text-sm text-gray-600">Dibuat pada: {{ $user->created_at->format('d M Y H:i') }}</p>
+                <p class="text-sm text-gray-600">Terakhir diperbarui: {{ $user->updated_at->format('d M Y H:i') }}</p>
+            </div>
+
+            <div class="border border-gray-400 mt-2"></div>
 
             <div class="mt-4 flex justify-between items-center">
                 <a href="{{ route('users.edit', $user->id) }}" class="text-blue-600 hover:text-blue-800 transition" title="Edit User">
