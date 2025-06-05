@@ -1,0 +1,18 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+
+class Account extends Model
+{
+    protected $fillable = [
+        'code',
+        'name',
+        'type',
+        'parent_id',
+        'is_active',
+    ];
+
+    // Jika ada relasi, bisa tambahkan juga ...
+}

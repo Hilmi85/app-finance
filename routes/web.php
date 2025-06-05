@@ -36,7 +36,6 @@ Route::middleware(['web', 'auth', 'is_admin'])->group(function () {
     Route::get('/admin/users/{user}/edit', [UserController::class, 'edit'])->name('users.edit');
     Route::put('/admin/users/{user}', [UserController::class, 'update'])->name('users.update');
     Route::get('/admin/users/download', [UserController::class, 'download'])->name('users.download');
-    
     Route::post('/admin/users/reset-status', [UserController::class, 'resetStatus'])->name('users.resetStatus');
 
     Route::get('/admin/transactions', [TransactionController::class, 'index'])->name('transactions.index');
@@ -44,6 +43,14 @@ Route::middleware(['web', 'auth', 'is_admin'])->group(function () {
     Route::get('/admin/budgets', [BudgetController::class, 'index'])->name('budgets.index');
 
     Route::get('/admin/products', [ProductController::class, 'index'])->name('products.index');
+    Route::get('/admin/products/create', [ProductController::class, 'create'])->name('products.create');
+    Route::post('products/upload', [ProductController::class, 'upload'])->name('products.upload');
+    Route::get('/admin/products/{id}', [ProductController::class, 'show'])->name('products.show');
+    Route::post('/admin/products', [ProductController::class, 'store'])->name('products.store');
+    Route::get('/admin/products/{id}/edit', [ProductController::class, 'edit'])->name('products.edit');
+    Route::put('/admin/products/{id}', [ProductController::class, 'update'])->name('products.update');
+    Route::delete('/admin/products/{id}', [ProductController::class, 'destroy'])->name('products.destroy');
+
 
     Route::get('/admin/users', [UserController::class, 'index'])->name('users.index');
 

@@ -6,7 +6,14 @@
 <link href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css" rel="stylesheet">
 
 <div class="container mx-auto mt-10 px-4">
-    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6">
+    <nav class="text-sm text-gray-500 mb-1" aria-label="Breadcrumb">
+        <ol class="list-reset flex">
+        <li><a href="{{ route('dashboard') }}" class="hover:underline hover:text-gray-700">Dashboard</a></li>
+        <li><span class="mx-2">/</span></li>
+        <li class="text-gray-900 font-semibold">User</li>
+        </ol>
+    </nav>
+    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6 mt-10">
         <form action="{{ route('users.index') }}" method="GET" class="flex gap-2 flex-wrap">
             <input 
                 type="text" 
