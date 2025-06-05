@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Roles')
+@section('title', 'Users')
 
 @section('content')
 <head>
@@ -103,7 +103,7 @@
                                 </a>
                             </td>
                             <td class="border border-gray-300 text-center px-3 py-2 align-middle">
-                                <form action="{{ route('roles.destroy', $user->id) }}" method="POST" onsubmit="return confirm('Yakin hapus user {{ $user->name }}?')" class="inline-block">
+                                <form action="{{ route('users.destroy', $user->id) }}" method="POST" onsubmit="return confirm('Yakin hapus user {{ $user->name }}?')" class="inline-block">
                                     @csrf
                                     @method('DELETE')
                                     <button type="submit" class="inline-flex items-center justify-center w-8 h-8 text-red-600 hover:text-red-800 rounded-md hover:bg-red-100" aria-label="Hapus User">

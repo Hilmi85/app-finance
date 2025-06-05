@@ -12,8 +12,16 @@ class UserController extends Controller
 {
     public function index()
     {
-        // Nanti bisa ditambahkan $users = User::all();
-        return view('admin.users');
+        $data_user = User::all();
+        return view('admin.data_user.user', compact('data_user'));
+    }
+
+    public function destroy($id)
+    {
+        $role = User::findOrFail($id);
+        $role->delete();
+
+        return redirect()->back()->with('success', 'User berhasil dihapus.');
     }
 
     public function create()
