@@ -106,98 +106,178 @@
             document.getElementById("mobileMenuBtn")?.addEventListener("click", toggleSidebar);
         });
 
+        //DIAGRAM REPORT
         const ctx = document.getElementById('reportChart').getContext('2d');
-  new Chart(ctx, {
-    type: 'bar',
-    data: {
-      labels: ['Week 1', 'Week 2', 'Week 3', 'Week 4'],
-      datasets: [{
-        label: 'Revenue (USD)',
-        data: [1200, 1900, 3000, 2500],
-        backgroundColor: ['#60A5FA', '#60A5FA', '#60A5FA', '#60A5FA'],
-        borderRadius: 2,
-        borderSkipped: false
-      }]
-    },
-    options: {
-      responsive: true,
-      maintainAspectRatio: false,
-      layout: {
-        padding: {
-          top: 10,
-          bottom: 10,
-          left: 0,
-          right: 0
-        }
-      },
-      plugins: {
-        legend: {
-          display: false
+    new Chart(ctx, {
+        type: 'bar',
+        data: {
+        labels: ['Week 1', 'Week 2', 'Week 3', 'Week 4'],
+        datasets: [{
+            label: 'Revenue (USD)',
+            data: [1200, 1900, 3000, 2500],
+            backgroundColor: ['#60A5FA', '#60A5FA', '#60A5FA', '#60A5FA'],
+            borderRadius: 2,
+            borderSkipped: false
+        }]
         },
-        tooltip: {
-          backgroundColor: '#1E293B',
-          titleFont: { size: 10 },
-          bodyFont: { size: 10 },
-          padding: 6
-        }
-      },
-      scales: {
-        y: {
-          beginAtZero: true,
-          ticks: {
-            color: '#94A3B8',
-            font: {
-              size: 10
+        options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        layout: {
+            padding: {
+            top: 10,
+            bottom: 10,
+            left: 0,
+            right: 0
             }
-          },
-          grid: {
-            color: '#E2E8F0'
-          }
         },
-        x: {
-          ticks: {
-            color: '#94A3B8',
-            font: {
-              size: 10
-            }
-          },
-          grid: {
+        plugins: {
+            legend: {
             display: false
-          }
-        }
-      }
-    }
-  });
-
-
-  const ctxCashflow = document.getElementById('cashflowChart').getContext('2d');
-  new Chart(ctxCashflow, {
-    type: 'doughnut',
-    data: {
-      labels: ['Income', 'Expense', 'Other'],
-      datasets: [{
-        data: [76, 23, 1],
-        backgroundColor: ['#10B981', '#F97316', '#94A3B8'],
-        borderWidth: 1
-      }]
-    },
-    options: {
-      responsive: true,
-      cutout: '60%',
-      plugins: {
-        legend: {
-          display: false
-        },
-        tooltip: {
-          callbacks: {
-            label: function(context) {
-              return `${context.label}: ${context.parsed}%`;
+            },
+            tooltip: {
+            backgroundColor: '#1E293B',
+            titleFont: { size: 10 },
+            bodyFont: { size: 10 },
+            padding: 6
             }
-          }
+        },
+        scales: {
+            y: {
+            beginAtZero: true,
+            ticks: {
+                color: '#94A3B8',
+                font: {
+                size: 10
+                }
+            },
+            grid: {
+                color: '#E2E8F0'
+            }
+            },
+            x: {
+            ticks: {
+                color: '#94A3B8',
+                font: {
+                size: 10
+                }
+            },
+            grid: {
+                display: false
+            }
+            }
         }
-      }
-    }
-  });
+        }
+    });
+
+    // Dropdown toggle and selection logic
+    const dropdownBtn = document.getElementById('dropdownBtn');
+    const dropdownMenu = document.getElementById('dropdownMenu');
+    const selectedOption = document.getElementById('selectedOption');
+
+    dropdownBtn.addEventListener('click', () => {
+        const expanded = dropdownBtn.getAttribute('aria-expanded') === 'true';
+        dropdownBtn.setAttribute('aria-expanded', !expanded);
+        if (expanded) {
+        dropdownMenu.classList.add('opacity-0', 'pointer-events-none');
+        dropdownMenu.classList.remove('opacity-100');
+        } else {
+        dropdownMenu.classList.remove('opacity-0', 'pointer-events-none');
+        dropdownMenu.classList.add('opacity-100');
+        }
+    });
+
+    // Close dropdown if clicked outside
+    document.addEventListener('click', (e) => {
+        if (!dropdownBtn.contains(e.target) && !dropdownMenu.contains(e.target)) {
+        dropdownBtn.setAttribute('aria-expanded', false);
+        dropdownMenu.classList.add('opacity-0', 'pointer-events-none');
+        dropdownMenu.classList.remove('opacity-100');
+        }
+    });
+
+    // Handle option selection
+    dropdownMenu.querySelectorAll('button').forEach(btn => {
+        btn.addEventListener('click', () => {
+        selectedOption.textContent = btn.getAttribute('data-value');
+        dropdownBtn.setAttribute('aria-expanded', false);
+        dropdownMenu.classList.add('opacity-0', 'pointer-events-none');
+        dropdownMenu.classList.remove('opacity-100');
+
+        // TODO: Trigger data refresh or chart update here based on selected option
+        console.log('Selected:', btn.getAttribute('data-value'));
+        });
+    });
+
+    //DIAGRAM DONAT
+    const ctxCashflow = document.getElementById('cashflowChart').getContext('2d');
+    new Chart(ctxCashflow, {
+        type: 'doughnut',
+        data: {
+        labels: ['Income', 'Expense', 'Other'],
+        datasets: [{
+            data: [76, 23, 1],
+            backgroundColor: ['#10B981', '#F97316', '#94A3B8'],
+            borderWidth: 1
+        }]
+        },
+        options: {
+        responsive: true,
+        cutout: '60%',
+        plugins: {
+            legend: {
+            display: false
+            },
+            tooltip: {
+            callbacks: {
+                label: function(context) {
+                return `${context.label}: ${context.parsed}%`;
+                }
+            }
+            }
+        }
+        }
+    });
+
+    // Dropdown toggle and selection logic for Cash Flow
+    const cashflowDropdownBtn = document.getElementById('cashflowDropdownBtn');
+    const cashflowDropdownMenu = document.getElementById('cashflowDropdownMenu');
+    const cashflowSelectedOption = document.getElementById('cashflowSelectedOption');
+
+    cashflowDropdownBtn.addEventListener('click', () => {
+        const expanded = cashflowDropdownBtn.getAttribute('aria-expanded') === 'true';
+        cashflowDropdownBtn.setAttribute('aria-expanded', !expanded);
+        if (expanded) {
+        cashflowDropdownMenu.classList.add('opacity-0', 'pointer-events-none');
+        cashflowDropdownMenu.classList.remove('opacity-100');
+        } else {
+        cashflowDropdownMenu.classList.remove('opacity-0', 'pointer-events-none');
+        cashflowDropdownMenu.classList.add('opacity-100');
+        }
+    });
+
+    // Close dropdown if clicked outside
+    document.addEventListener('click', (e) => {
+        if (!cashflowDropdownBtn.contains(e.target) && !cashflowDropdownMenu.contains(e.target)) {
+        cashflowDropdownBtn.setAttribute('aria-expanded', false);
+        cashflowDropdownMenu.classList.add('opacity-0', 'pointer-events-none');
+        cashflowDropdownMenu.classList.remove('opacity-100');
+        }
+    });
+
+    // Handle option selection
+    cashflowDropdownMenu.querySelectorAll('button').forEach(btn => {
+        btn.addEventListener('click', () => {
+        cashflowSelectedOption.textContent = btn.getAttribute('data-value');
+        cashflowDropdownBtn.setAttribute('aria-expanded', false);
+        cashflowDropdownMenu.classList.add('opacity-0', 'pointer-events-none');
+        cashflowDropdownMenu.classList.remove('opacity-100');
+
+        // TODO: Trigger chart data update based on selected option
+        console.log('Cashflow selected:', btn.getAttribute('data-value'));
+        });
+    });
+
 
     </script>
 </body>
