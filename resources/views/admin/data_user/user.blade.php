@@ -6,139 +6,110 @@
 <head>
     <link href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css" rel="stylesheet">
 </head>
+
 <div class="container mx-auto mt-10 px-4">
-    <div class="flex flex-col w-full">
-        <div class="flex justify-between items-center mb-4 flex-wrap gap-2">
-            <div class="flex items-center gap-3 flex-wrap">
-                <span class="text-lg font-semibold">Daftar User</span>
+    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6">
+        <form action="{{ route('users.index') }}" method="GET" class="flex gap-2 flex-wrap">
+            <input 
+                type="text" 
+                name="search" 
+                value="{{ request('search') }}" 
+                placeholder="Cari nama atau email..."
+                class="px-4 py-2 w-full md:w-auto rounded border-gray-300 shadow-sm focus:ring-black focus:border-black"
+            >
+            <button 
+                type="submit" 
+                class="inline-flex items-center px-4 py-2 bg-black text-white rounded hover:bg-white hover:text-black shadow"
+            >
+                <i class="ti ti-search mr-2"></i> Cari
+            </button>
+        </form>
 
-                <a href="{{ route('users.create') }}" class="inline-flex items-center px-3 py-1.5 bg-green-600 text-white text-sm rounded hover:bg-green-700">
-                    <i class="ti ti-plus mr-1"></i> Tambah User
-                </a>
-
-                <a href="#" class="inline-flex items-center px-3 py-1.5 bg-green-600 text-white text-sm rounded hover:bg-green-700">
-                    <i class="ti ti-pencil mr-1"></i> Edit Semua User
-                </a>
-
-                <form action="#" method="POST" onsubmit="return confirm('Reset semua status user?')" class="inline">
-                    @csrf
-                    <button type="submit" class="inline-flex items-center px-3 py-1.5 bg-green-600 text-white text-sm rounded hover:bg-green-700">
-                        <i class="ti ti-refresh-alert mr-2"></i> Reset Status
-                    </button>
-                </form>
-
-                <a href="#" class="inline-flex items-center px-3 py-1.5 bg-green-600 text-white text-sm rounded hover:bg-green-700">
-                    <i class="ti ti-download mr-1"></i> Unduh Data User
-                </a>
-            </div>
-
-            <div class="w-full sm:w-auto mt-3 sm:mt-0">
-                @if (session('success'))
-                    <div class="bg-blue-200 text-blue-800 px-4 py-2 rounded mb-2" role="alert">
-                        {{ session('success') }}
-                    </div>
-                @endif
-                @if (session('error'))
-                    <div class="bg-red-200 text-red-800 px-4 py-2 rounded mb-2" role="alert">
-                        {{ session('error') }}
-                    </div>
-                @endif
-            </div>
-        </div>
-
-        <script>
-            setTimeout(() => {
-                document.querySelectorAll('.alert, .bg-blue-200, .bg-red-200').forEach(el => el.style.display = "none");
-            }, 5000);
-        </script>
-
-        <div class="overflow-x-auto">
-            <table id="daftar_user" class="min-w-full border border-gray-300 text-sm">
-                <thead class="bg-gray-100">
-                    <tr>
-                        <th class="border border-gray-300 text-center px-3 py-2 w-10">No</th>
-                        <th class="border border-gray-300 text-center px-3 py-2">Name</th>
-                        <th class="border border-gray-300 text-center px-3 py-2">Email</th>
-                        <th class="border border-gray-300 text-center px-3 py-2 w-12">Admin</th>
-                        <th class="border border-gray-300 text-center px-3 py-2 w-12">Staff</th>
-                        <th class="border border-gray-300 text-center px-3 py-2 w-20">Role</th>
-                        <th class="border border-gray-300 text-center px-3 py-2 w-12">Edit</th>
-                        <th class="border border-gray-300 text-center px-3 py-2 w-12">Delete</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @php $no = 1; @endphp
-                    @foreach ($data_user as $user)
-                        <tr class="hover:bg-gray-50">
-                            <td class="border border-gray-300 text-center px-3 py-2 align-middle">{{ $no++ }}</td>
-                            <td class="border border-gray-300 px-3 py-2 align-middle">{{ $user->name }}</td>
-                            <td class="border border-gray-300 px-3 py-2 align-middle">{{ $user->email }}</td>
-                            <td class="border border-gray-300 text-center px-3 py-2 align-middle">
-                                @if ($user->role_id == 1)
-                                    <span class="text-green-600 font-bold">&#10003;</span>
-                                @else
-                                    <span class="text-red-600 font-bold">&#10007;</span>
-                                @endif
-                            </td>
-                            <td class="border border-gray-300 text-center px-3 py-2 align-middle">
-                                @if ($user->role_id == 2)
-                                    <span class="text-green-600 font-bold">&#10003;</span>
-                                @else
-                                    <span class="text-red-600 font-bold">&#10007;</span>
-                                @endif
-                            </td>
-                            <td class="border border-gray-300 text-center px-3 py-2 align-middle">
-                                @if ($user->role_id == 1)
-                                    <span class="inline-block px-2 py-0.5 bg-green-600 text-white rounded text-xs font-semibold">Admin</span>
-                                @elseif ($user->role_id == 2)
-                                    <span class="inline-block px-2 py-0.5 bg-sky-500 text-white rounded text-xs font-semibold">Staff</span>
-                                @else
-                                    <span class="inline-block px-2 py-0.5 bg-gray-400 text-white rounded text-xs font-semibold">Unknown</span>
-                                @endif
-                            </td>
-
-                            <td class="border border-gray-300 text-center px-3 py-2 align-middle">
-                                <a href="#" class="inline-flex items-center justify-center w-8 h-8 text-blue-600 hover:text-blue-800 rounded-md hover:bg-blue-100" aria-label="Edit User">
-                                    <i class="ti ti-pencil text-lg"></i>
-                                </a>
-                            </td>
-                            <td class="border border-gray-300 text-center px-3 py-2 align-middle">
-                                <form action="{{ route('users.destroy', $user->id) }}" method="POST" onsubmit="return confirm('Yakin hapus user {{ $user->name }}?')" class="inline-block">
-                                    @csrf
-                                    @method('DELETE')
-                                    <button type="submit" class="inline-flex items-center justify-center w-8 h-8 text-red-600 hover:text-red-800 rounded-md hover:bg-red-100" aria-label="Hapus User">
-                                        <i class="ti ti-trash text-lg"></i>
-                                    </button>
-                                </form>
-                            </td>
-                        </tr>
-                    @endforeach
-                </tbody>
-            </table>
+        <div class="flex gap-2 flex-wrap">
+            <a href="{{ route('users.create') }}" class="inline-flex items-center px-4 py-2 bg-black text-white rounded hover:bg-white hover:text-black shadow">
+                <i class="ti ti-plus mr-2"></i> Tambah User
+            </a>
+            <a href="#" class="inline-flex items-center px-4 py-2 bg-black text-white rounded hover:bg-white hover:text-black shadow">
+                <i class="ti ti-pencil mr-2"></i> Edit Semua User
+            </a>
+            <form action="#" method="POST" onsubmit="return confirm('Reset semua status user?')" class="inline">
+                @csrf
+                <button type="submit" class="inline-flex items-center px-4 py-2 bg-red-700 text-white rounded hover:bg-white hover:text-red-700 shadow">
+                    <i class="ti ti-refresh-alert mr-2"></i> Reset Status
+                </button>
+            </form>
+            <a href="#" class="inline-flex items-center px-4 py-2 bg-black text-white rounded hover:bg-white hover:text-black shadow">
+                <i class="ti ti-download mr-2"></i> Unduh Data User
+            </a>
         </div>
     </div>
-</div>
 
-@push('script')
-<script>
-    $('#daftar_user').DataTable({
-        responsive: true,
-        scrollY: "640px",
-        scrollX: true,
-        autoWidth: false,
-        pageLength: 50,
-        lengthMenu: [[50, 100], [50, 100]],
-        columns: [
-            { width: '6px' },
-            null,
-            null,
-            { width: '6px' },
-            { width: '6px' },
-            { width: '10px' },
-            { width: '4px' },
-            { width: '4px' },
-        ]
-    });
-</script>
-@endpush
+    @if(request('search'))
+        <div class="text-sm text-gray-600 mb-2">
+            Menampilkan hasil untuk: <strong>{{ request('search') }}</strong>
+        </div>
+    @endif
+
+    @if (session('success'))
+        <div class="bg-blue-100 text-blue-800 px-4 py-2 rounded mb-4" role="alert">
+            {{ session('success') }}
+        </div>
+    @endif
+    @if (session('error'))
+        <div class="bg-red-100 text-red-800 px-4 py-2 rounded mb-4" role="alert">
+            {{ session('error') }}
+        </div>
+    @endif
+
+    <script>
+        setTimeout(() => {
+            document.querySelectorAll('[role="alert"]').forEach(el => el.style.display = "none");
+        }, 5000);
+    </script>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 mt-6">
+        @forelse ($data_user as $user)
+        <div class="bg-white rounded-lg shadow p-5 flex flex-col justify-between">
+            <div>
+                <h2 class="text-lg font-semibold text-gray-800 mb-1">{{ $user->name }}</h2>
+                <p class="text-sm text-gray-600 mb-2 truncate">{{ $user->email }}</p>
+                <div class="flex items-center gap-2 text-sm">
+                    @if ($user->role_id == 1)
+                        <span class="inline-flex items-center gap-1 px-3 py-0.5 bg-green-600 text-white rounded text-xs font-semibold">
+                            <i class="ti ti-shield-check"></i> Admin
+                        </span>
+                    @elseif ($user->role_id == 2)
+                        <span class="inline-flex items-center gap-1 px-3 py-0.5 bg-blue-600 text-white rounded text-xs font-semibold">
+                            <i class="ti ti-user-check"></i> Staff
+                        </span>
+                    @else
+                        <span class="inline-flex items-center gap-1 px-3 py-0.5 bg-gray-400 text-white rounded text-xs font-semibold">
+                            <i class="ti ti-alert-circle"></i> Unknown
+                        </span>
+                    @endif
+                </div>
+            </div>
+
+            <div class="mt-4 flex justify-between items-center">
+                <a href="#" class="text-blue-600 hover:text-blue-800" title="Edit User">
+                    <i class="ti ti-pencil text-xl"></i>
+                </a>
+                <form action="{{ route('users.destroy', $user->id) }}" method="POST" onsubmit="return confirm('Yakin hapus user {{ $user->name }}?')" class="inline-block">
+                    @csrf
+                    @method('DELETE')
+                    <button type="submit" class="text-red-600 hover:text-red-800" title="Hapus User">
+                        <i class="ti ti-trash text-xl"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+        @empty
+            <p class="col-span-full text-center text-gray-600">Tidak ada user ditemukan.</p>
+        @endforelse
+    </div>
+
+    <div class="mt-8">
+        {{ $data_user->withQueryString()->links() }}
+    </div>
+</div>
 @endsection

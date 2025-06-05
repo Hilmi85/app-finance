@@ -10,10 +10,20 @@ use Illuminate\Support\Facades\Hash;
 
 class UserController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $data_user = User::all();
-        return view('admin.data_user.user', compact('data_user'));
+    $query = User::query();
+
+    if ($request->has('search') && $request->search != '') {
+        $query->where(function($q) use ($request) {
+            $q->where('name', 'like', '%' . $request->search . '%')
+              ->orWhere('email', 'like', '%' . $request->search . '%');
+        });
+    }
+
+    $data_user = $query->orderBy('name')->paginate(12);
+
+    return view('admin.data_user.user', compact('data_user'));
     }
 
     public function destroy($id)

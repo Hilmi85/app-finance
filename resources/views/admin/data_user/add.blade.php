@@ -43,7 +43,7 @@
             <label class="block mb-1 text-gray-600">Password default: <strong>12345678</strong></label>
         </div>
 
-        <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">
+        <button type="submit" class="bg-black text-white px-4 py-2 rounded hover:bg-white hover:text-black shadow">
             Simpan
         </button>
     </form>
