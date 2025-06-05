@@ -1,8 +1,8 @@
 <!-- resources/views/layouts/navbar.blade.php -->
 <aside id="sidebar" class="fixed top-0 left-0 h-screen w-64 bg-[#0F172A] text-white z-50 transition-all duration-300 ease-in-out overflow-y-auto scrollbar-hide shadow text-xs font-medium">
-    <div class="flex items-center justify-center py-6 border-b border-gray-700">
-        <img src="/logo.png" alt="Logo" class="h-8 mr-2">
-        <span class="text-xl font-bold text-white sidebar-label">Approx</span>
+    <div class="flex items-center justify-center py-4 border-b border-gray-700">
+        {{-- <img src="{{ asset('assets/img/logo.png') }}" class="bg-white w-10 h-auto" class="h-8 mr-2"> --}}
+        <span class="text-xl font-bold text-white sidebar-label">FINANCIA</span>
     </div>
 
     <nav class="flex flex-col mt-4 px-2 pb-6 text-[13px]" x-data="{ openJournals: false }">
