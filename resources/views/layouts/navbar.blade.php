@@ -21,11 +21,11 @@
         <!-- Menu Items -->
         @php
             $menus = [
-                ['icon'=>'user-shield', 'label'=>'Roles',          'route'=>'roles.index'],
+                ['icon'=>'user-shield', 'label'=>'User Roles',          'route'=>'roles.index'],
                 ['icon'=>'retweet',     'label'=>'Transactions',  'route'=>'transactions.index', 'chevron'=>true],
                 ['icon'=>'wallet',      'label'=>'Budgets',        'route'=>'budgets.index',      'badge'=>'03', 'badgeColor'=>'#EF4444'],
                 ['icon'=>'box-open',    'label'=>'Products',       'route'=>'products.index'],
-                ['icon'=>'users',       'label'=>'Users',          'route'=>'users.index'],
+                // ['icon'=>'users',       'label'=>'Users',          'route'=>'users.index'],
                 ['icon'=>'handshake',   'label'=>'Vendors/Clients','route'=>'vendors.index'],
                 ['icon'=>'university',  'label'=>'Accounts',       'route'=>'accounts.index'],
                 ['icon'=>'clipboard-check','label'=>'Approvals',   'route'=>'approvals.index'],

@@ -12,7 +12,7 @@
             <div class="flex items-center gap-3 flex-wrap">
                 <span class="text-lg font-semibold">Daftar User</span>
 
-                <a href="#" class="inline-flex items-center px-3 py-1.5 bg-green-600 text-white text-sm rounded hover:bg-green-700">
+                <a href="{{ route('users.create') }}" class="inline-flex items-center px-3 py-1.5 bg-green-600 text-white text-sm rounded hover:bg-green-700">
                     <i class="ti ti-plus mr-1"></i> Tambah User
                 </a>
 

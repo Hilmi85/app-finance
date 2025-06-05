@@ -11,7 +11,7 @@ class RoleController extends Controller
     public function index()
     {
         $data_user = User::all();
-        return view('admin.data_role.roles', compact('data_user'));
+        return view('admin.data_user.user', compact('data_user'));
     }
 
     public function destroy($id)
