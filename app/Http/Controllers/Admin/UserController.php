@@ -6,6 +6,8 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\User;
 use App\Models\Role;
+use App\Exports\UsersExport;
+use Maatwebsite\Excel\Facades\Excel;
 use Illuminate\Support\Facades\Hash;
 
 class UserController extends Controller
@@ -40,6 +42,41 @@ class UserController extends Controller
         return view('admin.data_user.add', compact('roles'));
     }
 
+    public function edit(User $user)
+    {
+        $roles = Role::all();
+        return view('admin.data_user.edit', compact('user', 'roles'));
+    }
+
+    public function update(Request $request, User $user)
+    {
+        $request->validate([
+            'name' => 'required|string|max:255',
+            'email' => 'required|email|unique:users,email,' . $user->id,
+            'role_id' => 'required|exists:roles,id',
+        ]);
+
+        $user->name = $request->name;
+        $user->email = $request->email;
+        $user->role_id = $request->role_id;
+        $user->is_active = $request->has('is_active');
+
+        if ($request->has('reset_password')) {
+            $user->password = bcrypt('12345678');
+        }
+
+        $user->save();
+
+        return redirect()->route('users.index')->with('success', 'User berhasil diperbarui.');
+    }
+
+    public function resetStatus()
+    {
+        User::query()->update(['is_active' => false]);
+
+        return redirect()->back()->with('success', 'Semua user berhasil di-nonaktifkan.');
+    }
+
     public function store(Request $request)
     {
         $request->validate([
@@ -53,9 +90,13 @@ class UserController extends Controller
             'email' => $request->email,
             'role_id' => $request->role_id,
             'password' => Hash::make('12345678'),
-            'is_active' => true,
+            'is_active' => $request->has('is_active'),
         ]);
 
         return redirect()->route('users.create')->with('success', 'User berhasil ditambahkan.');
+    }
+    public function download()
+    {
+        return Excel::download(new UsersExport, 'users.xlsx');
     }
 }

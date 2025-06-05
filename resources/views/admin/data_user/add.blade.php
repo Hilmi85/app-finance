@@ -40,12 +40,26 @@
         </div>
 
         <div class="mb-4">
+            <label class="inline-flex items-center">
+                <input type="checkbox" name="is_active" value="1" 
+                    {{ old('is_active', isset($user) ? $user->is_active : true) ? 'checked' : '' }} 
+                    class="form-checkbox">
+                <span class="ml-2">User Active</span>
+            </label>
+        </div>
+
+        <div class="mb-4">
             <label class="block mb-1 text-gray-600">Password default: <strong>12345678</strong></label>
         </div>
 
-        <button type="submit" class="bg-black text-white px-4 py-2 rounded hover:bg-white hover:text-black shadow">
-            Simpan
-        </button>
+        <div class="flex justify-between items-center mt-6">
+            <a href="{{ route('users.index') }}" class="text-sm text-gray-500 hover:underline">
+                ← Kembali
+            </a>
+            <button type="submit" class="bg-black text-white px-4 py-2 text-sm rounded hover:bg-white hover:text-black shadow">
+                Simpan Perubahan
+            </button>
+        </div>
     </form>
 </div>
 

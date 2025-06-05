@@ -24,20 +24,21 @@
         </form>
 
         <div class="flex gap-2 flex-wrap justify-end">
-            <a href="{{ route('users.create') }}" class="inline-flex items-center px-2 py-2 text-sm bg-black text-white rounded hover:bg-white hover:text-black shadow">
+            <a href="{{ route('users.create') }}" class="inline-flex items-center px-2 py-2 text-sm hover:bg-black hover:text-white rounded bg-white text-black shadow border border-black transition">
                 <i class="ti ti-plus mr-1 text-base"></i> Tambah User
             </a>
-            <a href="#" class="inline-flex items-center px-2 py-2 bg-black text-white rounded hover:bg-white hover:text-black border border-black transition">
+            {{-- <a href="#" class="inline-flex items-center px-2 py-2 bg-black text-white rounded hover:bg-white hover:text-black border border-black transition">
                 <i class="ti ti-pencil mr-2"></i> Edit Semua User
-            </a>
-            <form action="#" method="POST" onsubmit="return confirm('Reset semua status user?')" class="inline">
+            </a> --}}
+            <form action="{{ route('users.resetStatus') }}" method="POST" onsubmit="return confirm('Reset semua status user?')" class="inline">
                 @csrf
-                <button type="submit" class="inline-flex items-center px-2 py-2 bg-red-600 text-white rounded hover:bg-white hover:text-red-600 border border-red-600 transition">
+                <button type="submit" class="inline-flex items-center px-2 py-2 hover:bg-red-600 hover:text-white rounded bg-white text-red-600 border border-red-600 transition">
                     <i class="ti ti-refresh-alert mr-2"></i> Reset Status
                 </button>
             </form>
-            <a href="#" class="inline-flex items-center px-2 py-2 bg-black text-white rounded hover:bg-white hover:text-black border border-black transition">
-                <i class="ti ti-download mr-2"></i> Unduh Data User
+            <a href="{{ route('users.download') }}" 
+            class="inline-flex items-center px-2 py-2 hover:bg-black hover:text-white rounded bg-white text-black border border-black transition">
+            <i class="ti ti-download mr-2"></i> Unduh Data User
             </a>
         </div>
     </div>
@@ -90,7 +91,7 @@
             </div>
 
             <div class="mt-4 flex justify-between items-center">
-                <a href="#" class="text-blue-600 hover:text-blue-800 transition" title="Edit User">
+                <a href="{{ route('users.edit', $user->id) }}" class="text-blue-600 hover:text-blue-800 transition" title="Edit User">
                     <i class="ti ti-pencil text-xl"></i>
                 </a>
                 <form action="{{ route('users.destroy', $user->id) }}" method="POST" onsubmit="return confirm('Yakin hapus user {{ $user->name }}?')" class="inline-block">

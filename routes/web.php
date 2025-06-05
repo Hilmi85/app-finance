@@ -28,12 +28,16 @@ Route::get('/register', [RegisterController::class, 'index'])->name('register');
 Route::middleware(['web', 'auth', 'is_admin'])->group(function () {
     Route::get('/admin/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
-    Route::middleware(['web', 'auth', 'is_admin'])->group(function () {
+    //progress-5juni-user
     Route::get('/admin/users', [UserController::class, 'index'])->name('users.index');
     Route::delete('/admin/users/{id}', [UserController::class, 'destroy'])->name('users.destroy');
     Route::get('/admin/users/create', [UserController::class, 'create'])->name('users.create');
     Route::post('/admin/users', [UserController::class, 'store'])->name('users.store');
-    });
+    Route::get('/admin/users/{user}/edit', [UserController::class, 'edit'])->name('users.edit');
+    Route::put('/admin/users/{user}', [UserController::class, 'update'])->name('users.update');
+    Route::get('/admin/users/download', [UserController::class, 'download'])->name('users.download');
+    
+    Route::post('/admin/users/reset-status', [UserController::class, 'resetStatus'])->name('users.resetStatus');
 
     Route::get('/admin/transactions', [TransactionController::class, 'index'])->name('transactions.index');
 
