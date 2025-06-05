@@ -17,7 +17,7 @@
             >
             <button 
                 type="submit" 
-                class="inline-flex items-center px-2 py-2 bg-black text-white rounded hover:bg-white hover:text-black border border-black transition"
+                class="inline-flex items-center px-4 py-1 hover:bg-black hover:text-white rounded-xl bg-white text-black border border-black transition"
             >
                 <i class="ti ti-search mr-2"></i> Cari
             </button>
