@@ -8,6 +8,8 @@
     <link href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Tambahkan ini di head HTML -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <style>
         body {
             font-family: 'Inter', sans-serif;
@@ -103,6 +105,99 @@
             sidebarToggle?.addEventListener("click", toggleSidebar);
             document.getElementById("mobileMenuBtn")?.addEventListener("click", toggleSidebar);
         });
+
+        const ctx = document.getElementById('reportChart').getContext('2d');
+  new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: ['Week 1', 'Week 2', 'Week 3', 'Week 4'],
+      datasets: [{
+        label: 'Revenue (USD)',
+        data: [1200, 1900, 3000, 2500],
+        backgroundColor: ['#60A5FA', '#60A5FA', '#60A5FA', '#60A5FA'],
+        borderRadius: 2,
+        borderSkipped: false
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      layout: {
+        padding: {
+          top: 10,
+          bottom: 10,
+          left: 0,
+          right: 0
+        }
+      },
+      plugins: {
+        legend: {
+          display: false
+        },
+        tooltip: {
+          backgroundColor: '#1E293B',
+          titleFont: { size: 10 },
+          bodyFont: { size: 10 },
+          padding: 6
+        }
+      },
+      scales: {
+        y: {
+          beginAtZero: true,
+          ticks: {
+            color: '#94A3B8',
+            font: {
+              size: 10
+            }
+          },
+          grid: {
+            color: '#E2E8F0'
+          }
+        },
+        x: {
+          ticks: {
+            color: '#94A3B8',
+            font: {
+              size: 10
+            }
+          },
+          grid: {
+            display: false
+          }
+        }
+      }
+    }
+  });
+
+
+  const ctxCashflow = document.getElementById('cashflowChart').getContext('2d');
+  new Chart(ctxCashflow, {
+    type: 'doughnut',
+    data: {
+      labels: ['Income', 'Expense', 'Other'],
+      datasets: [{
+        data: [76, 23, 1],
+        backgroundColor: ['#10B981', '#F97316', '#94A3B8'],
+        borderWidth: 1
+      }]
+    },
+    options: {
+      responsive: true,
+      cutout: '60%',
+      plugins: {
+        legend: {
+          display: false
+        },
+        tooltip: {
+          callbacks: {
+            label: function(context) {
+              return `${context.label}: ${context.parsed}%`;
+            }
+          }
+        }
+      }
+    }
+  });
 
     </script>
 </body>
