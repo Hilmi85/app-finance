@@ -3,9 +3,7 @@
 @section('title', 'Users')
 
 @section('content')
-<head>
-    <link href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css" rel="stylesheet">
-</head>
+<link href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css" rel="stylesheet">
 
 <div class="container mx-auto mt-10 px-4">
     <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6">
@@ -15,34 +13,35 @@
                 name="search" 
                 value="{{ request('search') }}" 
                 placeholder="Cari nama atau email..."
-                class="px-4 py-2 w-full md:w-auto rounded border-gray-300 shadow-sm focus:ring-black focus:border-black"
+                class="px-4 py-2 w-full md:w-64 rounded border border-gray-300 shadow-sm focus:ring-black focus:border-black"
             >
             <button 
                 type="submit" 
-                class="inline-flex items-center px-4 py-2 bg-black text-white rounded hover:bg-white hover:text-black shadow"
+                class="inline-flex items-center px-2 py-2 bg-black text-white rounded hover:bg-white hover:text-black border border-black transition"
             >
                 <i class="ti ti-search mr-2"></i> Cari
             </button>
         </form>
 
-        <div class="flex gap-2 flex-wrap">
-            <a href="{{ route('users.create') }}" class="inline-flex items-center px-4 py-2 bg-black text-white rounded hover:bg-white hover:text-black shadow">
-                <i class="ti ti-plus mr-2"></i> Tambah User
+        <div class="flex gap-2 flex-wrap justify-end">
+            <a href="{{ route('users.create') }}" class="inline-flex items-center px-2 py-2 text-sm bg-black text-white rounded hover:bg-white hover:text-black shadow">
+                <i class="ti ti-plus mr-1 text-base"></i> Tambah User
             </a>
-            <a href="#" class="inline-flex items-center px-4 py-2 bg-black text-white rounded hover:bg-white hover:text-black shadow">
+            <a href="#" class="inline-flex items-center px-2 py-2 bg-black text-white rounded hover:bg-white hover:text-black border border-black transition">
                 <i class="ti ti-pencil mr-2"></i> Edit Semua User
             </a>
             <form action="#" method="POST" onsubmit="return confirm('Reset semua status user?')" class="inline">
                 @csrf
-                <button type="submit" class="inline-flex items-center px-4 py-2 bg-red-700 text-white rounded hover:bg-white hover:text-red-700 shadow">
+                <button type="submit" class="inline-flex items-center px-2 py-2 bg-red-600 text-white rounded hover:bg-white hover:text-red-600 border border-red-600 transition">
                     <i class="ti ti-refresh-alert mr-2"></i> Reset Status
                 </button>
             </form>
-            <a href="#" class="inline-flex items-center px-4 py-2 bg-black text-white rounded hover:bg-white hover:text-black shadow">
+            <a href="#" class="inline-flex items-center px-2 py-2 bg-black text-white rounded hover:bg-white hover:text-black border border-black transition">
                 <i class="ti ti-download mr-2"></i> Unduh Data User
             </a>
         </div>
     </div>
+    <div class="border border-gray-400"></div>
 
     @if(request('search'))
         <div class="text-sm text-gray-600 mb-2">
@@ -69,7 +68,7 @@
 
     <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 mt-6">
         @forelse ($data_user as $user)
-        <div class="bg-white rounded-lg shadow p-5 flex flex-col justify-between">
+        <div class="bg-white rounded-lg shadow-md p-5 flex flex-col justify-between h-full">
             <div>
                 <h2 class="text-lg font-semibold text-gray-800 mb-1">{{ $user->name }}</h2>
                 <p class="text-sm text-gray-600 mb-2 truncate">{{ $user->email }}</p>
@@ -91,13 +90,13 @@
             </div>
 
             <div class="mt-4 flex justify-between items-center">
-                <a href="#" class="text-blue-600 hover:text-blue-800" title="Edit User">
+                <a href="#" class="text-blue-600 hover:text-blue-800 transition" title="Edit User">
                     <i class="ti ti-pencil text-xl"></i>
                 </a>
                 <form action="{{ route('users.destroy', $user->id) }}" method="POST" onsubmit="return confirm('Yakin hapus user {{ $user->name }}?')" class="inline-block">
                     @csrf
                     @method('DELETE')
-                    <button type="submit" class="text-red-600 hover:text-red-800" title="Hapus User">
+                    <button type="submit" class="text-red-600 hover:text-red-800 transition" title="Hapus User">
                         <i class="ti ti-trash text-xl"></i>
                     </button>
                 </form>
