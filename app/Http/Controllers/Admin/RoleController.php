@@ -13,4 +13,13 @@ class RoleController extends Controller
         $data_user = User::all();
         return view('admin.data_role.roles', compact('data_user'));
     }
+
+    public function destroy($id)
+    {
+        $role = User::findOrFail($id);
+        $role->delete();
+
+        return redirect()->back()->with('success', 'User berhasil dihapus.');
+    }
+
 }

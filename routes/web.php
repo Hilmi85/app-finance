@@ -32,6 +32,7 @@ Route::middleware(['web', 'auth', 'is_admin'])->group(function () {
     // Role
     Route::middleware(['web', 'auth', 'is_admin'])->group(function () {
     Route::get('/admin/roles', [RoleController::class, 'index'])->name('roles.index');
+    Route::delete('/admin/roles/{id}', [RoleController::class, 'destroy'])->name('roles.destroy');
     });
 
     // Transactions
