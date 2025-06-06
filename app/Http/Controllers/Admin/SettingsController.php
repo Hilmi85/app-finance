@@ -9,6 +9,6 @@ class SettingsController extends Controller
     {
         // Contoh:
         // $config = Config::all();
-        return view('admin.settings' /*, compact('config') */);
+        return view('admin.data_setting.settings' /*, compact('config') */);
     }
 }

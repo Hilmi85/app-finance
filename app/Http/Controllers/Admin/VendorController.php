@@ -11,6 +11,6 @@ class VendorController extends Controller
     public function index()
     {
         // Nanti bisa ditambahkan: $vendors = Vendor::all();
-        return view('admin.vendors');
+        return view('admin.data_vendor.vendors');
     }
 }

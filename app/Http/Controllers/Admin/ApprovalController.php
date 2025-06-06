@@ -11,6 +11,6 @@ class ApprovalController extends Controller
     public function index()
     {
         // $approvals = Approval::all();
-        return view('admin.approvals');
+        return view('admin.data_approval.approvals');
     }
 }

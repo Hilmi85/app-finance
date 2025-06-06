@@ -41,8 +41,17 @@ Route::middleware(['web', 'auth', 'is_admin'])->group(function () {
 
     Route::get('/admin/transactions', [TransactionController::class, 'index'])->name('transactions.index');
 
+    // BUDGET
     Route::get('/admin/budgets', [BudgetController::class, 'index'])->name('budgets.index');
+    Route::get('/admin/budgets/create', [BudgetController::class, 'create'])->name('budgets.create');
+    // Route::post('budgets/upload', [ProductController::class, 'upload'])->name('budgets.upload');
+    // Route::get('/admin/budgets', [BudgetController::class, 'show'])->name('budgets.show');
+    // Route::post('/admin/budgets', [ProductController::class, 'store'])->name('budgets.store');
+    Route::get('/admin/budgets/edit', [BudgetController::class, 'edit'])->name('budgets.edit');
+    // Route::put('/admin/products/{id}', [ProductController::class, 'update'])->name('products.update');
+    // Route::delete('/admin/products/{id}', [ProductController::class, 'destroy'])->name('products.destroy');
 
+    // PRODUK
     Route::get('/admin/products', [ProductController::class, 'index'])->name('products.index');
     Route::get('/admin/products/create', [ProductController::class, 'create'])->name('products.create');
     Route::post('products/upload', [ProductController::class, 'upload'])->name('products.upload');

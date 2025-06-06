@@ -4,7 +4,15 @@
 
 @section('content')
 <div class="container mx-auto px-4 py-6">
-    <h1 class="text-2xl font-bold mb-4">Approvals</h1>
+    <nav class="text-sm text-gray-500 mb-1" aria-label="Breadcrumb">
+        <div class="flex justify-end text-xs text-[#94A3B8] mb-4 space-x-1 select-none">
+            <span> Admin | <a href="{{ route('dashboard') }}" class="hover:underline hover:text-gray-700">Dashboard</a></span>
+                <i class="fas fa-chevron-right text-[#3B82F6]"></i>
+            <span class="text-[#3B82F6] font-semibold"> Approval</span>
+        </div>
+    </nav>
+    {{-- Heading --}}
+    <h2 class="font-semibold text-[#1E293B] mb-4"> Approval</h2>
 
     <div class="bg-white shadow rounded-lg p-4">
         <table class="min-w-full table-auto">

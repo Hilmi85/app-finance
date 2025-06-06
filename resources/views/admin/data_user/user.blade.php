@@ -7,23 +7,26 @@
 
 <div class="container mx-auto mt-10 px-4">
     <nav class="text-sm text-gray-500 mb-1" aria-label="Breadcrumb">
-        <ol class="list-reset flex">
-        <li><a href="{{ route('dashboard') }}" class="hover:underline hover:text-gray-700">Dashboard</a></li>
-        <li><span class="mx-2">/</span></li>
-        <li class="text-gray-900 font-semibold">User</li>
-        </ol>
+        <div class="flex justify-end text-xs text-[#94A3B8] mb-4 space-x-1 select-none">
+            <span> Admin | <a href="{{ route('dashboard') }}" class="hover:underline hover:text-gray-700">Dashboard</a></span>
+                <i class="fas fa-chevron-right text-[#3B82F6]"></i>
+            <span class="text-[#3B82F6] font-semibold">User</span>
+        </div>
     </nav>
+    {{-- Heading --}}
+    <h2 class="font-semibold text-[#1E293B] mb-4">User Role</h2>
+
     <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6 mt-10">
         <form action="{{ route('users.index') }}" method="GET" class="flex gap-2 flex-wrap">
-            <input 
-                type="text" 
-                name="search" 
-                value="{{ request('search') }}" 
+            <input
+                type="text"
+                name="search"
+                value="{{ request('search') }}"
                 placeholder="Cari nama atau email..."
                 class="px-4 py-2 w-full md:w-64 rounded border border-gray-300 shadow-sm focus:ring-black focus:border-black"
             >
-            <button 
-                type="submit" 
+            <button
+                type="submit"
                 class="inline-flex items-center px-4 py-1 hover:bg-black hover:text-white rounded-xl bg-white text-black border border-black transition"
             >
                 <i class="ti ti-search mr-2"></i> Cari
@@ -43,7 +46,7 @@
                     <i class="ti ti-refresh-alert mr-2"></i> Reset Status
                 </button>
             </form>
-            <a href="{{ route('users.download') }}" 
+            <a href="{{ route('users.download') }}"
             class="inline-flex items-center px-2 py-2 hover:bg-black hover:text-white rounded bg-white text-black border border-black transition">
             <i class="ti ti-download mr-2"></i> Unduh Data User
             </a>
@@ -96,9 +99,9 @@
                     @endif
                 </div>
             </div>
-            
+
             <div class="mt-4">
-                <p class="text-sm text-gray-600 mb-1">Status: 
+                <p class="text-sm text-gray-600 mb-1">Status:
                     @if ($user->is_active)
                         <span class="text-green-600 font-semibold">Aktif</span>
                     @else

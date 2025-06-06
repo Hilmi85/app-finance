@@ -13,6 +13,17 @@ class BudgetController extends Controller
         // Contoh: $budgets = Budget::all();
         // return view('admin.budgets', compact('budgets'));
 
-        return view('admin.budgets');
+        return view('admin.data_budget.budgets');
+    }
+
+    public function create()
+    {
+        return view('admin.data_budget.create');
+    }
+
+        public function edit()
+    {
+        // $product = Product::findOrFail($id);
+        return view('admin.data_budget.edit');
     }
 }

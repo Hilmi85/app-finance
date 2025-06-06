@@ -11,6 +11,6 @@ class AuditLogController extends Controller
     public function index()
     {
         // $logs = AuditLog::latest()->get();
-        return view('admin.audit_logs');
+        return view('admin.data_audit.audit_logs');
     }
 }

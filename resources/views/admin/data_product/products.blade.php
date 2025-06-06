@@ -2,17 +2,20 @@
 
 @section('content')
 <div class="container mx-auto px-6 py-12 max-w-7xl">
+    <nav class="text-sm text-gray-500 mb-1" aria-label="Breadcrumb">
+        <div class="flex justify-end text-xs text-[#94A3B8] mb-4 space-x-1 select-none">
+            <span> Admin | <a href="{{ route('dashboard') }}" class="hover:underline hover:text-gray-700">Dashboard</a></span>
+                <i class="fas fa-chevron-right text-[#3B82F6]"></i>
+            <span class="text-[#3B82F6] font-semibold"> Product</span>
+        </div>
+    </nav>
     <div class="flex justify-between items-center mb-8">
         <div class="mb-8">
-            <nav class="text-sm text-gray-500 mb-1" aria-label="Breadcrumb">
-                <ol class="list-reset flex">
-                <li><a href="{{ route('dashboard') }}" class="hover:underline hover:text-gray-700">Dashboard</a></li>
-                <li><span class="mx-2">/</span></li>
-                <li class="text-gray-900 font-semibold">Daftar Produk</li>
-                </ol>
-            </nav>
+
+            {{-- Heading --}}
+            <h2 class="font-semibold text-[#1E293B] mb-4"> Product</h2>
         </div>
-        <a href="{{ route('products.create') }}" 
+        <a href="{{ route('products.create') }}"
            class="inline-flex items-center px-6 py-3 bg-gray-900 text-white font-semibold rounded-full shadow-md hover:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-gray-900 focus:ring-offset-2 transition">
             + Tambah Produk
         </a>
@@ -51,13 +54,13 @@
                     </td>
                     <td class="px-6 py-4 whitespace-nowrap text-center text-sm font-medium space-x-4">
                         <!-- Detail Icon -->
-                        <a href="{{ route('products.show', $product->id) }}" title="Detail" 
+                        <a href="{{ route('products.show', $product->id) }}" title="Detail"
                            class="text-gray-700 hover:text-gray-900 transition-colors duration-200" aria-label="Detail produk">
                             <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 inline-block" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                               <path stroke-linecap="round" stroke-linejoin="round" d="M15 12H9m12 0a9 9 0 11-18 0 9 9 0 0118 0z" />
                             </svg>
                         </a>
-                        <a href="{{ route('products.edit', $product->id) }}" title="Edit" 
+                        <a href="{{ route('products.edit', $product->id) }}" title="Edit"
                            class="text-gray-600 hover:text-gray-800 transition-colors duration-200" aria-label="Edit produk">
                             <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 inline-block" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                               <path stroke-linecap="round" stroke-linejoin="round" d="M11 17h2m2-2l5-5-3-3-5 5v2a2 2 0 002 2z" />
@@ -67,7 +70,7 @@
                         <form action="{{ route('products.destroy', $product->id) }}" method="POST" class="inline" onsubmit="return confirm('Yakin ingin menghapus produk ini?')">
                             @csrf
                             @method('DELETE')
-                            <button type="submit" title="Hapus" 
+                            <button type="submit" title="Hapus"
                                     class="text-red-600 hover:text-red-800 focus:outline-none focus:ring-2 focus:ring-red-600 focus:ring-offset-2 transition-colors duration-200" aria-label="Hapus produk">
                                 <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 inline-block" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                                   <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />

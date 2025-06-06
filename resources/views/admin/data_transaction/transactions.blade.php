@@ -4,13 +4,17 @@
 
 @section('content')
 <div class="container mx-auto px-6 py-12">
-    <nav class="text-sm text-gray-500 mb-2" aria-label="Breadcrumb">
-        <ol class="list-reset flex space-x-2">
-            <li><a href="{{ route('dashboard') }}" class="hover:underline hover:text-blue-600">Dashboard</a></li>
-            <li><span class="text-gray-400">/</span></li>
-            <li class="text-gray-900 font-semibold">Transactions</li>
-        </ol>
+    <nav class="text-sm text-gray-500 mb-1" aria-label="Breadcrumb">
+        <div class="flex justify-end text-xs text-[#94A3B8] mb-4 space-x-1 select-none">
+            <span> Admin | <a href="{{ route('dashboard') }}" class="hover:underline hover:text-gray-700">Dashboard</a></span>
+                <i class="fas fa-chevron-right text-[#3B82F6]"></i>
+            <span class="text-[#3B82F6] font-semibold"> Transaction</span>
+        </div>
     </nav>
+
+    {{-- Heading --}}
+    <h2 class="font-semibold text-[#1E293B] mb-4"> Transaction</h2>
+
     <div class="bg-white rounded-2xl p-6 shadow-md mt-10 border border-transparent hover:border-blue-600 transition-colors duration-300">
         @if($transactions->isEmpty())
             <p class="text-center text-gray-400 text-lg py-10">Belum ada data transaksi.</p>

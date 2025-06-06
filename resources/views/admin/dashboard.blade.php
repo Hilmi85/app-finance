@@ -45,44 +45,44 @@
 
         <!-- Balance Card -->
         <div class="md:col-span-4 bg-white rounded-2xl p-6 shadow-md hover:shadow-xl transition-all duration-300 relative overflow-hidden">
-        <!-- Header -->
-        <div class="flex justify-between items-center mb-4">
-            <div class="font-semibold text-sm text-[#475569] tracking-wide">💼 Account Balance</div>
-            <div class="flex items-center gap-2">
-            <img src="https://storage.googleapis.com/a1aa/image/663a3a66-b55d-492f-a468-951a2d111277.jpg" alt="Mastercard" class="w-6 h-4 object-contain" />
-            <span class="text-xs font-semibold text-[#475569]">••25</span>
-            <i class="fas fa-chevron-down text-[#94A3B8] text-xs"></i>
+            <!-- Header -->
+            <div class="flex justify-between items-center mb-4">
+                <div class="font-semibold text-sm text-[#475569] tracking-wide">💼 Account Balance</div>
+                <div class="flex items-center gap-2">
+                <img src="https://storage.googleapis.com/a1aa/image/663a3a66-b55d-492f-a468-951a2d111277.jpg" alt="Mastercard" class="w-6 h-4 object-contain" />
+                <span class="text-xs font-semibold text-[#475569]">••25</span>
+                <i class="fas fa-chevron-down text-[#94A3B8] text-xs"></i>
+                </div>
             </div>
-        </div>
 
-        <!-- Balance -->
-        <div class="text-4xl font-extrabold text-[#1E293B] mb-2 tracking-tight">
-            122.5692.00 <span class="text-[#64748B] text-xl font-medium">BTC</span>
-        </div>
+            <!-- Balance -->
+            <div class="text-4xl font-extrabold text-[#1E293B] mb-2 tracking-tight">
+                122.5692.00 <span class="text-[#64748B] text-xl font-medium">BTC</span>
+            </div>
 
-        <!-- Trend Info -->
-        <div class="flex items-center text-sm text-[#94A3B8] mb-5">
-            <i class="fas fa-arrow-up text-[#22C55E] mr-2"></i>
-            <span class="text-[#22C55E] font-semibold mr-1">11.1%</span>
-            <span class="italic">Growth this week</span>
-        </div>
+            <!-- Trend Info -->
+            <div class="flex items-center text-sm text-[#94A3B8] mb-5">
+                <i class="fas fa-arrow-up text-[#22C55E] mr-2"></i>
+                <span class="text-[#22C55E] font-semibold mr-1">11.1%</span>
+                <span class="italic">Growth this week</span>
+            </div>
 
-        <!-- Buttons -->
-        <div class="flex space-x-4">
-            <button class="flex-1 text-sm font-semibold text-[#3B82F6] border border-[#3B82F6] rounded-lg py-2 hover:bg-[#EFF6FF] transition duration-200">
-            <i class="fas fa-paper-plane mr-1"></i> Transfer
-            </button>
-            <button class="flex-1 text-sm font-semibold text-[#EF4444] border border-[#FCA5A5] rounded-lg py-2 hover:bg-[#FEE2E2] transition duration-200">
-            <i class="fas fa-hand-holding-usd mr-1"></i> Request
-            </button>
-        </div>
+            <!-- Buttons -->
+            <div class="flex space-x-4">
+                <button class="flex-1 text-sm font-semibold text-[#3B82F6] border border-[#3B82F6] rounded-lg py-2 hover:bg-[#EFF6FF] transition duration-200">
+                <i class="fas fa-paper-plane mr-1"></i> Transfer
+                </button>
+                <button class="flex-1 text-sm font-semibold text-[#EF4444] border border-[#FCA5A5] rounded-lg py-2 hover:bg-[#FEE2E2] transition duration-200">
+                <i class="fas fa-hand-holding-usd mr-1"></i> Request
+                </button>
+            </div>
 
-        <!-- Background Decoration -->
-        <img
-            src="https://img.freepik.com/free-vector/credit-card-concept-illustration_114360-2006.jpg?w=740&t=st=1717560400~exp=1717561000~hmac=fcc215e0a8d07a18cd3ae74c1b29149eb6cf6e0e4c82f347ee16bead378db0e8"
-            alt="Finance Illustration"
-            class="absolute -bottom-2 -right-4 w-40 h-auto opacity-10 pointer-events-none select-none"
-        />
+            <!-- Background Decoration -->
+            <img
+                src="https://img.freepik.com/free-vector/credit-card-concept-illustration_114360-2006.jpg?w=740&t=st=1717560400~exp=1717561000~hmac=fcc215e0a8d07a18cd3ae74c1b29149eb6cf6e0e4c82f347ee16bead378db0e8"
+                alt="Finance Illustration"
+                class="absolute -bottom-2 -right-4 w-40 h-auto opacity-10 pointer-events-none select-none"
+            />
         </div>
 
         <!-- Revenue and Orders Cards -->
@@ -114,11 +114,11 @@
 
     </div>
 
-    {{-- Bottom sections --}}
-    <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
+    {{-- Middle sections --}}
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-4 mb-5">
 
         {{-- Monthly Report --}}
-        <section class="md:col-span-6 bg-white rounded-2xl p-6 shadow-md select-none flex flex-col">
+        <section class="md:col-span-6 bg-white rounded-2xl p-6 shadow-md select-none flex flex-col h-[440px] overflow-y-auto scrollbar-hide">
         <div class="flex justify-between items-center mb-6">
             <h3 class="font-semibold text-lg text-[#1E293B]">Monthly Report</h3>
             <div class="relative inline-block text-left">
@@ -149,7 +149,7 @@
         </section>
 
         <!-- Section Cash Flow -->
-        <section class="md:col-span-3 bg-white rounded-2xl p-6 shadow-md select-none flex flex-col justify-between">
+        <section class="md:col-span-3 bg-white rounded-2xl p-6 shadow-md select-none flex flex-col justify-between h-[440px] overflow-y-auto scrollbar-hide">
         <div>
             <div class="flex justify-between items-center mb-6">
             <h3 class="font-semibold text-lg text-[#1E293B]">Cash Flow</h3>
@@ -185,7 +185,7 @@
 
             <div class="flex flex-col items-center">
             <!-- Real Doughnut Chart -->
-            <div class="relative w-full h-56 mb-6">
+            <div class="relative w-full h-56 mb-6 ">
                 <canvas id="cashflowChart" class="!w-full !h-full rounded-xl shadow-inner"></canvas>
             </div>
 
@@ -266,6 +266,11 @@
         />
         </section>
 
+    </div>
+
+    {{-- Bottom sections --}}
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-4 shadow-lg">
+
         {{-- Recent Transactions --}}
         <section class="md:col-span-12 bg-white rounded-lg p-5 shadow-sm select-none">
             <div class="flex justify-between items-center mb-4">
@@ -323,6 +328,7 @@
         </section>
 
     </div>
+
     @include('layouts.footer')
   </main>
 </div>

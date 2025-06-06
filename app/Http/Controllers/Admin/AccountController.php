@@ -11,6 +11,6 @@ class AccountController extends Controller
     public function index()
     {
         // $accounts = Account::all();
-        return view('admin.accounts');
+        return view('admin.data_account.accounts');
     }
 }
