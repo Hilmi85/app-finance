@@ -13,7 +13,6 @@
             <span class="text-[#3B82F6] font-semibold">User</span>
         </div>
     </nav>
-    {{-- Heading --}}
     <h2 class="font-semibold text-[#1E293B] mb-4">User Role</h2>
 
     <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6 mt-10">
@@ -79,54 +78,50 @@
 
     <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 mt-6">
         @forelse ($data_user as $user)
-        <div class="bg-white rounded-lg shadow-md p-5 flex flex-col justify-between h-full">
-            <div>
-                <h2 class="text-lg font-semibold text-gray-800 mb-1">{{ $user->name }}</h2>
-                <p class="text-sm text-gray-600 mb-2 truncate">{{ $user->email }}</p>
-                <div class="flex items-center gap-2 text-sm">
-                    @if ($user->role_id == 1)
-                        <span class="inline-flex items-center gap-1 px-3 py-0.5 bg-green-600 text-white rounded text-xs font-semibold">
-                            <i class="ti ti-shield-check"></i> Admin
-                        </span>
-                    @elseif ($user->role_id == 2)
-                        <span class="inline-flex items-center gap-1 px-3 py-0.5 bg-blue-600 text-white rounded text-xs font-semibold">
-                            <i class="ti ti-user-check"></i> Staff
-                        </span>
-                    @else
-                        <span class="inline-flex items-center gap-1 px-3 py-0.5 bg-gray-400 text-white rounded text-xs font-semibold">
-                            <i class="ti ti-alert-circle"></i> Unknown
-                        </span>
-                    @endif
-                </div>
-            </div>
-
-            <div class="mt-4">
-                <p class="text-sm text-gray-600 mb-1">Status:
-                    @if ($user->is_active)
-                        <span class="text-green-600 font-semibold">Aktif</span>
-                    @else
-                        <span class="text-yellow-600 font-semibold">Tidak Aktif</span>
-                    @endif
-                </p>
-                <p class="text-sm text-gray-600">Dibuat pada: {{ $user->created_at->format('d M Y H:i') }}</p>
-                <p class="text-sm text-gray-600">Terakhir diperbarui: {{ $user->updated_at->format('d M Y H:i') }}</p>
-            </div>
-
-            <div class="border border-gray-400 mt-2"></div>
-
-            <div class="mt-4 flex justify-between items-center">
-                <a href="{{ route('users.edit', $user->id) }}" class="text-blue-600 hover:text-blue-800 transition" title="Edit User">
-                    <i class="ti ti-pencil text-xl"></i>
-                </a>
-                <form action="{{ route('users.destroy', $user->id) }}" method="POST" onsubmit="return confirm('Yakin hapus user {{ $user->name }}?')" class="inline-block">
-                    @csrf
-                    @method('DELETE')
-                    <button type="submit" class="text-red-600 hover:text-red-800 transition" title="Hapus User">
-                        <i class="ti ti-trash text-xl"></i>
-                    </button>
-                </form>
+    <div class="bg-white rounded-2xl p-6 shadow-md hover:shadow-xl transition-all duration-300 relative overflow-hidden">
+        <div class="flex justify-between items-center mb-4">
+            <div class="font-semibold text-sm text-[#475569] tracking-wide truncate">👤 {{ $user->name }}</div>
+            <div class="flex items-center gap-2">
+                <span class="text-xs font-semibold text-[#475569] truncate max-w-[100px]">{{ $user->email }}</span>
+                <i class="fas fa-chevron-down text-[#94A3B8] text-xs"></i>
             </div>
         </div>
+        <div class="text-base font-semibold text-[#1E293B] mb-2">
+            Role:
+            @if ($user->role_id == 1)
+                <span class="text-green-600">Admin</span>
+            @elseif ($user->role_id == 2)
+                <span class="text-blue-600">Staff</span>
+            @else
+                <span class="text-gray-500">Unknown</span>
+            @endif
+        </div>
+        <div class="flex items-center text-sm text-[#94A3B8] mb-5">
+            <i class="fas fa-circle {{ $user->is_active ? 'text-green-500' : 'text-yellow-500' }} mr-2 text-xs"></i>
+            <span class="mr-1 font-semibold">{{ $user->is_active ? 'Aktif' : 'Tidak Aktif' }}</span>
+            <span class="italic">| Dibuat: {{ $user->created_at->format('d M Y') }}</span>
+        </div>
+        <div class="flex space-x-4 z-10 relative">
+            <a href="{{ route('users.edit', $user->id) }}"
+                class="flex-1 text-sm font-semibold text-[#3B82F6] border border-[#3B82F6] rounded-lg py-2 hover:bg-[#EFF6FF] transition duration-200 text-center">
+                <i class="ti ti-pencil mr-1"></i> Edit
+            </a>
+            <form action="{{ route('users.destroy', $user->id) }}" method="POST"
+                onsubmit="return confirm('Yakin hapus user {{ $user->name }}?')" class="flex-1">
+                @csrf
+                @method('DELETE')
+                <button type="submit"
+                    class="w-full text-sm font-semibold text-[#EF4444] border border-[#FCA5A5] rounded-lg py-2 hover:bg-[#FEE2E2] transition duration-200">
+                    <i class="ti ti-trash mr-1"></i> Hapus
+                </button>
+            </form>
+        </div>
+        <img
+            src="https://img.freepik.com/free-vector/business-people-working_23-2149020344.jpg?w=740&t=st=1717560500~exp=1717561100~hmac=4d849b52f9e9b90f3956d9b9a590a65a2d9d195b40e8da8262a3db04c54c3d21"
+            alt="User Illustration"
+            class="absolute -bottom-2 -right-4 w-32 h-auto opacity-10 pointer-events-none select-none"
+        />
+    </div>
         @empty
             <p class="col-span-full text-center text-gray-600">Tidak ada user ditemukan.</p>
         @endforelse

@@ -3,83 +3,105 @@
 @section('title', 'Edit User')
 
 @section('content')
-<div class="max-w-xl mx-auto mt-10 bg-white p-6 rounded shadow">
-    <h2 class="text-xl font-bold mb-6">Edit User</h2>
-
-    @if (session('success'))
-        <div class="bg-green-100 text-green-800 p-3 rounded mb-4">
-            {{ session('success') }}
-        </div>
-    @endif
-
-    <form action="{{ route('users.update', $user->id) }}" method="POST">
-        @csrf
-        @method('PUT')
-
-        <div class="mb-4">
-            <label class="block mb-1">Nama</label>
-            <input 
-                type="text" 
-                name="name" 
-                class="w-full border rounded px-3 py-2 text-sm" 
-                value="{{ old('name', $user->name) }}"
-            >
-            @error('name') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
-        </div>
-
-        <div class="mb-4">
-            <label class="block mb-1">Email</label>
-            <input 
-                type="email" 
-                name="email" 
-                class="w-full border rounded px-3 py-2 text-sm" 
-                value="{{ old('email', $user->email) }}"
-            >
-            @error('email') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
-        </div>
-
-        <div class="mb-4">
-            <label class="block mb-1">Peran</label>
-            <select name="role_id" class="w-full border rounded px-3 py-2 text-sm">
-                <option value="">-- Pilih Peran --</option>
-                @foreach($roles as $role)
-                    <option value="{{ $role->id }}" {{ old('role_id', $user->role_id) == $role->id ? 'selected' : '' }}>
-                        {{ $role->name }}
-                    </option>
-                @endforeach
-            </select>
-            @error('role_id') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
-        </div>
-
-        <div class="mb-4 flex items-start gap-2">
-            <input 
-                type="checkbox" 
-                name="reset_password" 
-                id="reset_password" 
-                class="mt-1"
-            >
-            <label for="reset_password" class="text-sm text-gray-700">
-                Reset password ke default <strong>12345678</strong>
-            </label>
-        </div>
-
-        <div class="mb-4">
-            <label class="inline-flex items-center">
-                <input type="checkbox" name="is_active" value="1" 
-                    {{ old('is_active', isset($user) ? $user->is_active : true) ? 'checked' : '' }} 
-                    class="form-checkbox">
-                <span class="ml-2">User Active</span>
-            </label>
-        </div>
-
-        <div class="flex justify-between items-center mt-6">
-            <a href="{{ route('users.index') }}" class="text-sm text-gray-500 hover:underline">
+<div class="max-w-3xl mx-auto mt-10">
+    <div class="bg-white rounded-2xl p-6 shadow-md hover:shadow-xl transition-all duration-300 relative overflow-hidden">
+        <div class="flex justify-between items-center mb-6">
+            <h2 class="text-xl font-bold text-[#1E293B] tracking-tight">✏️ Edit User</h2>
+            <a href="{{ route('users.index') }}" class="text-sm text-gray-500 hover:text-black transition">
                 ← Kembali
             </a>
-            <button type="submit" class="bg-black text-white px-4 py-2 text-sm rounded hover:bg-white hover:text-black shadow">
-                Simpan Perubahan
-            </button>
         </div>
-    </form>
+
+        @if (session('success'))
+            <div class="bg-green-100 text-green-800 p-3 rounded mb-4 text-sm font-medium">
+                {{ session('success') }}
+            </div>
+        @endif
+
+        <form action="{{ route('users.update', $user->id) }}" method="POST" class="space-y-5">
+            @csrf
+            @method('PUT')
+
+            <div>
+                <label class="block mb-1 text-sm font-medium text-gray-700">Nama</label>
+                <input 
+                    type="text" 
+                    name="name" 
+                    class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring focus:border-blue-300" 
+                    value="{{ old('name', $user->name) }}"
+                >
+                @error('name') 
+                    <span class="text-red-500 text-sm">{{ $message }}</span> 
+                @enderror
+            </div>
+
+            <div>
+                <label class="block mb-1 text-sm font-medium text-gray-700">Email</label>
+                <input 
+                    type="email" 
+                    name="email" 
+                    class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring focus:border-blue-300" 
+                    value="{{ old('email', $user->email) }}"
+                >
+                @error('email') 
+                    <span class="text-red-500 text-sm">{{ $message }}</span> 
+                @enderror
+            </div>
+
+            <div>
+                <label class="block mb-1 text-sm font-medium text-gray-700">Peran</label>
+                <select name="role_id" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring focus:border-blue-300">
+                    <option value="">-- Pilih Peran --</option>
+                    @foreach($roles as $role)
+                        <option value="{{ $role->id }}" {{ old('role_id', $user->role_id) == $role->id ? 'selected' : '' }}>
+                            {{ $role->name }}
+                        </option>
+                    @endforeach
+                </select>
+                @error('role_id') 
+                    <span class="text-red-500 text-sm">{{ $message }}</span> 
+                @enderror
+            </div>
+
+            <div class="flex items-start gap-2">
+                <input 
+                    type="checkbox" 
+                    name="reset_password" 
+                    id="reset_password" 
+                    class="mt-1"
+                >
+                <label for="reset_password" class="text-sm text-gray-700">
+                    Reset password ke default <strong>12345678</strong>
+                </label>
+            </div>
+
+            <div>
+                <label class="inline-flex items-center text-sm text-gray-700">
+                    <input 
+                        type="checkbox" 
+                        name="is_active" 
+                        value="1" 
+                        {{ old('is_active', $user->is_active) ? 'checked' : '' }} 
+                        class="form-checkbox"
+                    >
+                    <span class="ml-2">User Active</span>
+                </label>
+            </div>
+
+            <div class="flex justify-end gap-4 pt-4">
+                <button 
+                    type="submit" 
+                    class="text-sm font-semibold text-[#3B82F6] border border-[#3B82F6] rounded-lg px-4 py-2 hover:bg-[#EFF6FF] transition duration-200"
+                >
+                    <i class="fas fa-save mr-1"></i> Simpan Perubahan
+                </button>
+            </div>
+        </form>
+        <img
+            src="https://img.freepik.com/free-vector/credit-card-concept-illustration_114360-2006.jpg?w=740&t=st=1717560400~exp=1717561000~hmac=fcc215e0a8d07a18cd3ae74c1b29149eb6cf6e0e4c82f347ee16bead378db0e8"
+            alt="Decoration"
+            class="absolute -bottom-2 -right-4 w-40 h-auto opacity-10 pointer-events-none select-none"
+        />
+    </div>
 </div>
 @endsection
