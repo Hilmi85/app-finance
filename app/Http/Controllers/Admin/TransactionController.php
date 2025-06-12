@@ -9,10 +9,8 @@ class TransactionController extends Controller
 {
     public function index()
     {
-        // Ambil semua transaksi beserta relasi journal dan vendor
-        $transactions = Transaction::with(['journal', 'vendor'])->latest()->get();
+        $transactions = Transaction::with(['journal', 'partner'])->latest()->get();
 
-        // Kirim ke view
         return view('admin.data_transaction.transactions', compact('transactions'));
     }
 }

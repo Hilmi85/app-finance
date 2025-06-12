@@ -1,22 +1,34 @@
 <?php
+
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use App\Models\Journal;
+
 class Transaction extends Model
 {
+    use HasFactory;
+
+    protected $table = 'transactions'; 
+
     protected $fillable = [
-        'journal_id', 'type', 'amount', 'payment_method', 'vendor_id', 'file_url'
+        'partner_id',
+        'amount',
+        'type',
+        'status',
+        'payment_method',
+        'journal_id',
+        'created_at',
+        'updated_at',
     ];
+
+    public function partner()
+    {
+        return $this->belongsTo(Partner::class);
+    }
 
     public function journal()
     {
         return $this->belongsTo(Journal::class);
-    }
-
-    public function vendor()
-    {
-        return $this->belongsTo(Vendor::class);
     }
 }

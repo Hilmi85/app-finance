@@ -4,13 +4,18 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
-// use App\Models\Vendor; // Jika nanti ambil data dari database
+use App\Models\Partner;
 
 class VendorController extends Controller
 {
     public function index()
     {
-        // Nanti bisa ditambahkan: $vendors = Vendor::all();
-        return view('admin.data_vendor.vendors');
+        $partners = Partner::all();
+        return view('admin.data_vendor.vendors', compact('partners'));
+    }
+
+    public function create()
+    {
+        return view('admin.data_vendor.create');
     }
 }

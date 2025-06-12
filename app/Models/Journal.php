@@ -6,13 +6,5 @@ use Illuminate\Database\Eloquent\Model;
 
 class Journal extends Model
 {
-    protected $fillable = [
-        'date',
-        'description',
-        'reference',
-        'product_id',
-        'created_by',
-        'approved_by',
-        'status',
-    ];
+    //
 }
