@@ -86,7 +86,14 @@ Route::middleware(['web', 'auth', 'is_admin'])->group(function () {
     Route::delete('/admin/journals/{id}', [JournalController::class, 'destroy'])->name('journals.destroy');
     Route::get('/admin/journals/{id}', [JournalController::class, 'show'])->name('journals.show');
 
+    // JOURNAL ENTRIES
     Route::get('/admin/journals-entries', [JournalEntriesController::class, 'index'])->name('journals.entries');
+    Route::get('/admin/journals-entries/create', [JournalEntriesController::class, 'create'])->name('journals.entries.create');
+    Route::post('/admin/journals-entries', [JournalEntriesController::class, 'store'])->name('journals.entries.store');
+    Route::get('/admin/journals-entries/{id}/edit', [JournalEntriesController::class, 'edit'])->name('journals.entries.edit');
+    Route::put('/admin/journals-entries/{id}', [JournalEntriesController::class, 'update'])->name('journals.entries.update');
+    Route::delete('/admin/journals-entries/{id}', [JournalEntriesController::class, 'destroy'])->name('journals.entries.destroy');
+    
     // REQUEST
     Route::get('/admin/requests', [RequestController::class, 'index'])->name('requests.index');
     Route::get('/admin/requests/create', [RequestController::class, 'create'])->name('requests.create');
