@@ -1,7 +1,7 @@
 <?php
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\DashboardController;
-use App\Http\Controllers\Admin\RoleController;
+use App\Http\Controllers\Admin\JournalEntriesController;
 use App\Http\Controllers\Admin\TransactionController;
 use App\Http\Controllers\Admin\BudgetController;
 use App\Http\Controllers\Admin\ProjectController;
@@ -86,6 +86,7 @@ Route::middleware(['web', 'auth', 'is_admin'])->group(function () {
     Route::delete('/admin/journals/{id}', [JournalController::class, 'destroy'])->name('journals.destroy');
     Route::get('/admin/journals/{id}', [JournalController::class, 'show'])->name('journals.show');
 
+    Route::get('/admin/journals-entries', [JournalEntriesController::class, 'index'])->name('journals.entries');
     // REQUEST
     Route::get('/admin/requests', [RequestController::class, 'index'])->name('requests.index');
     Route::get('/admin/requests/create', [RequestController::class, 'create'])->name('requests.create');
