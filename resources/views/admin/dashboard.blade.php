@@ -86,30 +86,33 @@
         </div>
 
         <!-- Revenue and Orders Cards -->
-        <div class="md:col-span-4 grid grid-cols-2 gap-4">
-        @php
-            $cards = [
-            ['label'=>'Total Revenue', 'value'=>'$8365.00','icon'=>'fas fa-dollar-sign','color'=>'#3B82F6', 'bg'=>'from-blue-100 to-white'],
-            ['label'=>'New Order','value'=>'722','icon'=>'fas fa-shopping-cart','color'=>'#10B981', 'bg'=>'from-emerald-100 to-white'],
-            ['label'=>'Sessions','value'=>'181','icon'=>'fas fa-coins','color'=>'#FBBF24', 'bg'=>'from-yellow-100 to-white'],
-            ['label'=>'Avg. Order Value','value'=>'$1025.50','icon'=>'fas fa-gem','color'=>'#F43F5E', 'bg'=>'from-pink-100 to-white'],
-            ];
-        @endphp
-        @foreach($cards as $card)
-            <div class="bg-gradient-to-br {{ ''.$card['bg'] }} rounded-2xl p-4 shadow-md hover:shadow-xl transition-all duration-300 relative overflow-hidden">
+        <div class="md:col-span-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
+    @php
+        $cards = [
+            ['label' => 'Total Revenue', 'value' => '$8365', 'icon' => 'fas fa-dollar-sign', 'color' => '#3B82F6', 'bg' => 'from-blue-100 to-white'],
+            ['label' => 'New Order', 'value' => '722', 'icon' => 'fas fa-shopping-cart', 'color' => '#10B981', 'bg' => 'from-emerald-100 to-white'],
+            ['label' => 'Sessions', 'value' => '181', 'icon' => 'fas fa-coins', 'color' => '#FBBF24', 'bg' => 'from-yellow-100 to-white'],
+            ['label' => 'Avg. Order Value', 'value' => '$1025', 'icon' => 'fas fa-gem', 'color' => '#F43F5E', 'bg' => 'from-pink-100 to-white'],
+        ];
+    @endphp
+
+    @foreach ($cards as $card)
+        <div class="bg-gradient-to-br {{ $card['bg'] }} rounded-2xl p-4 shadow-md hover:shadow-xl transition-all duration-300 relative overflow-hidden">
             <div class="flex justify-between items-start mb-4">
                 <div>
-                <div class="uppercase text-[10px] text-[#64748B] tracking-widest mb-5">{{ $card['label'] }}</div>
-                <div class="text-2xl font-extrabold text-[#1E293B] mt-1">{{ $card['value'] }}</div>
+                    <div class="uppercase text-[10px] text-[#64748B] tracking-widest mb-5">{{ $card['label'] }}</div>
+                    <div class="text-2xl font-extrabold text-[#1E293B] mt-1">{{ $card['value'] }}</div>
                 </div>
-                <div class="flex items-center justify-center w-9 h-9 rounded-full bg-white shadow text-[{{ $card['color'] }}] border border-[{{ $card['color'] }}] hover:bg-opacity-80 transition">
-                <i class="{{ $card['icon'] }}"></i>
+                <div class="flex items-center justify-center w-9 h-9 rounded-full bg-white shadow transition hover:bg-opacity-80"
+                     style="color: {{ $card['color'] }}; border: 1px solid {{ $card['color'] }};">
+                    <i class="{{ $card['icon'] }}"></i>
                 </div>
             </div>
             <img src="https://img.icons8.com/fluency/48/graph-report.png"
-                class="absolute bottom-2 right-2 w-8 h-8 opacity-10 pointer-events-none select-none" alt="Chart decoration" />
-            </div>
-        @endforeach
+                 class="absolute bottom-2 right-2 w-8 h-8 opacity-10 pointer-events-none select-none"
+                 alt="Chart decoration" />
+        </div>
+    @endforeach
         </div>
 
     </div>
@@ -118,34 +121,34 @@
     <div class="grid grid-cols-1 md:grid-cols-12 gap-4 mb-5">
 
         {{-- Monthly Report --}}
-        <section class="md:col-span-6 bg-white rounded-2xl p-6 shadow-md select-none flex flex-col h-[440px] overflow-y-auto scrollbar-hide">
-        <div class="flex justify-between items-center mb-6">
-            <h3 class="font-semibold text-lg text-[#1E293B]">Monthly Report</h3>
-            <div class="relative inline-block text-left">
-            <button id="dropdownBtn" type="button"
-                class="inline-flex justify-center items-center space-x-2 text-sm text-[#475569] border border-[#CBD5E1] rounded-lg px-4 py-2 hover:bg-[#F1F5F9] focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-1 transition"
-                aria-expanded="false" aria-haspopup="true">
-                <i class="fas fa-calendar-alt"></i>
-                <span id="selectedOption">This Month</span>
-                <i class="fas fa-chevron-down text-xs"></i>
-            </button>
+        <section class="md:col-span-6 bg-white rounded-2xl p-6 shadow-md select-none flex flex-col min-h-[440px] overflow-y-auto scrollbar-hide">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="font-semibold text-lg text-[#1E293B]">Monthly Report</h3>
+                <div class="relative inline-block text-left">
+                    <button id="dropdownBtn" type="button"
+                        class="inline-flex justify-center items-center space-x-2 text-sm text-[#475569] border border-[#CBD5E1] rounded-lg px-4 py-2 hover:bg-[#F1F5F9] focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-1 transition"
+                        aria-expanded="false" aria-haspopup="true">
+                        <i class="fas fa-calendar-alt"></i>
+                        <span id="selectedOption">This Month</span>
+                        <i class="fas fa-chevron-down text-xs"></i>
+                    </button>
 
-            <!-- Dropdown menu -->
-            <div id="dropdownMenu"
-                class="origin-top-right absolute right-0 mt-2 w-40 rounded-md shadow-lg bg-white ring-1 ring-black ring-opacity-5 focus:outline-none opacity-0 pointer-events-none transition-opacity duration-200 z-10">
-                <div class="py-1">
-                <button class="block w-full text-left px-4 py-2 text-sm text-[#475569] hover:bg-blue-100 hover:text-blue-700 focus:bg-blue-100 focus:text-blue-700 transition" data-value="Today">Today</button>
-                <button class="block w-full text-left px-4 py-2 text-sm text-[#475569] hover:bg-blue-100 hover:text-blue-700 focus:bg-blue-100 focus:text-blue-700 transition" data-value="Last Week">Last Week</button>
-                <button class="block w-full text-left px-4 py-2 text-sm text-[#475569] hover:bg-blue-100 hover:text-blue-700 focus:bg-blue-100 focus:text-blue-700 transition" data-value="Last Month">Last Month</button>
-                <button class="block w-full text-left px-4 py-2 text-sm text-[#475569] hover:bg-blue-100 hover:text-blue-700 focus:bg-blue-100 focus:text-blue-700 transition" data-value="This Year">This Year</button>
+                    <!-- Dropdown menu -->
+                    <div id="dropdownMenu"
+                        class="origin-top-right absolute right-0 mt-2 w-40 rounded-md shadow-lg bg-white ring-1 ring-black ring-opacity-5 focus:outline-none opacity-0 pointer-events-none transition-opacity duration-200 z-10">
+                        <div class="py-1">
+                            <button class="block w-full text-left px-4 py-2 text-sm text-[#475569] hover:bg-blue-100 hover:text-blue-700" data-value="Today">Today</button>
+                            <button class="block w-full text-left px-4 py-2 text-sm text-[#475569] hover:bg-blue-100 hover:text-blue-700" data-value="Last Week">Last Week</button>
+                            <button class="block w-full text-left px-4 py-2 text-sm text-[#475569] hover:bg-blue-100 hover:text-blue-700" data-value="Last Month">Last Month</button>
+                            <button class="block w-full text-left px-4 py-2 text-sm text-[#475569] hover:bg-blue-100 hover:text-blue-700" data-value="This Year">This Year</button>
+                        </div>
+                    </div>
                 </div>
             </div>
-            </div>
-        </div>
 
-        <div class="flex-grow relative w-full">
-            <canvas id="reportChart" class="!w-full !h-full"></canvas>
-        </div>
+            <div class="flex-grow relative w-full h-[320px]">
+                <canvas id="reportChart" class="absolute top-0 left-0 w-full h-full"></canvas>
+            </div>
         </section>
 
         <!-- Section Cash Flow -->

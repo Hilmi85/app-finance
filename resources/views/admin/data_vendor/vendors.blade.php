@@ -1,84 +1,114 @@
 @extends('layouts.app')
 
 @section('content')
-<div class="container mx-auto px-6 py-12 max-w-7xl">
-    <nav class="text-sm text-gray-500 mb-1" aria-label="Breadcrumb">
+<div class="container mx-auto mt-10 px-4">
+    <!-- Breadcrumb -->
+    <nav class="text-sm text-gray-500 mb-10" aria-label="Breadcrumb">
         <div class="flex justify-end text-xs text-[#94A3B8] mb-4 space-x-1 select-none">
             <span> Admin | <a href="{{ route('dashboard') }}" class="hover:underline hover:text-gray-700">Dashboard</a></span>
-            <i class="fas fa-chevron-right text-[#3B82F6]"></i>
-            <span class="text-[#3B82F6] font-semibold">Partner</span>
+                <i class="fas fa-chevron-right text-[#3B82F6]"></i>
+            <span class="text-[#3B82F6] font-semibold"> Vendors</span>
         </div>
     </nav>
 
-    <div class="flex justify-between items-center mb-8">
-        <div>
-            <h2 class="font-semibold text-[#1E293B] mb-4">Partner</h2>
-        </div>
-        <a href="{{ route('partners.create') }}"
-           class="inline-flex items-center px-6 py-3 bg-gray-900 text-white font-semibold rounded-full shadow-md hover:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-gray-900 focus:ring-offset-2 transition">
-            + Tambah Partner
+    <!-- Title -->
+    <div class="flex justify-between items-center mb-4">
+        <h2 class="text-lg font-semibold text-slate-800">Vendors</h2>
+        <a href="{{ route('vendors.create') }}" class="bg-black text-white px-4 py-2 rounded-md hover:bg-gray-800 transition">
+            Add Vendor
         </a>
     </div>
 
-    @if($partners->count() > 0)
-    <div class="overflow-x-auto bg-white rounded-lg shadow ring-1 ring-gray-200">
-        <table class="min-w-full divide-y divide-gray-200">
-            <thead class="bg-gray-50">
+    <div class="flex flex-wrap justify-between items-center mb-4 gap-2">
+        <!-- Entries per page -->
+        <div>
+            <select class="border border-gray-300 rounded-md px-2 py-1 text-sm">
+                <option>10</option>
+                <option>25</option>
+                <option>50</option>
+                <option>100</option>
+            </select>
+            <span class="text-sm text-gray-600">entries per page</span>
+        </div>
+
+        <!-- Search -->
+        <div>
+            <input type="text" placeholder="Search..." class="border border-gray-300 rounded-md px-3 py-2 text-sm" />
+        </div>
+    </div>
+
+    <!-- Table Wrapper -->
+    <div class="bg-white shadow-md rounded-lg overflow-x-auto">
+        <table class="min-w-full text-sm text-left text-gray-600 divide-y divide-gray-200">
+            <thead class="bg-gray-100 text-xs font-semibold uppercase text-gray-500">
                 <tr>
-                    <th class="px-6 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">Nama</th>
-                    <th class="px-6 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">Tipe</th>
-                    <th class="px-6 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">Kontak</th>
-                    <th class="px-6 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">Email</th>
-                    <th class="px-6 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">No. HP</th>
-                    <th class="px-6 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">Alamat</th>
-                    <th class="px-6 py-3 text-center text-xs font-semibold text-gray-600 uppercase tracking-wider">Aksi</th>
+                    <th class="px-6 py-4">Nama Vendor</th>
+                    <th class="px-6 py-4">Tipe</th>
+                    <th class="px-6 py-4">Kontak</th>
+                    <th class="px-6 py-4">Email</th>
+                    <th class="px-6 py-4">No. HP</th>
+                    <th class="px-6 py-4">Alamat</th>
+                    <th class="px-6 py-4 text-center">Aksi</th>
                 </tr>
             </thead>
-            <tbody class="bg-white divide-y divide-gray-200">
-                @foreach($partners as $partner)
-                <tr class="hover:bg-gray-50">
-                    <td class="px-6 py-4 whitespace-nowrap text-gray-900 font-medium text-sm">
-                        {{ $partner->name }}
-                    </td>
-                    <td class="px-6 py-4 whitespace-nowrap text-sm capitalize text-blue-700 font-semibold">
-                        {{ $partner->type }}
-                    </td>
-                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-800">
-                        {{ $partner->contact_person ?? '-' }}
-                    </td>
-                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-700">
-                        {{ $partner->email ?? '-' }}
-                    </td>
-                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-700">
-                        {{ $partner->phone ?? '-' }}
-                    </td>
-                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-700 max-w-xs truncate">
-                        {{ $partner->address ?? '-' }}
-                    </td>
-                    <td class="px-6 py-4 whitespace-nowrap text-center text-sm font-medium space-x-4">
-                        <a href="{{ route('partners.edit', $partner->id) }}" title="Edit" class="text-gray-600 hover:text-gray-800">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 inline-block" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                              <path stroke-linecap="round" stroke-linejoin="round" d="M11 17h2m2-2l5-5-3-3-5 5v2a2 2 0 002 2z" />
-                              <path stroke-linecap="round" stroke-linejoin="round" d="M16 5l3 3" />
-                            </svg>
-                        </a>
-                        <form action="{{ route('partners.destroy', $partner->id) }}" method="POST" class="inline" onsubmit="return confirm('Yakin ingin menghapus partner ini?')">
-                            @csrf
-                            @method('DELETE')
-                            <button type="submit" title="Hapus" class="text-red-600 hover:text-red-800 focus:outline-none">
-                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 inline-block" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                  <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-                                </svg>
-                            </button>
-                        </form>
-                    </td>
-                </tr>
-                @endforeach
+            <tbody class="divide-y divide-gray-100 bg-white">
+                @forelse ($vendors as $vendor)
+                    <tr class="hover:bg-gray-50">
+                        <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">{{ $vendor->name }}</td>
+                        <td class="px-6 py-4 text-blue-700 font-medium whitespace-nowrap capitalize">{{ $vendor->type }}</td>
+                        <td class="px-6 py-4 whitespace-nowrap">{{ $vendor->contact_person ?? '-' }}</td>
+                        <td class="px-6 py-4 whitespace-nowrap">{{ $vendor->email ?? '-' }}</td>
+                        <td class="px-6 py-4 whitespace-nowrap">{{ $vendor->phone ?? '-' }}</td>
+                        <td class="px-6 py-4 max-w-sm truncate" title="{{ $vendor->address }}">{{ $vendor->address ?? '-' }}</td>
+                        <td class="px-6 py-4 text-center whitespace-nowrap">
+                            <div class="flex items-center justify-center space-x-3">
+                                <!-- Edit -->
+                                <a href="{{ route('vendors.edit', $vendor->id) }}" title="Edit" class="text-blue-500 hover:text-blue-700">
+                                    <i class="fas fa-edit"></i>
+                                </a>
+
+                                <!-- Delete -->
+                                <form action="{{ route('vendors.destroy', $vendor->id) }}" method="POST" onsubmit="return confirm('Hapus vendor ini?');">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" title="Hapus" class="text-red-500 hover:text-red-700">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                @empty
+                    <tr>
+                        <td colspan="7" class="text-center py-4 text-gray-500">Tidak ada data vendor.</td>
+                    </tr>
+                @endforelse
             </tbody>
+
         </table>
     </div>
-    @else
-    <p class="text-center text-gray-400 text-lg mt-20">Belum ada data partner yang tersedia.</p>
-    @endif
+    <!-- Pagination (Static Example) -->
+    <div class="flex flex-col md:flex-row justify-between items-center mt-6 text-sm text-gray-500">
+        <!-- Info jumlah data -->
+        <div class="mb-2 md:mb-0">
+            Showing 1 to 10 of 100 results
+        </div>
+
+        <!-- Tombol halaman -->
+        <div class="inline-flex overflow-hidden rounded-md shadow-sm bg-gray-800 text-sm">
+            <!-- Tombol sebelumnya -->
+            <span class="px-3 py-2 text-gray-500 cursor-not-allowed select-none">&laquo;</span>
+
+            <!-- Tombol nomor halaman -->
+            <a href="#" class="px-3 py-2 bg-gray-700 text-white font-medium">1</a>
+            <a href="#" class="px-3 py-2 text-gray-300 hover:text-white hover:bg-gray-700 transition">2</a>
+            <a href="#" class="px-3 py-2 text-gray-300 hover:text-white hover:bg-gray-700 transition">3</a>
+            <span class="px-3 py-2 text-gray-500">...</span>
+            <a href="#" class="px-3 py-2 text-gray-300 hover:text-white hover:bg-gray-700 transition">10</a>
+
+            <!-- Tombol selanjutnya -->
+            <a href="#" class="px-3 py-2 text-gray-300 hover:text-white hover:bg-gray-700 transition">&raquo;</a>
+        </div>
+    </div>
 </div>
 @endsection

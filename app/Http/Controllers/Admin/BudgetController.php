@@ -4,8 +4,8 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
-use App\Models\Budget; 
-use App\Models\Project;   
+use App\Models\Budget;
+use App\Models\Project;
 
 class BudgetController extends Controller
 {
@@ -29,9 +29,12 @@ class BudgetController extends Controller
         return view('admin.data_budget.edit', compact('budget', 'projects'));
     }
 
-    public function showBudgets($projectId)
+
+    public function show($id)
     {
-        $project = Project::with('budgets')->findOrFail($projectId);
-        return view('admin.data_budget.budgets', compact('project'));
+        $budget = Project::findOrFail($id);
+        // $budget->load('product');
+        return view('admin.data_budget.show', compact('budget'));
     }
+
 }

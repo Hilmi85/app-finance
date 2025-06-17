@@ -8,106 +8,106 @@
     <link href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-    <!-- Tambahkan ini di head HTML -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
     <style>
-        body {
-            font-family: 'Inter', sans-serif;
-        }
+        /* GLOBAL */
         html, body {
             overflow-x: hidden;
+            font-family: 'Inter', sans-serif;
         }
 
-        .scrollbar-hide::-webkit-scrollbar {
-        display: none;
-        }
         .scrollbar-hide {
-        -ms-overflow-style: none; /* IE and Edge */
-        scrollbar-width: none; /* Firefox */
+            -ms-overflow-style: none; /* IE and Edge */
+            scrollbar-width: none;    /* Firefox */
         }
-
-
-        /* SIDEBAR */
-         #sidebar.collapsed {
-            width: 64px !important; /* hanya ikon */
-        }
-
-        #sidebar.collapsed .sidebar-label {
+        .scrollbar-hide::-webkit-scrollbar {
             display: none;
         }
 
-    #sidebar {
-        transition: width 0.3s ease;
-    }
+        /* TOP NAVIGATION */
+        #topNav {
+            transition: margin-left 0.3s ease;
+        }
+        #topNav.shrink {
+            margin-left: 4rem !important;
+        }
 
-    #sidebar.collapsed .sidebar-label {
-        display: none;
-    }
+        /* SIDEBAR */
+        #sidebar {
+            transition: width 0.3s ease;
+        }
+        #sidebar.collapsed {
+            width: 5rem !important; /* hanya ikon, lebar sidebar saat tertutup */
+        }
+        #sidebar.collapsed .sidebar-label,
+        #sidebar.collapsed .sidebar-logo-text {
+            display: none;
+        }
+        #sidebar .sidebar-logo-text {
+            display: inline;
+        }
 
-    #mainContent {
-        transition: margin-left 0.3s ease;
-    }
-
-    #mainContent.shrink {
-        margin-left: 64px !important;
-    }
-
-    /* Menyesuaikan posisi search bar dan toggle */
-    #topNav {
-        transition: margin-left 0.3s ease;
-    }
-
-    #topNav.shrink {
-        margin-left: 64px !important;
-    }
+        /* MAIN CONTENT */
+        #mainContent {
+            transition: margin-left 0.3s ease;
+        }
+        #mainContent.ml-16 {
+            margin-left: 4rem !important;
+        }
+        #mainContent.shrink {
+            margin-left: 64px !important;
+        }
 
     </style>
 </head>
 <body class="bg-[#F9FAFC] text-[#1E293B]">
 
-    {{-- Header/Navbar di atas --}}
-    @include('layouts.header')
+    @include('layouts.header') <!-- Navbar -->
 
     <div class="flex pt-16">
-    @include('layouts.navbar') <!-- Sidebar -->
 
-    <main id="mainContent" class="flex-1 transition-all duration-300 ease-in-out ml-64 px-4">
-        @yield('content')
-    </main>
-</div>
+        @include('layouts.navbar') <!-- Sidebar -->
 
-    {{-- Sidebar toggle logic --}}
-    <script>
-        document.addEventListener("DOMContentLoaded", function () {
-            const sidebarToggle = document.getElementById("sidebarToggle");
-            const sidebar = document.getElementById("sidebar");
-            const mainContent = document.getElementById("mainContent");
-            const topNav = document.getElementById("topNav");
+        <main id="mainContent" class="flex-1 transition-all duration-300 ease-in-out ml-64 px-4">
+            @yield('content')
+        </main>
 
-            function toggleSidebar() {
-                sidebar.classList.toggle("collapsed");
+    </div>
 
-                if (sidebar.classList.contains("collapsed")) {
-                    mainContent.classList.remove("ml-64");
-                    mainContent.classList.add("ml-16");
 
-                    topNav.classList.remove("ml-64");
-                    topNav.classList.add("shrink");
-                } else {
-                    mainContent.classList.remove("ml-16");
-                    mainContent.classList.add("ml-64");
+<script>
+    //{{-- Sidebar toggle logic --}}
+    document.addEventListener("DOMContentLoaded", function () {
+        const sidebarToggle = document.getElementById("sidebarToggle");
+        const sidebar = document.getElementById("sidebar");
+        const mainContent = document.getElementById("mainContent");
+        const topNav = document.getElementById("topNav");
 
-                    topNav.classList.remove("shrink");
-                    topNav.classList.add("ml-64");
-                }
+        function toggleSidebar() {
+            sidebar.classList.toggle("collapsed");
+
+            if (sidebar.classList.contains("collapsed")) {
+                mainContent.classList.remove("ml-64");
+                mainContent.classList.add("ml-16");
+
+                topNav.classList.remove("ml-64");
+                topNav.classList.add("shrink");
+            } else {
+                mainContent.classList.remove("ml-16");
+                mainContent.classList.add("ml-64");
+
+                topNav.classList.remove("shrink");
+                topNav.classList.add("ml-64");
             }
+        }
 
-            sidebarToggle?.addEventListener("click", toggleSidebar);
-            document.getElementById("mobileMenuBtn")?.addEventListener("click", toggleSidebar);
-        });
+        sidebarToggle?.addEventListener("click", toggleSidebar);
+        document.getElementById("mobileMenuBtn")?.addEventListener("click", toggleSidebar);
+    });
 
-        //DIAGRAM REPORT
-        const ctx = document.getElementById('reportChart').getContext('2d');
+    //DIAGRAM REPORT
+    const ctx = document.getElementById('reportChart').getContext('2d');
     new Chart(ctx, {
         type: 'bar',
         data: {
@@ -278,10 +278,23 @@
         });
     });
 
+    //Confirm Logout
+    function confirmLogout() {
+        if (confirm("Apakah Anda yakin ingin logout?")) {
+            document.getElementById('logout-form').submit();
+        }
+    }
 
-    </script>
+    document.addEventListener('alpine:init', () => {
+        Alpine.store('sidebar', {
+            collapsed: false
+        });
+    });
+
+
+
+</script>
+
 </body>
-
 <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
-
 </html>

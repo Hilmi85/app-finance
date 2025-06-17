@@ -1,55 +1,67 @@
 @extends('layouts.app')
 
 @section('content')
-<div class="container mx-auto px-6 py-12 max-w-7xl">
-    <nav class="text-sm text-gray-500 mb-1" aria-label="Breadcrumb">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-10">
+    <!-- Breadcrumb -->
+    <nav class="text-sm text-gray-500 mb-10" aria-label="Breadcrumb">
         <div class="flex justify-end text-xs text-[#94A3B8] mb-4 space-x-1 select-none">
             <span> Admin | <a href="{{ route('dashboard') }}" class="hover:underline hover:text-gray-700">Dashboard</a></span>
-            <i class="fas fa-chevron-right text-[#3B82F6]"></i>
-            <span class="text-[#3B82F6] font-semibold"> Project</span>
+                <i class="fas fa-chevron-right text-[#3B82F6]"></i>
+            <span class="text-[#3B82F6] font-semibold"> Transaction</span>
         </div>
     </nav>
 
-    <div class="flex justify-between items-center mb-8">
-        <div>
-            <h2 class="font-semibold text-[#1E293B] mb-4">Project</h2>
-        </div>
-        <a href="{{ route('projects.create') }}"
-           class="inline-flex items-center px-6 py-3 bg-gray-900 text-white font-semibold rounded-full shadow-md hover:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-gray-900 focus:ring-offset-2 transition">
-            + Tambah Project
+    <!-- Title -->
+    <div class="flex justify-between items-center mb-4">
+        <h2 class="text-lg font-semibold text-slate-800">Transaction</h2>
+        <a href="{{ route('transactions.create') }}" class="bg-black text-white px-4 py-2 rounded-md hover:bg-gray-800 transition">
+            Add Transactions
         </a>
     </div>
 
+    <div class="flex flex-wrap justify-between items-center mb-4 gap-2">
+        <!-- Entries per page -->
+        <div>
+            <select class="border border-gray-300 rounded-md px-2 py-1 text-sm">
+                <option>10</option>
+                <option>25</option>
+                <option>50</option>
+                <option>100</option>
+            </select>
+            <span class="text-sm text-gray-600">entries per page</span>
+        </div>
+
+        <!-- Search -->
+        <div>
+            <input type="text" placeholder="Search..." class="border border-gray-300 rounded-md px-3 py-2 text-sm" />
+        </div>
+    </div>
+
+    <!-- Table -->
     @if($transactions->count() > 0)
-    <div class="overflow-x-auto bg-white rounded-lg shadow ring-1 ring-gray-200">
-        <table class="min-w-full divide-y divide-gray-200">
-            <thead class="bg-gray-50">
+    <div class="overflow-x-auto shadow rounded-lg bg-white">
+        <table class="min-w-full divide-y divide-gray-200 text-left text-sm">
+            <thead class="bg-gray-50 text-[11px] sm:text-xs font-semibold text-gray-600 uppercase tracking-wider">
                 <tr>
-                    <th class="px-6 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">#</th>
-                    <th class="px-6 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">Partner</th>
-                    <th class="px-6 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">Amount</th>
-                    <th class="px-6 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">Type</th>
-                    <th class="px-6 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">Status</th>
-                    <th class="px-6 py-3 text-center text-xs font-semibold text-gray-600 uppercase tracking-wider">Payment Method</th>
-                    <th class="px-6 py-3 text-center text-xs font-semibold text-gray-600 uppercase tracking-wider">Journal</th>
+                    <th class="px-4 py-3 text-left whitespace-nowrap">#</th>
+                    <th class="px-4 py-3 text-left">Partner</th>
+                    <th class="px-4 py-3 text-left">Amount</th>
+                    <th class="px-4 py-3 text-left">Type</th>
+                    <th class="px-4 py-3 text-left">Status</th>
+                    <th class="px-4 py-3 text-center">Payment Method</th>
+                    <th class="px-4 py-3 text-center">Journal</th>
+                    <th class="px-4 py-3 text-left">Tanggal</th>
+                    <th class="px-4 py-3 text-center">Aksi</th>
                 </tr>
             </thead>
-            <tbody class="bg-white divide-y divide-gray-200">
+            <tbody class="bg-white divide-y divide-gray-100">
                 @foreach($transactions as $transaction)
-                <tr class="hover:bg-gray-50">
-                    <td class="px-6 py-4 whitespace-nowrap text-gray-900 font-medium text-sm">
-                        {{ $transaction->id }}
-                    </td>
-                    <td class="px-6 py-4 whitespace-nowrap text-gray-700 text-sm max-w-xs truncate">
-                    {{ $transaction->partner ? $transaction->partner->name : '-' }}
-                    </td>
-                    <td class="px-6 py-4 whitespace-nowrap text-gray-700 text-sm">
-                        Rp {{ number_format($transaction->amount, 0, ',', '.') }}
-                    </td>
-                    <td class="px-6 py-4 whitespace-nowrap text-gray-700 text-sm">
-                        {{ $transaction->type }}
-                    </td>
-                    <td class="px-6 py-4 whitespace-nowrap text-gray-700 text-sm">
+                <tr class="hover:bg-gray-50 transition">
+                    <td class="px-4 py-3 text-slate-800 font-medium whitespace-nowrap">{{ $transaction->id }}</td>
+                    <td class="px-4 py-3 text-slate-600 max-w-[180px] truncate">{{ $transaction->partner->name ?? '-' }}</td>
+                    <td class="px-4 py-3 text-slate-600">Rp {{ number_format($transaction->amount, 0, ',', '.') }}</td>
+                    <td class="px-4 py-3 text-slate-600">{{ $transaction->type }}</td>
+                    <td class="px-4 py-3">
                         @php
                             $statusColors = [
                                 'paid' => 'text-green-600',
@@ -58,57 +70,40 @@
                             ];
                             $statusClass = $statusColors[$transaction->status] ?? 'text-gray-500';
                         @endphp
-                        <span class="{{ $statusClass }} capitalize">{{ $transaction->status }}</span>
+                        <span class="{{ $statusClass }} font-medium capitalize">{{ $transaction->status }}</span>
                     </td>
-                    <td class="px-6 py-4 whitespace-nowrap text-center text-sm">
-                        @if($transaction->payment_method)
-                            <span class="text-gray-700">{{ $transaction->payment_method }}</span>
-                        @else
-                            <span class="text-gray-500">N/A</span>
-                        @endif
+                    <td class="px-4 py-3 text-center">
+                        <span class="{{ $transaction->payment_method ? 'text-slate-700' : 'text-gray-400' }}">
+                            {{ $transaction->payment_method ?? 'N/A' }}
+                        </span>
                     </td>
-                    <td class="px-6 py-4 whitespace-nowrap text-center text-sm">
+                    <td class="px-4 py-3 text-center">
                         @if($transaction->journal)
-                            <a href="{{ route('journals.show', $transaction->journal->id) }}" class="text-blue-600 hover:underline">Lihat Journal</a>
+                            <a href="{{ route('journals.show', $transaction->journal->id) }}"
+                               class="text-blue-600 hover:underline transition duration-200">Lihat Journal</a>
                         @else
-                            <span class="text-gray-500">Tidak ada</span>
+                            <span class="text-gray-400">Tidak ada</span>
                         @endif
-                    <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-sm">
-                        {{ \Carbon\Carbon::parse($transaction->start_date)->format('d M Y') }}
-                        &ndash;
+                    </td>
+                    <td class="px-4 py-3 text-gray-500 whitespace-nowrap">
+                        {{ \Carbon\Carbon::parse($transaction->start_date)->format('d M Y') }} –
                         {{ \Carbon\Carbon::parse($transaction->end_date)->format('d M Y') }}
                     </td>
-                    {{-- <td class="px-6 py-4 whitespace-nowrap text-sm">
-                        @php
-                            $statusColors = [
-                                'ongoing' => 'text-blue-600',
-                                'completed' => 'text-green-600',
-                                'pending' => 'text-yellow-600',
-                                'cancelled' => 'text-red-600',
-                            ];
-                            $statusClass = $statusColors[$transaction->status] ?? 'text-gray-500';
-                        @endphp
-                        <span class="{{ $statusClass }} capitalize">{{ $transaction->status }}</span>
-                    </td> --}}
-                    <td class="px-6 py-4 whitespace-nowrap text-center text-sm font-medium space-x-4">
-                        <a href="{{ route('projects.show', $transaction->id) }}" title="Detail" class="text-gray-700 hover:text-gray-900">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 inline-block" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                              <path stroke-linecap="round" stroke-linejoin="round" d="M15 12H9m12 0a9 9 0 11-18 0 9 9 0 0118 0z" />
-                            </svg>
+                    <td class="px-6 py-4 text-center space-x-3">
+                        <!-- Detail -->
+                        <a href="{{ route('transactions.show', $transaction->id) }}" title="Detail" class="text-slate-600 hover:text-slate-900 transition">
+                            <i class="fas fa-eye mb-2"></i>
                         </a>
-                        <a href="{{ route('projects.edit', $transaction->id) }}" title="Edit" class="text-gray-600 hover:text-gray-800">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 inline-block" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                              <path stroke-linecap="round" stroke-linejoin="round" d="M11 17h2m2-2l5-5-3-3-5 5v2a2 2 0 002 2z" />
-                              <path stroke-linecap="round" stroke-linejoin="round" d="M16 5l3 3" />
-                            </svg>
+                        <!-- Edit -->
+                        <a href="{{ route('transactions.edit', $transaction->id) }}" title="Edit" class="text-blue-500 hover:text-blue-700 transition">
+                            <i class="fas fa-edit mb-2"></i>
                         </a>
-                        <form action="{{ route('projects.destroy', $transaction->id) }}" method="POST" class="inline" onsubmit="return confirm('Yakin ingin menghapus project ini?')">
+                        <!-- Delete -->
+                        <form action="{{ route('transactions.destroy', $transaction->id) }}" method="POST" class="inline-block" onsubmit="return confirm('Yakin ingin menghapus project ini?')">
                             @csrf
                             @method('DELETE')
-                            <button type="submit" title="Hapus" class="text-red-600 hover:text-red-800 focus:outline-none">
-                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 inline-block" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                  <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-                                </svg>
+                            <button type="submit" title="Hapus" class="text-red-500 hover:text-red-700 transition focus:outline-none">
+                                <i class="fas fa-trash-alt"></i>
                             </button>
                         </form>
                     </td>
@@ -117,6 +112,30 @@
             </tbody>
         </table>
     </div>
+    <!-- Pagination (Static Example) -->
+    <div class="flex flex-col md:flex-row justify-between items-center mt-6 text-sm text-gray-500">
+        <!-- Info jumlah data -->
+        <div class="mb-2 md:mb-0">
+            Showing 1 to 10 of 100 results
+        </div>
+
+        <!-- Tombol halaman -->
+        <div class="inline-flex overflow-hidden rounded-md shadow-sm bg-gray-800 text-sm">
+            <!-- Tombol sebelumnya -->
+            <span class="px-3 py-2 text-gray-500 cursor-not-allowed select-none">&laquo;</span>
+
+            <!-- Tombol nomor halaman -->
+            <a href="#" class="px-3 py-2 bg-gray-700 text-white font-medium">1</a>
+            <a href="#" class="px-3 py-2 text-gray-300 hover:text-white hover:bg-gray-700 transition">2</a>
+            <a href="#" class="px-3 py-2 text-gray-300 hover:text-white hover:bg-gray-700 transition">3</a>
+            <span class="px-3 py-2 text-gray-500">...</span>
+            <a href="#" class="px-3 py-2 text-gray-300 hover:text-white hover:bg-gray-700 transition">10</a>
+
+            <!-- Tombol selanjutnya -->
+            <a href="#" class="px-3 py-2 text-gray-300 hover:text-white hover:bg-gray-700 transition">&raquo;</a>
+        </div>
+    </div>
+
     @else
     <p class="text-center text-gray-400 text-lg mt-20">Belum ada project yang tersedia.</p>
     @endif

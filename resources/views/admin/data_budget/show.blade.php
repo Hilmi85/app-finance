@@ -1,58 +1,74 @@
 @extends('layouts.app')
 
 @section('content')
-<div class="container mx-auto px-4 py-16 max-w-4xl">
-    <form action="" method="POST" class="space-y-6 bg-white p-8 rounded-xl shadow-lg">
-        @csrf
-        <!-- Tambahkan @method('PUT') jika diperlukan -->
-
-        <div class="grid grid-cols-2 gap-6">
-            <div>
-                <label for="name" class="block text-gray-700 font-semibold mb-1">Nama Produk</label>
-                <input type="text" name="name" id="name" value="" required
-                    class="w-full rounded-lg border border-gray-300 px-4 py-3 shadow-sm focus:outline-none focus:ring-2 focus:ring-gray-900 focus:border-gray-900 transition" />
-            </div>
-            <div>
-                <label for="budget" class="block text-gray-700 font-semibold mb-1">Budget (Rp)</label>
-                <input type="number" name="budget" id="budget" value="" required min="0"
-                    class="w-full rounded-lg border border-gray-300 px-4 py-3 shadow-sm focus:outline-none focus:ring-2 focus:ring-gray-900 focus:border-gray-900 transition" />
-            </div>
+<div class="container mx-auto px-6 py-10 max-w-4xl">
+    <!-- Breadcrumb -->
+    <nav class="text-sm text-gray-500 mb-5" aria-label="Breadcrumb">
+        <div class="flex justify-end text-xs text-[#94A3B8] mb-4 space-x-1 select-none">
+            <span> Admin | <a href="{{ route('budgets.index') }}" class="hover:underline hover:text-gray-700">Budgets</a></span>
+            <i class="fas fa-chevron-right text-[#3B82F6]"></i>
+            <span class="text-[#3B82F6] font-semibold">Detail</span>
         </div>
+    </nav>
 
-        <div class="grid grid-cols-2 gap-6">
-            <div>
-                <label for="start_date" class="block text-gray-700 font-semibold mb-1">Tanggal Mulai</label>
-                <input type="date" name="start_date" id="start_date" value="" required
-                    class="w-full rounded-lg border border-gray-300 px-4 py-3 shadow-sm focus:outline-none focus:ring-2 focus:ring-gray-900 focus:border-gray-900 transition" />
-            </div>
-            <div>
-                <label for="end_date" class="block text-gray-700 font-semibold mb-1">Tanggal Selesai</label>
-                <input type="date" name="end_date" id="end_date" value="" required
-                    class="w-full rounded-lg border border-gray-300 px-4 py-3 shadow-sm focus:outline-none focus:ring-2 focus:ring-gray-900 focus:border-gray-900 transition" />
-            </div>
-        </div>
+    <!-- Title -->
+    <h2 class="text-xl font-semibold text-gray-800 mb-6">Detail Budget</h2>
 
-        <div>
-            <label for="description" class="block text-gray-700 font-semibold mb-1">Deskripsi</label>
-            <textarea name="description" id="description" rows="6"
-                class="w-full rounded-lg border border-gray-300 px-4 py-3 shadow-sm focus:outline-none focus:ring-2 focus:ring-gray-900 focus:border-gray-900 transition"></textarea>
-        </div>
+    <!-- Detail Table -->
+    <div class="bg-white rounded-lg shadow ring-1 ring-gray-200 overflow-hidden">
+        <table class="table-auto w-full text-sm text-left text-gray-700 border">
+            <tbody>
+                <tr class="border-b">
+                    <th class="px-6 py-3 font-medium bg-gray-50 w-48">ID</th>
+                    <td class="px-6 py-3">{{ $budget->id }}</td>
+                </tr>
+                <tr class="border-b">
+                    <th class="px-6 py-3 font-medium bg-gray-50">Project</th>
+                    <td class="px-6 py-3">{{ $budget->project->name ?? '-' }}</td>
+                </tr>
+                <tr class="border-b">
+                    <th class="px-6 py-3 font-medium bg-gray-50">Judul</th>
+                    <td class="px-6 py-3">{{ $budget->title ?? '-' }}</td>
+                </tr>
+                <tr class="border-b">
+                    <th class="px-6 py-3 font-medium bg-gray-50">Jumlah</th>
+                    <td class="px-6 py-3">Rp {{ number_format($budget->amount, 0, ',', '.') }}</td>
+                </tr>
+                <tr class="border-b">
+                    <th class="px-6 py-3 font-medium bg-gray-50">Status</th>
+                    <td class="px-6 py-3 capitalize">{{ $budget->status }}</td>
+                </tr>
+                <tr class="border-b">
+                    <th class="px-6 py-3 font-medium bg-gray-50">Dibuat oleh</th>
+                    <td class="px-6 py-3">{{ $budget->created_by ?? '-' }}</td>
+                </tr>
+                <tr class="border-b">
+                    <th class="px-6 py-3 font-medium bg-gray-50">Disetujui oleh</th>
+                    <td class="px-6 py-3">{{ $budget->approve_by ?? '-' }}</td>
+                </tr>
+                <tr class="border-b">
+                    <th class="px-6 py-3 font-medium bg-gray-50">Tanggal Dibuat</th>
+                    <td class="px-6 py-3">{{ $budget->created_at }}</td>
+                </tr>
+                <tr>
+                    <th class="px-6 py-3 font-medium bg-gray-50">Terakhir Diupdate</th>
+                    <td class="px-6 py-3">{{ $budget->updated_at }}</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
 
-        <script src="https://cdn.ckeditor.com/4.21.0/standard/ckeditor.js"></script>
-        <script>
-            CKEDITOR.replace('description');
-        </script>
+    <!-- Actions -->
+    <div class="mt-6 flex justify-end gap-3">
+        <a href="{{ route('budgets.edit', $budget->id) }}"
+           class="inline-flex items-center px-4 py-2 bg-yellow-500 text-white rounded hover:bg-yellow-600">
+            <i class="fas fa-edit mr-2"></i> Edit
+        </a>
 
-        <div class="flex justify-end space-x-4">
-            <button type="reset"
-                class="px-6 py-3 rounded-full border border-gray-900 text-gray-900 font-semibold hover:bg-gray-100 transition">
-                Batal
-            </button>
-            <button type="submit"
-                class="bg-gray-900 text-white px-8 py-3 rounded-full font-semibold hover:bg-gray-700 transition">
-                Simpan
-            </button>
-        </div>
-    </form>
+        <a href="{{ route('budgets.index') }}"
+           class="inline-flex items-center px-4 py-2 bg-gray-100 text-gray-700 border border-gray-300 rounded hover:bg-gray-200">
+            <i class="fas fa-arrow-left mr-2"></i> Kembali
+        </a>
+    </div>
 </div>
 @endsection

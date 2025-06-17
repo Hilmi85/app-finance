@@ -2,6 +2,13 @@
 
 @section('content')
 <div class="container mx-auto px-4 py-16 max-w-4xl">
+    <nav class="text-sm text-gray-500 mb-10" aria-label="Breadcrumb">
+        <div class="flex justify-end text-xs text-[#94A3B8] mb-4 space-x-1 select-none">
+            <span> Admin | <a href="{{ route('projects.index') }}" class="hover:underline hover:text-gray-700"> Projects</a></span>
+            <i class="fas fa-chevron-right text-[#3B82F6]"></i>
+            <span class="text-[#3B82F6] font-semibold"> Detail </span>
+        </div>
+    </nav>
     <div class="bg-white rounded-3xl shadow-xl border border-gray-200 transition hover:shadow-2xl p-8 md:p-10">
         <div class="flex items-center justify-between mb-8 border-b pb-6">
             <div>

@@ -3,7 +3,15 @@
 @section('title', 'Tambah User')
 
 @section('content')
-<div class="max-w-3xl mx-auto mt-10">
+<div class="max-w-3xl mx-auto mt-10 mb-20">
+    <!-- Breadcrumb -->
+    <nav class="text-sm text-gray-500 mb-10" aria-label="Breadcrumb">
+        <div class="flex justify-end text-xs text-[#94A3B8] mb-4 space-x-1 select-none">
+            <span> Admin | <a href="{{ route('users.index') }}" class="hover:underline hover:text-gray-700"> User</a></span>
+            <i class="fas fa-chevron-right text-[#3B82F6]"></i>
+            <span class="text-[#3B82F6] font-semibold"> Add </span>
+        </div>
+    </nav>
     <div class="bg-white rounded-2xl p-6 shadow-md hover:shadow-xl transition-all duration-300 relative overflow-hidden">
         <div class="flex justify-between items-center mb-6">
             <h2 class="text-xl font-bold text-[#1E293B] tracking-tight">➕ Tambah User</h2>
@@ -23,34 +31,34 @@
 
             <div>
                 <label class="block mb-1 text-sm font-medium text-gray-700">Nama</label>
-                <input 
-                    type="text" 
-                    name="name" 
-                    class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring focus:border-blue-300" 
+                <input
+                    type="text"
+                    name="name"
+                    class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring focus:border-blue-300"
                     value="{{ old('name') }}"
                 >
-                @error('name') 
-                    <span class="text-red-500 text-sm">{{ $message }}</span> 
+                @error('name')
+                    <span class="text-red-500 text-sm">{{ $message }}</span>
                 @enderror
             </div>
 
             <div>
                 <label class="block mb-1 text-sm font-medium text-gray-700">Email</label>
-                <input 
-                    type="email" 
-                    name="email" 
-                    class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring focus:border-blue-300" 
+                <input
+                    type="email"
+                    name="email"
+                    class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring focus:border-blue-300"
                     value="{{ old('email') }}"
                 >
-                @error('email') 
-                    <span class="text-red-500 text-sm">{{ $message }}</span> 
+                @error('email')
+                    <span class="text-red-500 text-sm">{{ $message }}</span>
                 @enderror
             </div>
 
             <div>
                 <label class="block mb-1 text-sm font-medium text-gray-700">Peran</label>
-                <select 
-                    name="role_id" 
+                <select
+                    name="role_id"
                     class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring focus:border-blue-300"
                 >
                     <option value="">-- Pilih Peran --</option>
@@ -60,16 +68,16 @@
                         </option>
                     @endforeach
                 </select>
-                @error('role_id') 
-                    <span class="text-red-500 text-sm">{{ $message }}</span> 
+                @error('role_id')
+                    <span class="text-red-500 text-sm">{{ $message }}</span>
                 @enderror
             </div>
 
             <div class="flex items-start gap-2">
-                <input 
-                    type="checkbox" 
-                    disabled 
-                    checked 
+                <input
+                    type="checkbox"
+                    disabled
+                    checked
                     class="mt-1"
                 >
                 <label class="text-sm text-gray-700">
@@ -79,11 +87,11 @@
 
             <div>
                 <label class="inline-flex items-center text-sm text-gray-700">
-                    <input 
-                        type="checkbox" 
-                        name="is_active" 
-                        value="1" 
-                        {{ old('is_active', true) ? 'checked' : '' }} 
+                    <input
+                        type="checkbox"
+                        name="is_active"
+                        value="1"
+                        {{ old('is_active', true) ? 'checked' : '' }}
                         class="form-checkbox"
                     >
                     <span class="ml-2">User Active</span>
@@ -91,8 +99,8 @@
             </div>
 
             <div class="flex justify-end gap-4 pt-4">
-                <button 
-                    type="submit" 
+                <button
+                    type="submit"
                     class="text-sm font-semibold text-[#3B82F6] border border-[#3B82F6] rounded-lg px-4 py-2 hover:bg-[#EFF6FF] transition duration-200"
                 >
                     <i class="fas fa-save mr-1"></i> Simpan User
