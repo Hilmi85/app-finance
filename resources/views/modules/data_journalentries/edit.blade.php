@@ -1,0 +1,85 @@
+@extends('layouts.app')
+@php
+    $user = Auth::user();
+@endphp
+@section('content')
+<div class="container mx-auto px-6 py-10 max-w-3xl">
+    <!-- Breadcrumb -->
+    <nav class="text-sm text-gray-500 mb-5" aria-label="Breadcrumb">
+        <div class="flex justify-end text-xs text-[#94A3B8] mb-4 space-x-1 select-none">
+            <span>
+                Admin |
+                <a href="{{ route($user->role->name . '.entries.index') }}" class="hover:underline hover:text-gray-700"> Entries</a>
+            </span>
+            <i class="fas fa-chevron-right text-[#3B82F6]"></i>
+            <span class="text-[#3B82F6] font-semibold">Edit</span>
+        </div>
+    </nav>
+
+    <!-- Title -->
+    <h2 class="text-xl font-semibold text-gray-800 mb-6">Edit Data Journal Entry</h2>
+
+    <!-- Form -->
+    @if(isset($entry))
+    <form action="{{ route($user->role->name . '.entries.update', $entry->id) }}" method="POST"
+        class="space-y-6 bg-white p-6 rounded-lg shadow ring-1 ring-gray-200">
+        @csrf
+        @method('PUT')
+
+        <!-- Description -->
+        <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">
+                <i class="fas fa-calendar mr-2 text-gray-500"></i>Description <span class="text-red-500">*</span>
+            </label>
+            <input type="text" name="description"
+                class="w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:ring-blue-500 focus:border-blue-500 transition"
+                value="{{ old('description', $entry->description) }}" required>
+        </div>
+
+        <!-- Debit -->
+        <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">
+                <i class="fas fa-align-left mr-2 text-gray-500"></i>Debit <span class="text-red-500">*</span>
+            </label>
+            <input type="number" step="0.01" name="debit"
+                class="w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:ring-blue-500 focus:border-blue-500 transition"
+                value="{{ old('debit', $entry->debit) }}" required>
+        </div>
+
+        <!-- Credit -->
+        <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">
+                <i class="fas fa-link mr-2 text-gray-500"></i>Credit
+            </label>
+            <input type="number" step="0.01" name="credit"
+                class="w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:ring-blue-500 focus:border-blue-500 transition"
+                value="{{ old('credit', $entry->credit) }}">
+        </div>
+
+        <!-- Created At -->
+        <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">
+                <i class="fas fa-box mr-2 text-gray-500"></i>Created At
+            </label>
+            <input type="date" name="created_at" readonly
+                class="w-full px-4 py-2 border border-gray-300 bg-gray-100 text-gray-700 rounded-lg shadow-sm focus:ring-blue-500 focus:border-blue-500 transition"
+                value="{{ optional($entry->created_at)->format('Y-m-d') }}">
+        </div>
+
+        <!-- Buttons -->
+        <div class="pt-4 flex justify-end space-x-3">
+            <a href="{{ route($user->role->name . '.entries.index') }}"
+                class="inline-flex items-center px-6 py-3 bg-gray-100 text-gray-700 font-semibold rounded-full hover:bg-gray-200 border border-gray-300 shadow-sm transition">
+                <i class="fas fa-times mr-2"></i> Batal
+            </a>
+            <button type="submit"
+                class="inline-flex items-center px-6 py-3 bg-blue-600 text-white font-semibold rounded-full hover:bg-blue-700 shadow transition">
+                <i class="fas fa-save mr-2"></i> Simpan Perubahan
+            </button>
+        </div>
+    </form>
+    @else
+        <p class="text-red-500">Data entry tidak ditemukan.</p>
+    @endif
+</div>
+@endsection

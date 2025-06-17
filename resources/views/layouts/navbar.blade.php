@@ -1,5 +1,6 @@
 @php
     $user = Auth::user();
+    $dashboardRoute = $user?->role?->name ? $user->role->name . '.dashboard' : null;
 @endphp
 
 <aside id="sidebar"
@@ -20,13 +21,13 @@
     <nav class="flex flex-col px-3 py-2">
         <span class="mb-3 text-[9px] uppercase">Manajemen Pengguna</span>
 
-        <a href="{{ route('dashboard') }}"
-            class="flex items-center gap-4 px-3 py-2 rounded-md bg-opacity-90 transition-all duration-300 ease-in-out transform origin-left opacity-100 hover:bg-opacity-95 font-bold
-            {{ request()->routeIs('dashboard') ? 'text-[#3B82F6] bg-[#1E293B]' : 'text-[#6B768C] hover:bg-[#1E293B] hover:text-white' }} transition">
-            <i class="fas fa-th-large text-lg mr-2 {{ request()->routeIs('dashboard') ? 'text-[#3B82F6]' : '' }}"></i>
-            <span class="sidebar-label">Dashboard</span>
-            <span class="ml-auto bg-[#22C55E] text-black text-[10px] font-semibold rounded-full px-2 py-0.5 sidebar-label">New</span>
-        </a>
+    <a href="{{ route($dashboardRoute) }}"
+        class="flex items-center gap-4 px-3 py-2 rounded-md bg-opacity-90 transition-all duration-300 ease-in-out transform origin-left opacity-100 hover:bg-opacity-95 font-bold
+        {{ request()->routeIs($dashboardRoute) ? 'text-[#3B82F6] bg-[#1E293B]' : 'text-[#6B768C] hover:bg-[#1E293B] hover:text-white' }}">
+        <i class="fas fa-th-large text-lg mr-2 {{ request()->routeIs($dashboardRoute) ? 'text-[#3B82F6]' : '' }}"></i>
+        <span class="sidebar-label">Dashboard</span>
+        <span class="ml-auto bg-[#22C55E] text-black text-[10px] font-semibold rounded-full px-2 py-0.5 sidebar-label">New</span>
+    </a>
 
         @php
             $menus = [
@@ -38,7 +39,7 @@
 
         @foreach ($menus as $item)
             @if($user->role && in_array($user->role->name, $item['roles']))
-                <a href="{{ route($item['route']) }}"
+                <a href="{{ route($user->role->name . '.' . $item['route']) }}"
                     class="flex items-center gap-4 px-3 py-2 rounded-md transition relative
                     {{ request()->routeIs($item['route']) ? 'bg-[#1E293B] text-[#3B82F6]' : 'hover:bg-[#1E293B] hover:text-white' }}">
                     <i class="fas fa-{{ $item['icon'] }} text-lg {{ request()->routeIs($item['route']) ? 'text-[#3B82F6]' : '' }}"></i>
@@ -63,7 +64,7 @@
 
         @foreach ($menus2 as $item)
             @if($user->role && in_array($user->role->name, $item['roles']))
-                <a href="{{ route($item['route']) }}"
+                <a href="{{ route($user->role->name . '.' . $item['route']) }}"
                     class="flex items-center gap-4 px-3 py-2 rounded-md transition relative
                     {{ request()->routeIs($item['route']) ? 'bg-[#1E293B] text-[#3B82F6]' : ' hover:bg-[#1E293B] hover:text-white' }}">
                     <i class="fas fa-{{ $item['icon'] }} text-lg {{ request()->routeIs($item['route']) ? '' : '' }}"></i>
@@ -108,30 +109,30 @@
                 {{-- Submenu --}}
                 <div x-show="openKemitraan" x-transition
                     class="ml-4 mt-2 flex flex-col space-y-3 text-sm">
-                    <a href="{{ route('vendors.index') }}"
-                    class="py-1 px-2 rounded-md transition
-                    {{ request()->routeIs('vendors.index') ? 'bg-[#1E293B] text-[#3B82F6]' : 'hover:bg-[#1E293B] hover:text-white' }}"
-                    title="Vendors/Clients">
+                    <a href="{{ route($user->role->name . '.vendors.index') }}"
+                       class="py-1 px-2 rounded-md transition
+                       {{ request()->routeIs($user->role->name . '.vendors.index') ? 'bg-[#1E293B] text-[#3B82F6]' : 'hover:bg-[#1E293B] hover:text-white' }}"
+                        title="Vendors/Clients">
                         <i class="fas fa-handshake text-sm mr-2 ml-1"></i>
                         <span class="sidebar-label">Vendor/Clients</span>
                     </a>
-                    <a href="{{ route('requests.index') }}"
+                    <a href="{{ route($user->role->name . '.requests.index') }}"
                     class="py-1 px-2 rounded-md transition
-                    {{ request()->routeIs('requests.index') ? 'bg-[#1E293B] text-[#3B82F6]' : 'hover:bg-[#1E293B] hover:text-white' }}"
+                    {{ request()->routeIs($user->role->name . '.requests.index') ? 'bg-[#1E293B] text-[#3B82F6]' : 'hover:bg-[#1E293B] hover:text-white' }}"
                     title="Project Request">
                         <i class="fas fa-clipboard-list text-sm mr-4 ml-1"></i>
                         <span class="sidebar-label">Project Request</span>
                     </a>
-                    <a href="{{ route('payables.index') }}"
+                    <a href="{{ route($user->role->name . '.payables.index') }}"
                     class="py-1 px-2 rounded-md transition
-                    {{ request()->routeIs('payables.index') ? 'bg-[#1E293B] text-[#3B82F6]' : 'hover:bg-[#1E293B] hover:text-white' }}"
+                    {{ request()->routeIs($user->role->name . '.payables.index') ? 'bg-[#1E293B] text-[#3B82F6]' : 'hover:bg-[#1E293B] hover:text-white' }}"
                     title="Payables">
                         <i class="fas fa-file-invoice-dollar text-sm mr-4 ml-1"></i>
                         <span class="sidebar-label">Payables</span>
                     </a>
-                    <a href="{{ route('receivables.index') }}"
+                    <a href="{{ route($user->role->name . '.receivables.index') }}"
                     class="py-1 px-2 rounded-md transition
-                    {{ request()->routeIs('receivables.index') ? 'bg-[#1E293B] text-[#3B82F6]' : 'hover:bg-[#1E293B] hover:text-white' }}"
+                    {{ request()->routeIs($user->role->name . '.receivables.index') ? 'bg-[#1E293B] text-[#3B82F6]' : 'hover:bg-[#1E293B] hover:text-white' }}"
                     title="Receivables">
                         <i class="fas fa-file-invoice text-sm mr-4 ml-1"></i>
                         <span class="sidebar-label">Receivables</span>
@@ -143,7 +144,7 @@
 
 
         {{-- PAYROLL --}}
-        @if($user->role && in_array($user->role->name, ['admin','staff']))
+        @if($user->role && in_array($user->role->name, ['admin']))
             <span class="mt-6 mb-1 text-[9px] uppercase">Payroll</span>
 
             <div x-data="{ openPayroll: {{ request()->routeIs('payroll.*') ? 'true' : 'false' }} }" class="relative">
@@ -176,16 +177,16 @@
 
                 {{-- Dropdown submenu --}}
                 <div x-show="openPayroll" x-transition class="ml-4 mt-2 flex flex-col space-y-2 text-sm">
-                    <a href="{{ route('salaries.index') }}"
+                    <a href="{{ route($user->role->name . '.salaries.index') }}"
                     class="py-1 px-2 rounded-md transition
-                    {{ request()->routeIs('salaries.index') ? 'bg-[#1E293B] text-[#3B82F6]' : 'hover:bg-[#1E293B] hover:text-white' }}"
+                    {{ request()->routeIs($user->role->name . '.salaries.index') ? 'bg-[#1E293B] text-[#3B82F6]' : 'hover:bg-[#1E293B] hover:text-white' }}"
                     title="Gaji Karyawan">
                         <i class="fas fa-money-bill-wave text-sm mr-2 ml-1"></i>
                         <span class="sidebar-label">Gaji Karyawan</span>
                     </a>
-                    <a href="{{ route('loans.index') }}"
+                    <a href="{{ route($user->role->name . '.loans.index') }}"
                     class="py-1 px-2 rounded-md transition
-                    {{ request()->routeIs('loans.index') ? 'bg-[#1E293B] text-[#3B82F6]' : 'hover:bg-[#1E293B] hover:text-white' }}"
+                    {{ request()->routeIs($user->role->name . '.loans.index') ? 'bg-[#1E293B] text-[#3B82F6]' : 'hover:bg-[#1E293B] hover:text-white' }}"
                     title="Pinjaman Karyawan">
                         <i class="fas fa-hand-holding-usd text-sm mr-3 ml-1"></i>
                         <span class="sidebar-label">Pinjaman Karyawan</span>
@@ -199,10 +200,10 @@
         @if($user->role && in_array($user->role->name, ['admin','staff']))
             <span class="mt-6 mb-1 text-[9px] uppercase">Pembukuan</span>
 
-            <div x-data="{ openJournals: {{ request()->routeIs('journals.*') ? 'true' : 'false' }} }" class="relative">
+            <div x-data="{ openJournals: {{ request()->routeIs($user->role->name . '.journals.*') ? 'true' : 'false' }} }" class="relative">
                 <button @click="openJournals = !openJournals"
                         class="flex items-center w-full gap-4 px-3 py-2 rounded-md transition relative
-                        {{ request()->routeIs('journals.*') ? 'bg-[#1E293B] text-[#3B82F6]' : 'hover:bg-[#1E293B] hover:text-white' }}"
+                        {{ request()->routeIs($user->role->name . '.journals.*') ? 'bg-[#1E293B] text-[#3B82F6]' : 'hover:bg-[#1E293B] hover:text-white' }}"
                         title="Journals">
 
                     {{-- Icon --}}
@@ -229,16 +230,16 @@
 
                 {{-- Submenu --}}
                 <div x-show="openJournals" x-transition class="ml-4 mt-2 flex flex-col space-y-2 text-sm">
-                    <a href="{{ route('journals.index') }}"
+                    <a href="{{ route($user->role->name . '.journals.index') }}"
                     class="py-1 px-2 rounded-md transition
-                    {{ request()->routeIs('journals') ? 'bg-[#1E293B] text-[#3B82F6]' : 'hover:bg-[#1E293B] hover:text-white' }}"
+                    {{ request()->routeIs($user->role->name . '.journals.index') ? 'bg-[#1E293B] text-[#3B82F6]' : 'hover:bg-[#1E293B] hover:text-white' }}"
                     title="Journals">
                         <i class="fas fa-book text-sm mr-1 ml-1"></i>
                         <span class="sidebar-label">Journals</span>
                     </a>
-                    <a href="{{ route('entries.index') }}"
+                    <a href="{{ route($user->role->name . '.entries.index') }}"
                     class="py-1 px-2 rounded-md transition
-                    {{ request()->routeIs('entries.index') ? 'bg-[#1E293B] text-[#3B82F6]' : 'hover:bg-[#1E293B] hover:text-white' }}"
+                    {{ request()->routeIs($user->role->name . '.entries.index') ? 'bg-[#1E293B] text-[#3B82F6]' : 'hover:bg-[#1E293B] hover:text-white' }}"
                     title="Journal Entries">
                         <i class="fas fa-book text-sm mr-1 ml-1"></i>
                         <span class="sidebar-label">Journal Entries</span>
@@ -250,9 +251,9 @@
 
 
         <span class="mt-6 mb-1 text-[9px] uppercase"> Components</span>
-        <a href="{{ route('settings') }}"
+        <a href="{{ route($user->role->name . '.settings') }}"
            class="flex items-center gap-4 px-3 py-2 rounded-md transition
-           {{ request()->routeIs('settings') ? 'bg-[#1E293B] text-[#3B82F6]' : ' hover:bg-[#1E293B] hover:text-white' }}">
+           {{ request()->routeIs($user->role->name . '.settings') ? 'bg-[#1E293B] text-[#3B82F6]' : ' hover:bg-[#1E293B] hover:text-white' }}">
             <i class="fas fa-cogs text-lg"></i>
             <span class="sidebar-label">Settings</span>
         </a>
