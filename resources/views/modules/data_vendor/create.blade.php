@@ -25,7 +25,7 @@
     </h2>
 
     <!-- Form -->
-    <form action="" method="POST" class="bg-white p-8 rounded-xl shadow ring-1 ring-gray-200 space-y-6">
+    <form action="{{ route($user->role->name . '.vendors.store') }}" method="POST" class="bg-white p-8 rounded-xl shadow ring-1 ring-gray-200 space-y-6">
         @csrf
 
         <!-- Nama Partner -->

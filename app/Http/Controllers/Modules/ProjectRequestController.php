@@ -7,6 +7,7 @@ use App\Models\ProjectRequest;
 use App\Models\Partner;
 use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class ProjectRequestController extends Controller
 {
@@ -47,8 +48,8 @@ class ProjectRequestController extends Controller
         }
 
         ProjectRequest::create($requestData);
-
-        return redirect()->route('requests.index')->with('success', 'Request berhasil ditambahkan.');
+        $role = auth()->user()->role->name; // pastikan role->name, bukan objek langsung
+        return redirect()->route($role . '.requests.index')->with('success', 'Request berhasil ditambahkan.');
     }
 
     public function show($id)

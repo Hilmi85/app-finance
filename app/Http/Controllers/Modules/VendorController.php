@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Modules;
 
 use App\Http\Controllers\Controller;
 use App\Models\Partner;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Http\Request;
 
 class VendorController extends Controller
@@ -22,6 +23,7 @@ class VendorController extends Controller
     }
 
     // Simpan data baru
+
     public function store(Request $request)
     {
         $request->validate([
@@ -33,10 +35,15 @@ class VendorController extends Controller
             'address'         => 'nullable|string|max:500',
         ]);
 
-        Partner::create($request->all());
+        // Ambil hanya field yang boleh disimpan
+        $data = $request->only(['name', 'type', 'contact_person', 'email', 'phone', 'address']);
 
-        return redirect()->route('vendors.index')->with('success', 'Vendor berhasil ditambahkan.');
+        Partner::create($data);
+
+        $role = Auth::user()->role->name ?? 'admin'; // pastikan role->name, bukan objek langsung
+        return redirect()->route($role . '.vendors.index')->with('success', 'Vendor berhasil ditambahkan.');
     }
+
 
     // Tampilkan form edit
     public function edit($id)
@@ -59,8 +66,8 @@ class VendorController extends Controller
 
         $vendor = Partner::findOrFail($id);
         $vendor->update($request->all());
-
-        return redirect()->route('vendors.index')->with('success', 'Vendor berhasil diperbarui.');
+        $role = Auth::user()->role->name;
+        return redirect()->route($role . '.vendors.index')->with('success', 'Vendor berhasil diperbarui.');
     }
 
     // Hapus vendor
@@ -68,7 +75,7 @@ class VendorController extends Controller
     {
         $vendor = Partner::findOrFail($id);
         $vendor->delete();
-
-        return redirect()->route('vendors.index')->with('success', 'Vendor berhasil dihapus.');
+        $role = Auth::user()->role->name;
+        return redirect()->route($role . '.vendors.index')->with('success', 'Vendor berhasil dihapus.');
     }
 }
