@@ -128,15 +128,15 @@
                     {{ request()->routeIs($user->role->name . '.payables.index') ? 'bg-[#1E293B] text-[#3B82F6]' : 'hover:bg-[#1E293B] hover:text-white' }}"
                     title="Payables">
                         <i class="fas fa-file-invoice-dollar text-sm mr-4 ml-1"></i>
-                        <span class="sidebar-label">Payables</span>
+                        <span class="sidebar-label">Billing</span>
                     </a>
-                    <a href="{{ route($user->role->name . '.receivables.index') }}"
+                    {{-- <a href="{{ route($user->role->name . '.receivables.index') }}"
                     class="py-1 px-2 rounded-md transition
                     {{ request()->routeIs($user->role->name . '.receivables.index') ? 'bg-[#1E293B] text-[#3B82F6]' : 'hover:bg-[#1E293B] hover:text-white' }}"
                     title="Receivables">
                         <i class="fas fa-file-invoice text-sm mr-4 ml-1"></i>
                         <span class="sidebar-label">Receivables</span>
-                    </a>
+                    </a> --}}
                 </div>
             </div>
         @endif

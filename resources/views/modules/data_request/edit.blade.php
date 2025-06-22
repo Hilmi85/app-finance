@@ -4,7 +4,6 @@
 @endphp
 @section('content')
 <div class="container mx-auto px-6 py-10 max-w-3xl">
-    <!-- Breadcrumb -->
     <nav class="text-sm text-gray-500 mb-5" aria-label="Breadcrumb">
         <div class="flex justify-end text-xs text-[#94A3B8] mb-4 space-x-1 select-none">
             <span> Admin | <a href="{{ route($user->role->name . '.requests.index') }}" class="hover:underline hover:text-gray-700">Requests</a></span>
@@ -12,16 +11,10 @@
             <span class="text-[#3B82F6] font-semibold">Edit</span>
         </div>
     </nav>
-
-    <!-- Title -->
     <h2 class="text-xl font-semibold text-gray-800 mb-6">Edit Request</h2>
-
-    <!-- Form -->
     <form action="{{ route($user->role->name . '.requests.update', $requestData->id) }}" method="POST" class="space-y-6 bg-white p-8 rounded-xl shadow-xl ring-1 ring-gray-200">
         @csrf
         @method('PUT')
-
-        <!-- Title -->
         <div>
             <label class="block text-sm font-medium text-gray-700 mb-1">Judul <span class="text-red-500">*</span></label>
             <div class="relative">
@@ -32,8 +25,6 @@
                     class="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:ring-blue-500 focus:border-blue-500 transition">
             </div>
         </div>
-
-        <!-- Description -->
         <div>
             <label class="block text-sm font-medium text-gray-700 mb-1">Deskripsi <span class="text-red-500">*</span></label>
             <div class="relative">
@@ -43,8 +34,6 @@
                 <textarea name="description" rows="4" class="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:ring-blue-500 focus:border-blue-500 transition">{{ old('description', $requestData->description) }}</textarea>
             </div>
         </div>
-
-        <!-- Vendor -->
         <div>
             <label class="block text-sm font-medium text-gray-700 mb-1">Vendor <span class="text-red-500">*</span></label>
             <div class="relative">
@@ -62,8 +51,6 @@
                 </select>
             </div>
         </div>
-
-        <!-- Status -->
         <div>
             <label class="block text-sm font-medium text-gray-700 mb-1">Status</label>
             <div class="relative">
@@ -79,35 +66,22 @@
                 </select>
             </div>
         </div>
-
-        <!-- Approved By -->
         <div>
-            <label class="block text-sm font-medium text-gray-700 mb-1">Disetujui Oleh</label>
+            {{-- <label class="block text-sm font-medium text-gray-700 mb-1">Disetujui Oleh</label> --}}
             <div class="relative">
                 <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-gray-400">
                     <i class="fas fa-user-check"></i>
                 </span>
-                <select name="approved_by"
-                    class="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg shadow-sm bg-white focus:ring-blue-500 focus:border-blue-500 transition">
-                    <option value="">-- Pilih Approver --</option>
-                    @foreach ($users as $user)
-                        <option value="{{ $user->id }}" {{ old('approved_by', $requestData->approved_by) == $user->id ? 'selected' : '' }}>
-                            {{ $user->name }}
-                        </option>
-                    @endforeach
-                </select>
+                @if($requestData->approved_by)
+                    <p class="text-sm text-gray-500 mt-2">
+                        Disetujui oleh: <strong>{{ $requestData->approver->name ?? 'N/A' }}</strong> pada {{ \Carbon\Carbon::parse($requestData->approved_at)->format('d M Y H:i') }}
+                    </p>
+                @endif
             </div>
         </div>
-
-        <!-- Approved At -->
-        <div>
-            <label class="block text-sm font-medium text-gray-700 mb-1">Tanggal Disetujui</label>
-            <input type="datetime-local" name="approved_at"
-                class="w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:ring-blue-500 focus:border-blue-500 transition"
-                value="{{ old('approved_at', $requestData->approved_at ? \Carbon\Carbon::parse($requestData->approved_at)->format('Y-m-d\TH:i') : '') }}">
-        </div>
-
-        <!-- Buttons -->
+        @if($user->role->name === 'admin')
+            <input type="hidden" name="user_id" value="{{ $requestData->user_id }}">
+        @endif
         <div class="pt-4 flex justify-end space-x-3">
             <a href="{{ route($user->role->name . '.requests.index') }}"
                 class="inline-flex items-center px-6 py-3 bg-gray-100 text-gray-700 font-semibold rounded-full hover:bg-gray-200 border border-gray-300 shadow-sm transition">

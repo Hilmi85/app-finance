@@ -15,6 +15,7 @@ use App\Http\Controllers\Modules\SettingsController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\Staff\StaffController;
+use App\Http\Controllers\Modules\ReportController;
 use App\Http\Controllers\Modules\ReceivableController;
 use App\Http\Controllers\Modules\PayableController;
 use App\Http\Controllers\Modules\ProjectRequestController;
@@ -33,6 +34,7 @@ Route::get('/register', [RegisterController::class, 'index'])->name('register');
 //admin
 Route::middleware(['web', 'auth', 'is_admin'])->name('admin.')->group(function () {
     Route::get('/admin/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+    Route::get('/admin/reports/income', [ReportController::class, 'incomeSummary'])->name('reports.income');
 
     // USER
     Route::get('/admin/users', [UserController::class, 'index'])->name('users.index');
@@ -45,11 +47,18 @@ Route::middleware(['web', 'auth', 'is_admin'])->name('admin.')->group(function (
     Route::post('/admin/users/reset-status', [UserController::class, 'resetStatus'])->name('users.resetStatus');
 
     // BUDGET
+    // BUDGET
     Route::get('/admin/budgets', [BudgetController::class, 'index'])->name('budgets.index');
     Route::get('/admin/budgets/create', [BudgetController::class, 'create'])->name('budgets.create');
     Route::get('/admin/budgets/{id}/edit', [BudgetController::class, 'edit'])->name('budgets.edit');
     Route::get('/admin/budgets/{id}', [BudgetController::class, 'show'])->name('budgets.show');
+    Route::post('/admin/budgets', [BudgetController::class, 'store'])->name('budgets.store');
+    Route::put('/admin/budgets/{id}', [BudgetController::class, 'update'])->name('budgets.update');
     Route::delete('/admin/budgets/{id}', [BudgetController::class, 'destroy'])->name('budgets.destroy');
+Route::post('/admin/budgets', [BudgetController::class, 'store'])->name('budgets.store');
+// Setujui budget (hanya admin)
+Route::post('/admin/budgets/{id}/approve', [BudgetController::class, 'approve'])->name('budgets.approve');
+
 
     // PROJECT
     Route::get('/admin/Projects', [ProjectController::class, 'index'])->name('projects.index');
@@ -98,6 +107,7 @@ Route::middleware(['web', 'auth', 'is_admin'])->name('admin.')->group(function (
 
     // REQUEST
     Route::get('/admin/requests', [ProjectRequestController::class, 'index'])->name('requests.index');
+    Route::post('/project_requests/{id}/approve', [ProjectRequestController::class, 'approve'])->name('project_requests.approve');
     Route::get('/admin/requests/create', [ProjectRequestController::class, 'create'])->name('requests.create');
     Route::post('/admin/requests', [ProjectRequestController::class, 'store'])->name('requests.store');
     Route::get('/admin/requests/{id}/edit', [ProjectRequestController::class, 'edit'])->name('requests.edit');
@@ -109,7 +119,7 @@ Route::middleware(['web', 'auth', 'is_admin'])->name('admin.')->group(function (
     Route::get('/admin/payables', [PayableController::class, 'index'])->name('payables.index');
     Route::get('/admin/payables/create', [PayableController::class, 'create'])->name('payables.create');
     Route::post('/admin/payables', [PayableController::class, 'store'])->name('payables.store');
-    Route::get('/admin/payables/edit', [PayableController::class, 'edit'])->name('payables.edit');
+    Route::get('/admin/payables/{id}/edit', [PayableController::class, 'edit'])->name('payables.edit'); // ✅ Fixed
     Route::put('/admin/payables/{id}', [PayableController::class, 'update'])->name('payables.update');
     Route::delete('/admin/payables/{id}', [PayableController::class, 'destroy'])->name('payables.destroy');
     Route::get('/admin/payables/{id}', [PayableController::class, 'show'])->name('payables.show');
@@ -162,6 +172,7 @@ Route::middleware(['web', 'auth', 'is_admin'])->name('admin.')->group(function (
 
 //staff
 Route::middleware(['web', 'auth', 'is_staff'])->name('staff.')->group(function () {
+    Route::get('/staff/reports/income', [ReportController::class, 'incomeSummary'])->name('reports.income');
     Route::get('/staff/dashboard', [DashboardController::class, 'index'])->name('dashboard');
     // USER
     Route::get('/staff/users', [UserController::class, 'index'])->name('users.index');
@@ -178,6 +189,8 @@ Route::middleware(['web', 'auth', 'is_staff'])->name('staff.')->group(function (
     Route::get('/staff/budgets/create', [BudgetController::class, 'create'])->name('budgets.create');
     Route::get('/staff/budgets/{id}/edit', [BudgetController::class, 'edit'])->name('budgets.edit');
     Route::get('/staff/budgets/{id}', [BudgetController::class, 'show'])->name('budgets.show');
+    Route::post('/staff/budgets', [BudgetController::class, 'store'])->name('budgets.store');
+    Route::put('/staff/budgets/{id}', [BudgetController::class, 'update'])->name('budgets.update');
     Route::delete('/staff/budgets/{id}', [BudgetController::class, 'destroy'])->name('budgets.destroy');
 
     // PROJECT

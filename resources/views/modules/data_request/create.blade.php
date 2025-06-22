@@ -67,7 +67,7 @@
                 </div>
 
                 <!-- User -->
-                <div>
+                {{-- <div>
                     <label class="block text-sm font-medium text-gray-700 mb-1">User <span class="text-red-500">*</span></label>
                     <div class="relative">
                         <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-gray-400">
@@ -83,12 +83,13 @@
                             @endforeach
                         </select>
                     </div>
-                </div>
+                </div> --}}
             </div>
 
             <!-- Grid: Status + Approved By -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
                 <!-- Status -->
+                 @if($user->role && in_array($user->role->name, ['admin']))
                 <div>
                     <label class="block text-sm font-medium text-gray-700 mb-1">Status</label>
                     <div class="relative">
@@ -104,8 +105,10 @@
                         </select>
                     </div>
                 </div>
+                {{-- @endif --}}
 
                 <!-- Approved By -->
+                {{-- @if($user->role && in_array($user->role->name, ['admin'])) --}}
                 <div>
                     <label class="block text-sm font-medium text-gray-700 mb-1">Disetujui Oleh</label>
                     <div class="relative">
@@ -123,9 +126,11 @@
                         </select>
                     </div>
                 </div>
+                @endif
             </div>
 
             <!-- Approved At -->
+            @if($user->role && in_array($user->role->name, ['admin']))
             <div>
                 <label class="block text-sm font-medium text-gray-700 mb-1">Tanggal Disetujui</label>
                 <div class="relative">
@@ -137,6 +142,7 @@
                         value="{{ old('approved_at') }}">
                 </div>
             </div>
+            @endif
 
             <!-- Buttons -->
             <div class="pt-4 flex justify-end space-x-3">

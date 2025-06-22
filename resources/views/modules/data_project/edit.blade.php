@@ -45,9 +45,8 @@
                     class="w-full border border-gray-300 rounded-lg px-4 py-2.5 shadow-sm focus:outline-none focus:ring-2 focus:ring-gray-900 focus:border-gray-900 transition">
                     <option value="">-- Pilih Status --</option>
                     <option value="pending" {{ old('status', $project->status) == 'pending' ? 'selected' : '' }}>Pending</option>
-                    <option value="ongoing" {{ old('status', $project->status) == 'ongoing' ? 'selected' : '' }}>Ongoing</option>
-                    <option value="completed" {{ old('status', $project->status) == 'completed' ? 'selected' : '' }}>Completed</option>
-                    <option value="cancelled" {{ old('status', $project->status) == 'cancelled' ? 'selected' : '' }}>Cancelled</option>
+                    <option value="approved" {{ old('status', $project->status) == 'approved' ? 'selected' : '' }}>Approved</option>
+                    <option value="rejected" {{ old('status', $project->status) == 'rejected' ? 'selected' : '' }}>Rejected</option>
                 </select>
             </div>
         </div>

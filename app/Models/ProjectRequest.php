@@ -27,5 +27,10 @@ class ProjectRequest extends Model
     public function approver() {
         return $this->belongsTo(User::class, 'approved_by');
     }
+    public function payable()
+{
+    return $this->hasOne(Payable::class);
+}
+
 
 }

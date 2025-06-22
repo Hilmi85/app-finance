@@ -76,7 +76,7 @@ class ProjectController extends Controller
             'start_date' => 'required|date',
             'end_date' => 'required|date|after_or_equal:start_date',
             'description' => 'nullable|string',
-            'status' => 'required|string|in:ongoing,pending,completed,cancelled',
+            'status' => 'required|string|in:pending,approved,rejected',
         ]);
 
         $project = Project::findOrFail($id);

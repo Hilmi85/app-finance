@@ -5,7 +5,8 @@ namespace App\Http\Controllers\Modules;
 use App\Http\Controllers\Controller;
 use App\Models\Payable;
 use Illuminate\Http\Request;
-
+use App\Models\ProjectRequest;
+use App\Models\Partner;
 class PayableController extends Controller
 {
     public function index()
@@ -14,19 +15,65 @@ class PayableController extends Controller
         return view('modules.data_payable.payables', compact('payables'));
     }
 
-    public function create()
+    public function edit($id)
     {
-        return view('modules.data_payable.create');
+        $payable = Payable::findOrFail($id);
+        $vendors = Partner::all();
+        return view('modules.data_payable.edit', compact('payable', 'vendors'));
     }
 
-    public function edit()
+    public function show($id)
     {
-        return view('modules.data_payable.edit');
+        $payable = Payable::with('partner')->findOrFail($id);
+        return view('modules.data_payable.show', compact('payable'));
     }
 
-    public function show()
-    {
-        return view('modules.data_payable.show');
-    }
+public function create(Request $request)
+{
+    $projectRequest = ProjectRequest::find($request->project_request_id);
+    return view('modules.data_payable.create', compact('projectRequest'));
+}
+
+public function store(Request $request)
+{
+    $request->validate([
+        'invoice_number' => 'required',
+        'amount' => 'required|numeric',
+        'due_date' => 'required|date',
+        'status' => 'required|string',
+    ]);
+
+    Payable::create([
+        'partner_id' => $request->partner_id,
+        'project_request_id' => $request->project_request_id,
+        'invoice_number' => $request->invoice_number,
+        'amount' => $request->amount,
+        'due_date' => $request->due_date,
+        'status' => $request->status,
+    ]);
+
+    return redirect()->route('payables.index')->with('success', 'Payable created.');
+}
+
+public function update(Request $request, $id)
+{
+    $payable = Payable::findOrFail($id);
+
+    // Validasi
+    $validated = $request->validate([
+        'invoice_number' => 'required|string|max:255',
+        'amount' => 'required|numeric',
+        'due_date' => 'required|date',
+        'status' => 'required|in:pending,paid',
+    ]);
+
+    // Logika paid_at otomatis
+    $validated['paid_at'] = $validated['status'] === 'paid' ? now() : null;
+
+    $payable->update($validated);
+
+    return redirect()->route(auth()->user()->role->name . '.payables.index')
+                     ->with('success', 'Data payable berhasil diperbarui.');
+}
 
 }

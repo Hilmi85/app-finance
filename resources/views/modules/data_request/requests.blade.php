@@ -80,7 +80,7 @@
 
                         <td class="px-4 py-2">{{ $request->approver?->name ?? '-' }}</td>
                         <td class="px-4 py-2">
-                            {{ $request->approved_at ? $request->approved_at->format('d M Y') : '-' }}
+                            {{ $request->approved_at ? \Carbon\Carbon::parse($request->approved_at)->format('d M Y') : '-' }}
                         </td>
                         <td class="px-6 py-4 text-center whitespace-nowrap space-x-3">
                             <a href="{{ route($user->role->name . '.requests.show', $request->id) }}"
@@ -99,7 +99,16 @@
                                 <i class="fas fa-trash-alt"></i>
                             </button>
                             </form>
-
+                            @if($request->status !== 'approved')
+                                <form action="{{ route($user->role->name . '.project_requests.approve', $request->id) }}" method="POST" class="inline">
+                                    @csrf
+                                    <button type="submit"
+                                            class="text-green-600 hover:text-green-800 transition focus:outline-none"
+                                            onclick="return confirm('Setujui request ini?')">
+                                        <i class="fas fa-check-circle"></i>
+                                    </button>
+                                </form>
+                            @endif
                         </td>
                     </tr>
                 @empty

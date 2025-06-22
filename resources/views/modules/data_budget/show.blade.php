@@ -1,77 +1,52 @@
 @extends('layouts.app')
-@php
-    $user = Auth::user();
-    // $dashboardRoute = auth()->user()?->role?->name ? auth()->user()->role->name . '.dashboard' : '#';
-@endphp
+
 @section('content')
-<div class="container mx-auto px-6 py-10 max-w-4xl">
-    <!-- Breadcrumb -->
-    <nav class="text-sm text-gray-500 mb-5" aria-label="Breadcrumb">
-        <div class="flex justify-end text-xs text-[#94A3B8] mb-4 space-x-1 select-none">
-            <span> Admin | <a href="{{ route($user->role->name . '.budgets.index') }}" class="hover:underline hover:text-gray-700">Budgets</a></span>
-            <i class="fas fa-chevron-right text-[#3B82F6]"></i>
-            <span class="text-[#3B82F6] font-semibold">Detail</span>
-        </div>
-    </nav>
+<div class="max-w-3xl mx-auto bg-white p-6 rounded-xl shadow">
+    <h2 class="text-xl font-bold mb-4">Detail Budget</h2>
 
-    <!-- Title -->
-    <h2 class="text-xl font-semibold text-gray-800 mb-6">Detail Budget</h2>
-
-    <!-- Detail Table -->
-    <div class="bg-white rounded-lg shadow ring-1 ring-gray-200 overflow-hidden">
-        <table class="table-auto w-full text-sm text-left text-gray-700 border">
-            <tbody>
-                <tr class="border-b">
-                    <th class="px-6 py-3 font-medium bg-gray-50 w-48">ID</th>
-                    <td class="px-6 py-3">{{ $budget->id }}</td>
-                </tr>
-                <tr class="border-b">
-                    <th class="px-6 py-3 font-medium bg-gray-50">Project</th>
-                    <td class="px-6 py-3">{{ $budget->project->name ?? '-' }}</td>
-                </tr>
-                <tr class="border-b">
-                    <th class="px-6 py-3 font-medium bg-gray-50">Judul</th>
-                    <td class="px-6 py-3">{{ $budget->title ?? '-' }}</td>
-                </tr>
-                <tr class="border-b">
-                    <th class="px-6 py-3 font-medium bg-gray-50">Jumlah</th>
-                    <td class="px-6 py-3">Rp {{ number_format($budget->amount, 0, ',', '.') }}</td>
-                </tr>
-                <tr class="border-b">
-                    <th class="px-6 py-3 font-medium bg-gray-50">Status</th>
-                    <td class="px-6 py-3 capitalize">{{ $budget->status }}</td>
-                </tr>
-                <tr class="border-b">
-                    <th class="px-6 py-3 font-medium bg-gray-50">Dibuat oleh</th>
-                    <td class="px-6 py-3">{{ $budget->created_by ?? '-' }}</td>
-                </tr>
-                <tr class="border-b">
-                    <th class="px-6 py-3 font-medium bg-gray-50">Disetujui oleh</th>
-                    <td class="px-6 py-3">{{ $budget->approve_by ?? '-' }}</td>
-                </tr>
-                <tr class="border-b">
-                    <th class="px-6 py-3 font-medium bg-gray-50">Tanggal Dibuat</th>
-                    <td class="px-6 py-3">{{ $budget->created_at }}</td>
-                </tr>
-                <tr>
-                    <th class="px-6 py-3 font-medium bg-gray-50">Terakhir Diupdate</th>
-                    <td class="px-6 py-3">{{ $budget->updated_at }}</td>
-                </tr>
-            </tbody>
-        </table>
+    <div class="mb-4">
+        <strong>Judul:</strong> {{ $budget->title }}
     </div>
 
-    <!-- Actions -->
-    <div class="mt-6 flex justify-end gap-3">
-        <a href="{{ route($user->role->name . '.budgets.edit', $budget->id) }}"
-           class="inline-flex items-center px-4 py-2 bg-yellow-500 text-white rounded hover:bg-yellow-600">
-            <i class="fas fa-edit mr-2"></i> Edit
-        </a>
-
-        <a href="{{ route($user->role->name . '.budgets.index') }}"
-           class="inline-flex items-center px-4 py-2 bg-gray-100 text-gray-700 border border-gray-300 rounded hover:bg-gray-200">
-            <i class="fas fa-arrow-left mr-2"></i> Kembali
-        </a>
+    <div class="mb-4">
+        <strong>Jumlah:</strong> Rp{{ number_format($budget->amount, 0, ',', '.') }}
     </div>
+
+    <div class="mb-4">
+        <strong>Status:</strong> 
+        <span class="px-2 py-1 rounded bg-gray-200">{{ ucfirst($budget->status) }}</span>
+    </div>
+
+    <div class="mb-4">
+        <strong>Dibuat oleh:</strong> {{ $budget->creator->name ?? '-' }} <br>
+        <strong>Tanggal:</strong> {{ $budget->created_at->format('d M Y H:i') }}
+    </div>
+
+    @if ($budget->approver)
+    <div class="mb-4">
+        <strong>Disetujui oleh:</strong> {{ $budget->approver->name }} <br>
+        <strong>Tanggal Disetujui:</strong> {{ $budget->updated_at->format('d M Y H:i') }}
+    </div>
+    @endif
+
+    @if ($budget->type === 'project' && $budget->project)
+    <div class="mb-4">
+        <h3 class="font-semibold">Proyek Internal</h3>
+        <p><strong>Nama Proyek:</strong> {{ $budget->project->name }}</p>
+        <p><strong>Deskripsi:</strong> {{ $budget->project->description }}</p>
+        <p><strong>Durasi:</strong> {{ $budget->project->start_date }} s/d {{ $budget->project->end_date }}</p>
+    </div>
+    @endif
+
+    @if ($budget->type === 'project_request' && $budget->projectRequest)
+    <div class="mb-4">
+        <h3 class="font-semibold">Proyek Client</h3>
+        <p><strong>Judul Request:</strong> {{ $budget->projectRequest->title }}</p>
+        <p><strong>Deskripsi:</strong> {{ $budget->projectRequest->description }}</p>
+        <p><strong>Klien:</strong> {{ $budget->projectRequest->client_name ?? '-' }}</p>
+    </div>
+    @endif
+
+    <a href="{{ route(auth()->user()->role->name . '.budgets.index') }}" class="mt-4 inline-block text-blue-600 hover:underline">← Kembali ke daftar budget</a>
 </div>
 @endsection
