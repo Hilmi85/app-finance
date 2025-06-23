@@ -28,19 +28,27 @@
 
         <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded">Simpan</button>
     </form>
-
+    
+    
+    
     <!-- Form Client Project Request -->
     <form action="{{ route(Auth::user()->role->name . '.budgets.store') }}" method="POST" id="form-client" class="hidden">
         @csrf
         <input type="hidden" name="type" value="project_request">
         <div class="mb-4">
             <label class="block text-sm font-medium mb-1">Pilih Request dari Client</label>
-            <select name="project_request_id" class="w-full border rounded px-3 py-2">
-                <option value="">-- Pilih Project Request --</option>
-                @foreach($clientProjects as $request)
-                    <option value="{{ $request->id }}">{{ $request->title }}</option>
-                @endforeach
-            </select>
+<select name="project_request_id" id="projectSelect">
+    @foreach ($clientProjectModels as $client)
+        <option 
+            value="{{ $client->id }}"
+            data-remaining="{{ $client->remainingBudget() }}">
+            {{ $client->title }} - Sisa saldo: Rp{{ number_format($client->remainingBudget(), 0, ',', '.') }}
+        </option>
+    @endforeach
+</select>
+
+<div id="remaining-budget-info"></div>
+
         </div>
 
         @include('modules.data_budget._form_fields')
@@ -50,6 +58,13 @@
 </div>
 
 <script>
+document.querySelector('select[name="project_request_id"]').addEventListener('change', function () {
+    const selectedOption = this.options[this.selectedIndex];
+    const infoBox = document.getElementById('remaining-budget-info');
+    const saldo = Number(selectedOption.dataset.remaining || 0).toLocaleString('id-ID');
+    infoBox.textContent = 'Sisa saldo: Rp' + saldo;
+});
+
     function toggleForm(type) {
         document.getElementById('form-internal').classList.add('hidden');
         document.getElementById('form-client').classList.add('hidden');

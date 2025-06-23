@@ -197,6 +197,7 @@ Route::middleware(['web', 'auth', 'is_staff'])->name('staff.')->group(function (
     Route::get('/staff/Projects', [ProjectController::class, 'index'])->name('projects.index');
     Route::get('/staff/Projects/create', [ProjectController::class, 'create'])->name('projects.create');
     Route::post('Projects/upload', [ProjectController::class, 'upload'])->name('projects.upload');
+    Route::post('/staff/project_requests/{id}/approve', [ProjectRequestController::class, 'approve'])->name('project_requests.approve');
     Route::get('/staff/Projects/{id}', [ProjectController::class, 'show'])->name('projects.show');
     Route::post('/staff/Projects', [ProjectController::class, 'store'])->name('projects.store');
     Route::get('/staff/Projects/{id}/edit', [ProjectController::class, 'edit'])->name('projects.edit');

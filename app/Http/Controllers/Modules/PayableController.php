@@ -11,7 +11,7 @@ class PayableController extends Controller
 {
     public function index()
     {
-        $payables = Payable::latest()->get(); // Ambil semua data payable
+        $payables = Payable::latest()->get(); 
         return view('modules.data_payable.payables', compact('payables'));
     }
 
@@ -59,7 +59,6 @@ public function update(Request $request, $id)
 {
     $payable = Payable::findOrFail($id);
 
-    // Validasi
     $validated = $request->validate([
         'invoice_number' => 'required|string|max:255',
         'amount' => 'required|numeric',
@@ -67,13 +66,22 @@ public function update(Request $request, $id)
         'status' => 'required|in:pending,paid',
     ]);
 
-    // Logika paid_at otomatis
     $validated['paid_at'] = $validated['status'] === 'paid' ? now() : null;
 
     $payable->update($validated);
 
+    if ($validated['status'] === 'paid' && $payable->projectRequest) {
+        $projectRequest = $payable->projectRequest;
+
+        $totalPaid = $projectRequest->payables()->where('status', 'paid')->sum('amount');
+        $totalBudgetUsed = $projectRequest->budgets()->where('status', 'approved')->sum('amount');
+        $projectRequest->remaining_budget = $totalPaid - $totalBudgetUsed;
+        $projectRequest->save();
+    }
+
     return redirect()->route(auth()->user()->role->name . '.payables.index')
                      ->with('success', 'Data payable berhasil diperbarui.');
 }
+
 
 }

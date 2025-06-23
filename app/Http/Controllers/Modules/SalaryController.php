@@ -10,8 +10,8 @@ class SalaryController extends Controller
 {
     public function index()
     {
-        $salaries = Payroll::latest()->get(); // Pastikan variabel ini benar
-        return view('modules.data_salary.salaries', compact('salaries')); // Ganti jadi 'salaries'
+        $salaries = Payroll::latest()->get();
+        return view('modules.data_salary.salaries', compact('salaries'));
     }
 
     public function create()

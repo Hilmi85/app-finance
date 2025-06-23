@@ -21,8 +21,6 @@ class DashboardController extends Controller
             ->whereMonth('paid_at', Carbon::now()->month)
             ->whereYear('paid_at', Carbon::now()->year)
             ->count();
-
-        // 📊 Tambahan untuk grafik pendapatan per bulan
         $months = collect();
         $monthlyIncomes = collect();
 
@@ -35,7 +33,7 @@ class DashboardController extends Controller
                 ->sum('amount');
 
             $months->push($label);
-            $monthlyIncomes->push((float) $income); // 👈 pastikan float agar grafik bisa baca
+            $monthlyIncomes->push((float) $income);
         }
 
         return view('modules.dashboard', compact(

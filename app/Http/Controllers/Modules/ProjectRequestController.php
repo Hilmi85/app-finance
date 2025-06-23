@@ -21,7 +21,7 @@ class ProjectRequestController extends Controller
     public function create()
     {
         $vendors = Partner::all();
-        $users = User::all(); // Jika form memungkinkan pemilihan user
+        $users = User::all(); 
         return view('modules.data_request.create', compact('vendors', 'users'));
     }
 

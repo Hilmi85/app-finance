@@ -6,16 +6,18 @@
     
     <div class="bg-white shadow rounded-lg p-6 space-y-4">
         <div class="flex justify-between">
-            <span>Total Income:</span>
-            <span class="font-bold text-green-600">Rp {{ number_format($totalIncome, 0, ',', '.') }}</span>
+            <span>Total Paid (Gross Income):</span>
+            <span class="font-bold text-green-600">Rp {{ number_format($totalPaid, 0, ',', '.') }}</span>
         </div>
+
         <div class="flex justify-between">
-            <span>Total Paid Bills:</span>
-            <span class="font-semibold">{{ $paidCount }}</span>
+            <span>Total Budget Used:</span>
+            <span>Rp{{ number_format($totalBudgetUsed, 0, ',', '.') }}</span>
         </div>
+
         <div class="flex justify-between">
-            <span>Unpaid Bills:</span>
-            <span class="font-semibold text-red-500">{{ $unpaidCount }}</span>
+            <span>Net Income (after Budget):</span>
+            <span class="font-bold text-blue-600">Rp{{ number_format($netIncome, 0, ',', '.') }}</span>
         </div>
         <div class="flex justify-between">
             <span>Last Payment Received:</span>

@@ -6,7 +6,8 @@ use Illuminate\Database\Eloquent\Model;
 class Budget extends Model
 {
     // Fillable atau guarded
-    protected $guarded = ['id', 'created_by'];
+    protected $guarded = ['id', 'created_by', 'approve_by'];
+
 
     // Casts
     protected $casts = [

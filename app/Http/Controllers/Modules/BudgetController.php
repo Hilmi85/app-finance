@@ -40,13 +40,25 @@ public function index(Request $request)
 }
 
 
-    public function create()
-    {
-        $internalProjects = Project::where('status', 'approved')->get();
-        $clientProjects = ProjectRequest::where('status', 'approved')->get();
+public function create()
+{
+    $clientProjectModels = ProjectRequest::with('payables', 'budgets')
+        ->where('status', 'approved')
+        ->get();
+    $clientProjects = $clientProjectModels->map(function ($project) {
+        return [
+            'id' => $project->id,
+            'title' => $project->title,
+            'remaining_budget' => $project->remainingBudget(),
+        ];
+    });
 
-        return view('modules.data_budget.create', compact('internalProjects', 'clientProjects'));
-    }
+    $internalProjects = Project::where('status', 'approved')->get();
+
+    return view('modules.data_budget.create', compact('internalProjects', 'clientProjects', 'clientProjectModels'));
+}
+
+
 
     public function store(Request $request)
     {
@@ -57,6 +69,16 @@ public function index(Request $request)
             'title' => 'required|string|max:255',
             'amount' => 'required|numeric|min:0',
         ]);
+        if ($validated['type'] === 'project_request') {
+            $projectRequest = \App\Models\ProjectRequest::with('payables', 'budgets')->findOrFail($validated['project_request_id']);
+            $remaining = $projectRequest->remainingBudget();
+
+            if ($validated['amount'] > $remaining) {
+                return redirect()->back()->withInput()->withErrors([
+                    'amount' => 'Jumlah melebihi saldo tersedia. Sisa saldo: Rp' . number_format($remaining, 0, ',', '.'),
+                ]);
+            }
+        }
 
         $budget = new Budget();
         $budget->type = $validated['type'];
@@ -72,15 +94,11 @@ public function index(Request $request)
             ->with('success', 'Budget berhasil dibuat dan menunggu persetujuan.');
     }
 
-
-    // Tampilkan detail budget
     public function show($id)
     {
         $budget = Budget::with(['project', 'creator', 'approver'])->findOrFail($id);
         return view('modules.data_budget.show', compact('budget'));
     }
-
-    // Form edit budget
 public function edit($id)
 {
     $budget = Budget::findOrFail($id);
@@ -117,23 +135,35 @@ public function update(Request $request, $id)
 }
 
 
-    // Admin menyetujui budget
-    public function approve($id)
-    {
-        $budget = Budget::findOrFail($id);
-        $budget->status = 'approved';
-        $budget->approve_by = Auth::id();
-        $budget->save();
+public function approve($id)
+{
+    // dd(request()->all());
+     unset($budget->approve_by);
+    $budget = Budget::findOrFail($id);
+    $budget->status = 'approved';
+    // $budget->approve_by = Auth::id();
+    $budget->approve_by = Auth::user()->id;
+    $budget->save();
 
-        return redirect()->route('budgets.index')->with('success', 'Budget berhasil disetujui.');
-    }
+    if ($budget->type === 'project_request') {
+        $projectRequest = $budget->projectRequest;
 
-    // Hapus budget
-    public function destroy($id)
-    {
-        $budget = Budget::findOrFail($id);
-        $budget->delete();
+                if (!$projectRequest) {
+            dd('projectRequest NOT FOUND');
+        }
         
-        return redirect()->route(auth()->user()->role->name . '.budgets.index')->with('success', 'Budget berhasil dihapus.');
+        $remaining = $projectRequest->totalPaid() - $projectRequest->totalBudgetUsed();
+        $projectRequest->remaining_budget = $remaining;
+        $projectRequest->save();
     }
-}
+
+    return redirect()->route('budgets.index')->with('success', 'Budget berhasil disetujui.');
+    }
+        public function destroy($id)
+        {
+            $budget = Budget::findOrFail($id);
+            $budget->delete();
+            
+            return redirect()->route(auth()->user()->role->name . '.budgets.index')->with('success', 'Budget berhasil dihapus.');
+        }
+    }
