@@ -45,7 +45,7 @@ class User extends Authenticatable
 
 public function getAuthIdentifierName()
 {
-    return 'email';
+    return 'id';
 }
 
 public function role()

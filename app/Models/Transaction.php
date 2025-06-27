@@ -11,16 +11,14 @@ class Transaction extends Model
 
     protected $table = 'transactions'; 
 
-    protected $fillable = [
-        'partner_id',
-        'amount',
-        'type',
-        'status',
-        'payment_method',
-        'journal_id',
-        'created_at',
-        'updated_at',
-    ];
+protected $fillable = [
+    'partner_id',
+    'amount',
+    'type',
+    'status',
+    'payment_method',
+    'journal_id',
+];
 
     public function partner()
     {
@@ -31,4 +29,10 @@ class Transaction extends Model
     {
         return $this->belongsTo(Journal::class);
     }
+    
+public function payable()
+{
+    return $this->hasOne(Payable::class);
+}
+
 }

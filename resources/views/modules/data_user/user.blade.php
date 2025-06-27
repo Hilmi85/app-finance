@@ -110,7 +110,9 @@
         <div class="flex items-center text-sm text-[#94A3B8] mb-5">
             <i class="fas fa-circle {{ $user->is_active ? 'text-green-500' : 'text-yellow-500' }} mr-2 text-xs"></i>
             <span class="mr-1 font-semibold">{{ $user->is_active ? 'Aktif' : 'Tidak Aktif' }}</span>
-            <span class="italic">| Dibuat: {{ $user->created_at->format('d M Y') }}</span>
+        <span class="italic">
+            | Dibuat: {{ optional($user->created_at)->format('d M Y') ?? 'Tanggal tidak tersedia' }}
+        </span>
         </div>
         <div class="flex space-x-4 z-10 relative">
             <a href="{{ route($user->role->name . '.users.edit', $user->id) }}"

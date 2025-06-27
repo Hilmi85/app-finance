@@ -20,6 +20,7 @@ class Payable extends Model
         'due_date',
         'status',
         'created_at',
+        'transaction_id',
         'paid_at',
     ];
 
@@ -31,6 +32,10 @@ class Payable extends Model
     public function projectRequest()
 {
     return $this->belongsTo(ProjectRequest::class);
+}
+public function transaction()
+{
+    return $this->belongsTo(Transaction::class);
 }
 
 
