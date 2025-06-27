@@ -84,7 +84,6 @@ class PayableController extends Controller
             Log::info('PAYABLE STATUS AFTER update():', ['status' => $payable->status]);
 
             if ($validated['status'] === 'paid') {
-                // Log sebelum create
                 Log::info('CREATING TRANSACTION', [
                     'partner_id' => $payable->partner_id,
                     'amount' => $payable->amount
@@ -108,14 +107,14 @@ class PayableController extends Controller
 
                 JournalEntry::create([
                     'journal_id' => $journal->id,
-                    'account_id' => 6, // ID akun Bank (Kas)
+                    'account_id' => 2, // ID akun Bank (Kas)
                     'debit'      => $payable->amount,
                     'credit'     => 0,
                 ]);
 
                 JournalEntry::create([
                     'journal_id' => $journal->id,
-                    'account_id' => 7, // ID akun Piutang Usaha
+                    'account_id' => 4,  // Pendapatan dari Klien
                     'debit'      => 0,
                     'credit'     => $payable->amount,
                 ]);
@@ -124,8 +123,6 @@ class PayableController extends Controller
                 $payable->save();
                 Log::info('PAYABLE AFTER UPDATE:', $payable->refresh()->toArray());
             }
-
-            // Update remaining_budget
             if ($payable->projectRequest) {
                 $projectRequest = $payable->projectRequest;
                 $totalPaid = $projectRequest->payables()->where('status', 'paid')->sum('amount');

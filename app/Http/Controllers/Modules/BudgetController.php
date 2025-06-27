@@ -11,7 +11,6 @@ use Illuminate\Support\Facades\Auth;
 
 class BudgetController extends Controller
 {
-        // List semua budgetpublic function index(Request $request)
 public function index(Request $request)
 {
     $perPageInternal = $request->input('perPage_internal', 10);

@@ -11,14 +11,12 @@ class ApprovalController extends Controller
     public function index()
     {
         $budgets = Budget::latest()->paginate(10);
-        // View diubah ke approvals.blade.php
         return view('modules.data_approval.approvals', compact('budgets'));
     }
 
     public function edit($id)
     {
         $budget = Budget::findOrFail($id);
-        // View untuk form edit approval
         return view('modules.data_approval.edit', compact('budget'));
     }
 

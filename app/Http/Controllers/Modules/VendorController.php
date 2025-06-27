@@ -9,20 +9,15 @@ use Illuminate\Http\Request;
 
 class VendorController extends Controller
 {
-    // Tampilkan semua partner/vendor/client
     public function index()
     {
         $vendors = Partner::all();
         return view('modules.data_vendor.vendors', compact('vendors'));
     }
-
-    // Tampilkan form create
     public function create()
     {
         return view('modules.data_vendor.create');
     }
-
-    // Simpan data baru
 
     public function store(Request $request)
     {
@@ -34,25 +29,19 @@ class VendorController extends Controller
             'phone'           => 'nullable|string|max:20',
             'address'         => 'nullable|string|max:500',
         ]);
-
-        // Ambil hanya field yang boleh disimpan
         $data = $request->only(['name', 'type', 'contact_person', 'email', 'phone', 'address']);
 
         Partner::create($data);
 
-        $role = Auth::user()->role->name ?? 'admin'; // pastikan role->name, bukan objek langsung
+        $role = Auth::user()->role->name ?? 'admin'; 
         return redirect()->route($role . '.vendors.index')->with('success', 'Vendor berhasil ditambahkan.');
     }
-
-
-    // Tampilkan form edit
     public function edit($id)
     {
         $vendor = Partner::findOrFail($id);
         return view('modules.data_vendor.edit', compact('vendor'));
     }
 
-    // Update data vendor
     public function update(Request $request, $id)
     {
         $request->validate([
@@ -69,8 +58,6 @@ class VendorController extends Controller
         $role = Auth::user()->role->name;
         return redirect()->route($role . '.vendors.index')->with('success', 'Vendor berhasil diperbarui.');
     }
-
-    // Hapus vendor
     public function destroy($id)
     {
         $vendor = Partner::findOrFail($id);
