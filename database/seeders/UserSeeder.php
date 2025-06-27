@@ -12,8 +12,8 @@ class UserSeeder extends Seeder
     {
         DB::table('users')->insert([
             [
-                'name' => 'Admin User',
-                'email' => 'admin@example.com',
+                'name' => 'Admin Finance',
+                'email' => 'admin@finance.com',
                 'password' => Hash::make('password123'), 
                 'role_id' => 1,
                 'is_active' => true,
@@ -21,8 +21,8 @@ class UserSeeder extends Seeder
                 'updated_at' => now(),
             ],
             [
-                'name' => 'Staff User',
-                'email' => 'staff@example.com',
+                'name' => 'Staff Finance',
+                'email' => 'staff@finance.com',
                 'password' => Hash::make('password123'),
                 'role_id' => 2, 
                 'is_active' => true,

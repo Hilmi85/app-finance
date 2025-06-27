@@ -94,17 +94,7 @@
             @if ($user->role_id == 1)
                 <span class="text-green-600">Admin</span>
             @elseif ($user->role_id == 2)
-                <span class="text-indigo-600">Manajer</span>
-            @elseif ($user->role_id == 3)
-                <span class="text-yellow-600">Akuntan</span>
-            @elseif ($user->role_id == 4)
-                <span class="text-blue-600">Staff</span>
-            @elseif ($user->role_id == 5)
-                <span class="text-purple-600">HR</span>
-            @elseif ($user->role_id == 6)
-                <span class="text-red-600">Auditor</span>
-            @else
-                <span class="text-gray-500">Unknown</span>
+                <span class="text-indigo-600">Staff</span>
             @endif
         </div>
         <div class="flex items-center text-sm text-[#94A3B8] mb-5">
