@@ -1,3 +1,4 @@
+{{-- SIDEBAR --}}
 @php
     $user = Auth::user();
     $dashboardRoute = $user?->role?->name ? $user->role->name . '.dashboard' : null;

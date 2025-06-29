@@ -1,7 +1,7 @@
 {{-- resources/views/admin/dashboard.blade.php --}}
 @extends('layouts.app')
 
-@php 
+@php
 $user = auth()->user();
 @endphp
 
@@ -10,7 +10,7 @@ $user = auth()->user();
 @section('content')
 <div class="flex-1 transition-all duration-300 ease-in-out overflow-y-auto h-screen scrollbar-hide">
   <main class="flex-1 p-6 md:p-8 overflow-y-auto bg-[#F9FAFC] text-[#1E293B] font-['Inter',sans-serif] scrollbar-hide">
-    
+
     {{-- Breadcrumb --}}
     <div class="flex justify-end text-xs text-[#94A3B8] mb-4 space-x-1 select-none">
       <span>Admin | Beranda</span>
@@ -22,59 +22,79 @@ $user = auth()->user();
 
     <div class="grid grid-cols-1 md:grid-cols-12 gap-4 mb-6">
 
-      {{-- Welcome Card --}}
-      <div class="md:col-span-4 rounded-2xl p-6 text-white font-semibold bg-gradient-to-br from-[#3B82F6] via-[#6366F1] to-[#4338CA] relative overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300">
-        <div class="z-10 relative">
-          <h3 class="text-2xl font-bold leading-snug mb-4 drop-shadow-md">
-            Selamat Datang, {{ $user->name }} 👋<br />
-            Ringkasan Keuangan Anda
-          </h3>
-          <p class="text-sm text-[#E0E7FF] mb-4 leading-relaxed">
-            Anda login sebagai <strong>{{ ucfirst($user->role->name) }}</strong>. Pantau performa bisnis Anda dan ambil keputusan lebih cepat.
-          </p>
+        {{-- Welcome Card --}}
+        <div class="md:col-span-4 rounded-2xl p-6 text-white font-semibold bg-gradient-to-br from-[#3B82F6] via-[#6366F1] to-[#4338CA] relative overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-300 group">
 
-          <ul class="text-sm text-[#E0E7FF] space-y-1 mb-5">
-            <li>📈 Pendapatan Bulan Ini: <strong class="text-white">Rp {{ number_format($totalIncome, 0, ',', '.') }}</strong></li>
-            <li>📄 Tagihan Belum Dibayar: <strong class="text-white">{{ $unpaidCount }}</strong></li>
-            <li>🕒 Terakhir Pembayaran: <strong class="text-white">{{ $latestPaidAt ? \Carbon\Carbon::parse($latestPaidAt)->format('d M Y') : '-' }}</strong></li>
-          </ul>
+            <div class="relative z-10">
+                <h3 class="text-3xl font-bold leading-snug mb-3 drop-shadow-md tracking-wide">
+                    Selamat Datang, {{ $user->name }} 👋
+                </h3>
+                <p class="text-sm text-indigo-100 mb-4 leading-relaxed">
+                    Anda login sebagai <span class="font-bold">{{ ucfirst($user->role->name) }}</span>. Pantau data keuangan Anda dengan mudah.
+                </p>
 
-          <a href="{{ route($user->role->name . '.reports.income') }}" class="inline-block bg-[#10B981] px-5 py-2 rounded-lg text-sm font-bold hover:bg-[#059669] transition-all shadow-md hover:shadow-lg">
-            Lihat Laporan
-          </a>
-        </div>
-        <img src="https://img.freepik.com/free-vector/financial-profit-growth-graph-illustration_33099-2587.jpg?w=740"
-          alt="Financial Growth Illustration"
-          class="absolute bottom-0 right-0 w-36 h-28 object-contain opacity-10 pointer-events-none select-none" />
-      </div>
+                <ul class="text-sm text-indigo-100 space-y-1 mb-6">
+                    <li>📈 <span class="text-indigo-50">Pendapatan Bulan Ini:</span> <strong class="text-white">Rp {{ number_format($totalIncome, 0, ',', '.') }}</strong></li>
+                    <li>📄 <span class="text-indigo-50">Tagihan Belum Dibayar:</span> <strong class="text-white">{{ $unpaidCount }}</strong></li>
+                    <li>🕒 <span class="text-indigo-50">Terakhir Pembayaran:</span> <strong class="text-white">{{ $latestPaidAt ? \Carbon\Carbon::parse($latestPaidAt)->format('d M Y') : '-' }}</strong></li>
+                </ul>
 
-      {{-- Total Income Card --}}
-      <div class="md:col-span-4 bg-white rounded-2xl p-6 shadow-md hover:shadow-xl transition-all duration-300 relative overflow-hidden">
-        <div class="font-semibold text-sm text-[#475569] tracking-wide mb-4">💼 Total Income</div>
-        <div class="text-4xl font-extrabold text-[#1E293B] mb-2 tracking-tight">
-          Rp {{ number_format($totalIncome, 0, ',', '.') }}
-        </div>
-        @if ($latestPaidAt)
-        <div class="text-sm text-[#94A3B8] mb-5 italic">
-          Terakhir Dibayar: {{ \Carbon\Carbon::parse($latestPaidAt)->format('d M Y') }}
-        </div>
-        @endif
-        <div class="flex space-x-4">
-          <button class="flex-1 text-sm font-semibold text-[#3B82F6] border border-[#3B82F6] rounded-lg py-2 hover:bg-[#EFF6FF] transition duration-200">
-            <i class="fas fa-receipt mr-1"></i> Laporan Pendapatan
-          </button>
-          <a href="{{ route($user->role->name . '.reports.income') }}"
-            class="flex-1 text-center text-sm font-semibold text-[#EF4444] border border-[#FCA5A5] rounded-lg py-2 hover:bg-[#FEE2E2] transition duration-200">
-            <i class="fas fa-external-link-alt mr-1"></i> Details
-          </a>
-        </div>
-        <img src="https://img.freepik.com/free-vector/credit-card-concept-illustration_114360-2006.jpg?w=740"
-          alt="Finance Illustration"
-          class="absolute -bottom-2 -right-4 w-40 h-auto opacity-10 pointer-events-none select-none" />
-      </div>
+                <a href="{{ route($user->role->name . '.reports.income') }}"
+                class="inline-block bg-emerald-500 hover:bg-emerald-600 px-5 py-2 rounded-lg text-sm font-bold text-white shadow-md hover:shadow-lg transition duration-300 ease-in-out">
+                    📊 Lihat Laporan
+                </a>
+            </div>
 
-      {{-- Summary Cards --}}
-      <div class="md:col-span-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {{-- Illustration --}}
+            <img src="https://img.freepik.com/free-vector/financial-profit-growth-graph-illustration_33099-2587.jpg?w=740"
+                alt="Financial Growth Illustration"
+                class="absolute bottom-0 right-0 w-40 h-32 object-contain opacity-15 group-hover:opacity-20 pointer-events-none select-none transition-all duration-300" />
+        </div>
+
+        {{-- Total Income Card --}}
+        <div class="md:col-span-4 bg-gradient-to-br from-white via-slate-50 to-slate-100 rounded-2xl p-6 shadow-lg hover:shadow-2xl transition-all duration-300 relative overflow-hidden group border border-slate-200">
+
+            {{-- Title --}}
+            <div class="flex items-center gap-2 mb-3 text-sm font-semibold tracking-wide text-slate-500 uppercase">
+                <span class="text-lg">💼</span> <span>Total Income</span>
+            </div>
+
+            {{-- Nominal --}}
+            <div class="text-4xl font-black text-slate-800 leading-tight tracking-tight mb-2 drop-shadow-sm">
+                Rp {{ number_format($totalIncome, 0, ',', '.') }}
+            </div>
+
+            {{-- Terakhir dibayar --}}
+            @if ($latestPaidAt)
+                <div class="text-sm text-slate-500 mb-6 italic">
+                    Terakhir Dibayar:
+                    <span class="text-slate-700 font-semibold">
+                        {{ \Carbon\Carbon::parse($latestPaidAt)->format('d M Y') }}
+                    </span>
+                </div>
+            @endif
+
+            {{-- Actions --}}
+            <div class="mt-8 flex flex-col sm:flex-row gap-3 z-10 relative">
+                <button
+                    class="flex-1 py-2 px-4 text-sm font-medium text-[#2563EB] bg-white border border-[#3B82F6] rounded-lg shadow hover:bg-[#EFF6FF] hover:shadow-md transition-all duration-200 flex items-center justify-center gap-2">
+                    <i class="fas fa-receipt text-[#2563EB]"></i> Laporan Pendapatan
+                </button>
+
+                <a href="{{ route($user->role->name . '.reports.income') }}"
+                class="flex-1 py-2 px-4 text-sm font-medium text-[#DC2626] bg-white border border-[#FCA5A5] rounded-lg shadow hover:bg-[#FEE2E2] hover:shadow-md transition-all duration-200 flex items-center justify-center gap-2">
+                    <i class="fas fa-external-link-alt text-[#DC2626]"></i> Details
+                </a>
+            </div>
+
+            {{-- Illustration --}}
+            <img src="https://img.freepik.com/free-vector/credit-card-concept-illustration_114360-2006.jpg?w=740"
+                alt="Finance Illustration"
+                class="absolute bottom-0 right-0 w-44 opacity-10 group-hover:opacity-15 transition-all duration-500 pointer-events-none select-none" />
+        </div>
+
+        {{-- Summary Cards --}}
+        <div class="md:col-span-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
         @php
           $cards = [
             ['label' => 'Total Pendapatan', 'value' => 'Rp ' . number_format($totalIncome, 0, ',', '.'), 'icon' => 'fas fa-dollar-sign', 'color' => '#3B82F6', 'bg' => 'from-blue-100 to-white'],
@@ -100,13 +120,13 @@ $user = auth()->user();
             alt="Chart decoration" />
         </div>
         @endforeach
-      </div>
+        </div>
 
-      {{-- Income Chart --}}
-      <div class="md:col-span-12 bg-white rounded-2xl p-6 shadow-md mt-6">
-        <h3 class="text-lg font-bold text-[#1E293B] mb-4">Grafik Pendapatan Bulanan</h3>
-        <canvas id="incomeChart" height="100"></canvas>
-      </div>
+        {{-- Income Chart --}}
+        <div class="md:col-span-12 bg-white rounded-2xl p-6 shadow-md mt-6">
+            <h3 class="text-lg font-bold text-[#1E293B] mb-4">Grafik Pendapatan Bulanan</h3>
+            <canvas id="incomeChart" height="100"></canvas>
+        </div>
     </div>
 
     {{-- Footer --}}
@@ -118,7 +138,7 @@ $user = auth()->user();
 @push('scripts')
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script>
-  document.addEventListener('DOMContentLoaded', function () {
+    document.addEventListener('DOMContentLoaded', function () {
     const ctx = document.getElementById('incomeChart')?.getContext('2d');
     if (ctx) {
       new Chart(ctx, {

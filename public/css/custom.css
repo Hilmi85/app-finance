@@ -1,0 +1,40 @@
+html, body {
+            overflow-x: hidden;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .scrollbar-hide {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+        #topNav {
+            transition: margin-left 0.3s ease;
+        }
+        #topNav.shrink {
+            margin-left: 4rem !important;
+        }
+        #sidebar {
+            transition: width 0.3s ease;
+        }
+        #sidebar.collapsed {
+            width: 5rem !important;
+        }
+        #sidebar.collapsed .sidebar-label,
+        #sidebar.collapsed .sidebar-logo-text {
+            display: none;
+        }
+        #sidebar .sidebar-logo-text {
+            display: inline;
+        }
+        #mainContent {
+            transition: margin-left 0.3s ease;
+        }
+        #mainContent.ml-16 {
+            margin-left: 4rem !important;
+        }
+        #mainContent.shrink {
+            margin-left: 64px !important;
+        }

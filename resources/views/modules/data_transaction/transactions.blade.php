@@ -4,7 +4,8 @@
     $dashboardRoute = auth()->user()?->role?->name ? auth()->user()->role->name . '.dashboard' : '#';
 @endphp
 @section('content')
-<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-10">
+
+<div class="container mx-auto py-10 max-w-[1068px]">
     <!-- Breadcrumb -->
     <nav class="text-sm text-gray-500 mb-10" aria-label="Breadcrumb">
         <div class="flex justify-end text-xs text-[#94A3B8] mb-4 space-x-1 select-none">
@@ -16,9 +17,9 @@
 
     <!-- Title -->
     <div class="flex justify-between items-center mb-4">
-        <h2 class="text-lg font-semibold text-slate-800">Transaction</h2>
-        <a href="{{ route( name: $user->role->name . '.transactions.create') }}" class="bg-black text-white px-4 py-2 rounded-md hover:bg-gray-800 transition">
-            Add Transactions
+        <h2 class="text-lg font-semibold text-slate-800"> Data Transaction</h2>
+        <a href="{{ route( name: $user->role->name . '.transactions.create') }}" class="inline-flex items-center px-5 py-2.5 bg-gray-900 text-white font-medium rounded-full shadow hover:bg-gray-800 transition focus:ring-2 focus:ring-gray-700   ">
+            Add Data
         </a>
     </div>
 
@@ -42,9 +43,9 @@
 
     <!-- Table -->
     @if($transactions->count() > 0)
-    <div class="overflow-x-auto shadow rounded-lg bg-white">
-        <table class="min-w-full divide-y divide-gray-200 text-left text-sm">
-            <thead class="bg-gray-50 text-[11px] sm:text-xs font-semibold text-gray-600 uppercase tracking-wider">
+    <div class="overflow-x-auto bg-white rounded-xl shadow-sm ring-1 ring-gray-200">
+        <table class="min-w-full text-sm text-left">
+            <thead class="bg-slate-50">
                 <tr>
                     <th class="px-4 py-3 text-left whitespace-nowrap">#</th>
                     <th class="px-4 py-3 text-left">Partner</th>
@@ -92,7 +93,7 @@
                         {{ \Carbon\Carbon::parse($transaction->start_date)->format('d M Y') }} –
                         {{ \Carbon\Carbon::parse($transaction->end_date)->format('d M Y') }}
                     </td>
-                    <td class="px-6 py-4 text-center space-x-3">
+                    <td class="px-6 py-4 text-center space-x-3 whitespace-nowrap">
                         <!-- Detail -->
                         <a href="{{ route( $user->role->name . '.transactions.show', $transaction->id) }}" title="Detail" class="text-slate-600 hover:text-slate-900 transition">
                             <i class="fas fa-eye mb-2"></i>
