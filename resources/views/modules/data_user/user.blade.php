@@ -78,58 +78,63 @@
             document.querySelectorAll('[role="alert"]').forEach(el => el.style.display = "none");
         }, 5000);
     </script>
-
-    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 mt-6">
-        @forelse ($data_user as $user)
-    <div class="bg-white rounded-2xl p-6 shadow-md hover:shadow-xl transition-all duration-300 relative overflow-hidden">
-        <div class="flex justify-between items-center mb-4">
-            <div class="font-semibold text-sm text-[#475569] tracking-wide truncate">👤 {{ $user->name }}</div>
-            <div class="flex items-center gap-2">
-                <span class="text-xs font-semibold text-[#475569] truncate max-w-[100px]">{{ $user->email }}</span>
-                <i class="fas fa-chevron-down text-[#94A3B8] text-xs"></i>
-            </div>
-        </div>
-        <div class="text-base font-semibold text-[#1E293B] mb-2">
-            Role:
-            @if ($user->role_id == 1)
-                <span class="text-green-600">Admin</span>
-            @elseif ($user->role_id == 2)
-                <span class="text-indigo-600">Staff</span>
-            @endif
-        </div>
-        <div class="flex items-center text-sm text-[#94A3B8] mb-5">
-            <i class="fas fa-circle {{ $user->is_active ? 'text-green-500' : 'text-yellow-500' }} mr-2 text-xs"></i>
-            <span class="mr-1 font-semibold">{{ $user->is_active ? 'Aktif' : 'Tidak Aktif' }}</span>
-        <span class="italic">
-            | Dibuat: {{ optional($user->created_at)->format('d M Y') ?? 'Tanggal tidak tersedia' }}
-        </span>
-        </div>
-        <div class="flex space-x-4 z-10 relative">
-            <a href="{{ route($user->role->name . '.users.edit', $user->id) }}"
-                class="flex-1 text-sm font-semibold text-[#3B82F6] border border-[#3B82F6] rounded-lg py-2 hover:bg-[#EFF6FF] transition duration-200 text-center">
-                <i class="ti ti-pencil mr-1"></i> Edit
-            </a>
-            <form action="{{ route($user->role->name . '.users.destroy', $user->id) }}" method="POST"
-                onsubmit="return confirm('Yakin hapus user {{ $user->name }}?')" class="flex-1">
-                @csrf
-                @method('DELETE')
-                <button type="submit"
-                    class="w-full text-sm font-semibold text-[#EF4444] border border-[#FCA5A5] rounded-lg py-2 hover:bg-[#FEE2E2] transition duration-200">
-                    <i class="ti ti-trash mr-1"></i> Hapus
-                </button>
-            </form>
-        </div>
-        <img
-            src="https://img.freepik.com/free-vector/business-people-working_23-2149020344.jpg?w=740&t=st=1717560500~exp=1717561100~hmac=4d849b52f9e9b90f3956d9b9a590a65a2d9d195b40e8da8262a3db04c54c3d21"
-            alt="User Illustration"
-            class="absolute -bottom-2 -right-4 w-32 h-auto opacity-10 pointer-events-none select-none"
-        />
+    <div class="overflow-x-auto mt-6">
+        <table class="min-w-full bg-white shadow-md rounded-2xl overflow-hidden">
+            <thead class="bg-[#F1F5F9] text-[#1E293B] text-sm uppercase tracking-wider">
+                <tr>
+                    <th class="text-left px-6 py-4">Nama</th>
+                    <th class="text-left px-6 py-4">Email</th>
+                    <th class="text-left px-6 py-4">Role</th>
+                    <th class="text-left px-6 py-4">Status</th>
+                    <th class="text-left px-6 py-4">Tanggal Dibuat</th>
+                    <th class="text-center px-6 py-4">Aksi</th>
+                </tr>
+            </thead>
+            <tbody class="text-sm text-[#475569] divide-y divide-gray-200">
+                @forelse ($data_user as $user)
+                    <tr class="hover:bg-gray-50 transition duration-150">
+                        <td class="px-6 py-4 font-medium">{{ $user->name }}</td>
+                        <td class="px-6 py-4">{{ $user->email }}</td>
+                        <td class="px-6 py-4">
+                            @if ($user->role_id == 1)
+                                <span class="text-green-600 font-semibold">Admin</span>
+                            @elseif ($user->role_id == 2)
+                                <span class="text-indigo-600 font-semibold">Staff</span>
+                            @endif
+                        </td>
+                        <td class="px-6 py-4">
+                            <span class="inline-flex items-center px-2 py-1 text-xs rounded-full {{ $user->is_active ? 'bg-green-100 text-green-700' : 'bg-yellow-100 text-yellow-700' }}">
+                                <i class="ti ti-circle-filled text-xs mr-1"></i>
+                                {{ $user->is_active ? 'Aktif' : 'Tidak Aktif' }}
+                            </span>
+                        </td>
+                        <td class="px-6 py-4">
+                            {{ optional($user->created_at)->format('d M Y') ?? '-' }}
+                        </td>
+                        <td class="px-6 py-4 text-center space-x-2">
+                            <a href="{{ route($user->role->name . '.users.edit', $user->id) }}"
+                                class="inline-flex items-center px-3 py-1.5 text-xs font-medium rounded bg-blue-100 text-blue-700 hover:bg-blue-200 transition">
+                                <i class="ti ti-pencil mr-1"></i>Edit
+                            </a>
+                            <form action="{{ route($user->role->name . '.users.destroy', $user->id) }}" method="POST"
+                                onsubmit="return confirm('Yakin hapus user {{ $user->name }}?')" class="inline">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit"
+                                    class="inline-flex items-center px-3 py-1.5 text-xs font-medium rounded bg-red-100 text-red-700 hover:bg-red-200 transition">
+                                    <i class="ti ti-trash mr-1"></i>Hapus
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                    @empty
+                    <tr>
+                        <td colspan="6" class="text-center px-6 py-4 text-gray-500">Tidak ada user ditemukan.</td>
+                    </tr>
+                @endforelse
+            </tbody>
+        </table>
     </div>
-        @empty
-            <p class="col-span-full text-center text-gray-600">Tidak ada user ditemukan.</p>
-        @endforelse
-    </div>
-
     <div class="mt-8">
         {{ $data_user->withQueryString()->links() }}
     </div>

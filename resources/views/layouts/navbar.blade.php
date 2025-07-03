@@ -145,38 +145,28 @@
 
 
         {{-- PAYROLL --}}
-        @if($user->role && in_array($user->role->name, ['admin']))
-            <span class="mt-6 mb-1 text-[9px] uppercase">Payroll</span>
+        {{-- @if($user->role && in_array($user->role->name, ['admin'])) --}}
+            {{-- <span class="mt-6 mb-1 text-[9px] uppercase">Payroll</span>
 
             <div x-data="{ openPayroll: {{ request()->routeIs('payroll.*') ? 'true' : 'false' }} }" class="relative">
                 <button @click="openPayroll = !openPayroll"
                     class="flex items-center w-full gap-4 px-3 py-2 rounded-md transition relative
                     {{ request()->routeIs('payroll.*') ? 'bg-[#1E293B] text-[#3B82F6]' : 'hover:bg-[#1E293B] hover:text-white' }}"
                     title="Payroll">
-
-                    {{-- Icon --}}
                     <div x-data="{ collapsed: false }">
                         <i
                             <i class="fas fa-wallet text-lg transition-all duration-300"
                             :class="collapsed ? 'ml-auto' : '-mr-1'"></i>
                         </i>
                     </div>
-
-                    {{-- Label hanya terlihat jika sidebar tidak collapsed --}}
                     <span class="sidebar-label">Payroll</span>
-
-                    {{-- Chevron kanan/bawah: tetap ditampilkan walau sidebar tertutup --}}
                     <i :class="openPayroll ? 'rotate-90' : ''"
                     class="fas fa-chevron-right text-xs ml-auto transition-transform duration-300 ease-in-out">
                     </i>
-                </button>
-
-                {{-- Garis vertikal saat dropdown terbuka --}}
-                <div x-show="openPayroll" x-transition
+                </button> --}}
+                {{-- <div x-show="openPayroll" x-transition
                     class="absolute left-[10px] top-[48px] h-[calc(100%-48px)] w-[1px] bg-gray-600">
                 </div>
-
-                {{-- Dropdown submenu --}}
                 <div x-show="openPayroll" x-transition class="ml-4 mt-2 flex flex-col space-y-2 text-sm">
                     <a href="{{ route($user->role->name . '.salaries.index') }}"
                     class="py-1 px-2 rounded-md transition
@@ -193,8 +183,8 @@
                         <span class="sidebar-label">Pinjaman Karyawan</span>
                     </a>
                 </div>
-            </div>
-        @endif
+            </div> --}}
+        {{-- @endif --}}
         {{-- END PAYROLL --}}
 
         {{-- JOURNAL --}}
