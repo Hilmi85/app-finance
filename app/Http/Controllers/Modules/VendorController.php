@@ -9,11 +9,12 @@ use Illuminate\Http\Request;
 
 class VendorController extends Controller
 {
-    public function index()
-    {
-        $vendors = Partner::all();
-        return view('modules.data_vendor.vendors', compact('vendors'));
-    }
+public function index()
+{
+    $vendors = Partner::paginate(10); // tampilkan 10 per halaman
+    return view('modules.data_vendor.vendors', compact('vendors'));
+}
+
     public function create()
     {
         return view('modules.data_vendor.create');

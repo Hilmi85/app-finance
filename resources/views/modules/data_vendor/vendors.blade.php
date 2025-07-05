@@ -1,15 +1,19 @@
 @extends('layouts.app')
+
 @php
     $user = Auth::user();
     $dashboardRoute = auth()->user()?->role?->name ? auth()->user()->role->name . '.dashboard' : '#';
 @endphp
+
 @section('content')
 <div class="container mx-auto mt-10 px-4">
     <!-- Breadcrumb -->
     <nav class="text-sm text-gray-500 mb-10" aria-label="Breadcrumb">
         <div class="flex justify-end text-xs text-[#94A3B8] mb-4 space-x-1 select-none">
-            <span> Admin | <a href="{{ route($dashboardRoute) }}" class="hover:underline hover:text-gray-700">Dashboard</a></span>
-                <i class="fas fa-chevron-right text-[#3B82F6]"></i>
+            <span> Admin | 
+                <a href="{{ route($dashboardRoute) }}" class="hover:underline hover:text-gray-700">Dashboard</a>
+            </span>
+            <i class="fas fa-chevron-right text-[#3B82F6]"></i>
             <span class="text-[#3B82F6] font-semibold"> Vendors</span>
         </div>
     </nav>
@@ -22,8 +26,8 @@
         </a>
     </div>
 
+    <!-- Filter/Search -->
     <div class="flex flex-wrap justify-between items-center mb-4 gap-2">
-        <!-- Entries per page -->
         <div>
             <select class="border border-gray-300 rounded-md px-2 py-1 text-sm">
                 <option>10</option>
@@ -33,16 +37,14 @@
             </select>
             <span class="text-sm text-gray-600">entries per page</span>
         </div>
-
-        <!-- Search -->
         <div>
             <input type="text" placeholder="Search..." class="border border-gray-300 rounded-md px-3 py-2 text-sm" />
         </div>
     </div>
 
-    <!-- Table Wrapper -->
-    <div class="bg-white shadow-md rounded-lg overflow-x-auto">
-        <table class="min-w-full text-sm text-left text-gray-600 divide-y divide-gray-200">
+    <!-- Table Scroll Wrapper -->
+    <div class="overflow-x-auto w-full bg-white shadow-md rounded-lg">
+        <table class="min-w-[900px] w-full text-sm text-left text-gray-600 divide-y divide-gray-200">
             <thead class="bg-gray-100 text-xs font-semibold uppercase text-gray-500">
                 <tr>
                     <th class="px-6 py-4">Nama Vendor</th>
@@ -69,7 +71,6 @@
                                 <a href="{{ route($user->role->name . '.vendors.edit', $vendor->id) }}" title="Edit" class="text-blue-500 hover:text-blue-700">
                                     <i class="fas fa-edit"></i>
                                 </a>
-
                                 <!-- Delete -->
                                 <form action="{{ route($user->role->name . '.vendors.destroy', $vendor->id) }}" method="POST" onsubmit="return confirm('Hapus vendor ini?');">
                                     @csrf
@@ -87,29 +88,19 @@
                     </tr>
                 @endforelse
             </tbody>
-
         </table>
     </div>
-    <!-- Pagination (Static Example) -->
+
+    <!-- Pagination -->
     <div class="flex flex-col md:flex-row justify-between items-center mt-6 text-sm text-gray-500">
-        <!-- Info jumlah data -->
-        <div class="mb-2 md:mb-0">
-            Showing 1 to 10 of 100 results
-        </div>
-
-        <!-- Tombol halaman -->
+        <div class="mb-2 md:mb-0">Showing 1 to 10 of 100 results</div>
         <div class="inline-flex overflow-hidden rounded-md shadow-sm bg-gray-800 text-sm">
-            <!-- Tombol sebelumnya -->
             <span class="px-3 py-2 text-gray-500 cursor-not-allowed select-none">&laquo;</span>
-
-            <!-- Tombol nomor halaman -->
             <a href="#" class="px-3 py-2 bg-gray-700 text-white font-medium">1</a>
             <a href="#" class="px-3 py-2 text-gray-300 hover:text-white hover:bg-gray-700 transition">2</a>
             <a href="#" class="px-3 py-2 text-gray-300 hover:text-white hover:bg-gray-700 transition">3</a>
             <span class="px-3 py-2 text-gray-500">...</span>
             <a href="#" class="px-3 py-2 text-gray-300 hover:text-white hover:bg-gray-700 transition">10</a>
-
-            <!-- Tombol selanjutnya -->
             <a href="#" class="px-3 py-2 text-gray-300 hover:text-white hover:bg-gray-700 transition">&raquo;</a>
         </div>
     </div>

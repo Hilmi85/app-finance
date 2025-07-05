@@ -143,6 +143,7 @@ public function approve($id)
     // $budget->approve_by = Auth::id();
     $budget->approve_by = Auth::user()->id;
     $budget->save();
+    $role = Auth::user()->role->name;
 
     if ($budget->type === 'project_request') {
         $projectRequest = $budget->projectRequest;
@@ -156,13 +157,14 @@ public function approve($id)
         $projectRequest->save();
     }
 
-    return redirect()->route('budgets.index')->with('success', 'Budget berhasil disetujui.');
+    return redirect()->route($role . '.budgets.index')->with('success', 'Budget berhasil disetujui.');
     }
         public function destroy($id)
         {
             $budget = Budget::findOrFail($id);
             $budget->delete();
-            
-            return redirect()->route(auth()->user()->role->name . '.budgets.index')->with('success', 'Budget berhasil dihapus.');
+            $role = Auth::user()->role->name;
+
+            return redirect()->route($role . '.budgets.index')->with('success', 'Budget berhasil dihapus.');
         }
     }

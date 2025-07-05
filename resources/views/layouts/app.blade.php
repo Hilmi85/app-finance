@@ -11,6 +11,8 @@
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 
     <!-- CSS Lokal -->
     <link rel="stylesheet" href="{{ asset('css/custom.css') }}">
@@ -25,7 +27,8 @@
         @include('layouts.navbar')
 
         {{-- Main Content --}}
-        <main id="mainContent" class="flex-1 transition-all duration-300 ease-in-out ml-64 px-4">
+<main id="mainContent" class="w-full overflow-x-hidden lg:ml-64 px-4">
+
             @yield('content')
         </main>
     </div>
