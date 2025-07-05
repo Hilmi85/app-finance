@@ -5,7 +5,7 @@
 @endphp
 @section('content')
 
-<div class="container mx-auto py-10 max-w-[1068px]">
+<div class="container mx-auto px-4 sm:px-6 lg:px-8 py-10">
     <!-- Breadcrumb -->
     <nav class="text-sm text-gray-500 mb-10" aria-label="Breadcrumb">
         <div class="flex justify-end text-xs text-[#94A3B8] mb-4 space-x-1 select-none">
@@ -17,9 +17,9 @@
 
     <!-- Title -->
     <div class="flex justify-between items-center mb-4">
-        <h2 class="text-lg font-semibold text-slate-800"> Data Transaction</h2>
+        <h2 class="text-lg font-semibold text-slate-800"> Data Transaksi</h2>
         <a href="{{ route( name: $user->role->name . '.transactions.create') }}" class="inline-flex items-center px-5 py-2.5 bg-gray-900 text-white font-medium rounded-full shadow hover:bg-gray-800 transition focus:ring-2 focus:ring-gray-700   ">
-            Add Data
+            Tambah Data
         </a>
     </div>
 
@@ -48,13 +48,14 @@
             <thead class="bg-slate-50">
                 <tr>
                     <th class="px-4 py-3 text-left whitespace-nowrap">#</th>
-                    <th class="px-4 py-3 text-left">Partner</th>
+                    <th class="px-4 py-3 text-left">Partner Id</th>
                     <th class="px-4 py-3 text-left">Amount</th>
                     <th class="px-4 py-3 text-left">Type</th>
                     <th class="px-4 py-3 text-left">Status</th>
                     <th class="px-4 py-3 text-center">Payment Method</th>
-                    <th class="px-4 py-3 text-center">Journal</th>
-                    <th class="px-4 py-3 text-left">Tanggal</th>
+                    <th class="px-4 py-3 text-center">Journal Id</th>
+                    <th class="px-4 py-3 text-left">Created At</th>
+                    <th class="px-4 py-3 text-left">Update At</th>
                     <th class="px-4 py-3 text-center">Aksi</th>
                 </tr>
             </thead>
@@ -62,7 +63,7 @@
                 @foreach($transactions as $transaction)
                 <tr class="hover:bg-gray-50 transition">
                     <td class="px-4 py-3 text-slate-800 font-medium whitespace-nowrap">{{ $transaction->id }}</td>
-                    <td class="px-4 py-3 text-slate-600 max-w-[180px] truncate">{{ $transaction->partner->name ?? '-' }}</td>
+                    <td class="px-4 py-3 text-slate-600 max-w-[180px] truncate">{{ $transaction->partner->id ?? '-' }}</td>
                     <td class="px-4 py-3 text-slate-600">Rp {{ number_format($transaction->amount, 0, ',', '.') }}</td>
                     <td class="px-4 py-3 text-slate-600">{{ $transaction->type }}</td>
                     <td class="px-4 py-3">
@@ -90,8 +91,10 @@
                         @endif
                     </td>
                     <td class="px-4 py-3 text-gray-500 whitespace-nowrap">
-                        {{ \Carbon\Carbon::parse($transaction->start_date)->format('d M Y') }} –
-                        {{ \Carbon\Carbon::parse($transaction->end_date)->format('d M Y') }}
+                        {{ \Carbon\Carbon::parse($transaction->created_at)->format('d M Y') }}
+                    </td>
+                    <td class="px-4 py-3 text-gray-500 whitespace-nowrap">
+                        {{ \Carbon\Carbon::parse($transaction->updated_at)->format('d M Y') }}
                     </td>
                     <td class="px-6 py-4 text-center space-x-3 whitespace-nowrap">
                         <!-- Detail -->

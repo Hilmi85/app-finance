@@ -106,7 +106,7 @@
                 </div>
             </div>
 
-            <!-- Journal -->
+            {{-- <!-- Journal -->
             <div>
                 <label class="block text-sm font-medium text-gray-700 mb-1">ID Journal / Referensi</label>
                 <div class="relative">
@@ -123,9 +123,9 @@
                         @endforeach
                     </select>
                 </div>
-            </div>
+            </div> --}}
 
-            <!-- Grid: Start + End Date -->
+            {{-- <!-- Grid: Start + End Date -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
                 <div>
                     <label class="block text-sm font-medium text-gray-700 mb-1">Tanggal Mulai</label>
@@ -140,17 +140,17 @@
                         value="{{ old('end_date', \Carbon\Carbon::parse($transaction->end_date)->format('Y-m-d')) }}"
                         class="w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:ring-blue-500 focus:border-blue-500 transition" />
                 </div>
-            </div>
+            </div> --}}
 
             <!-- Buttons -->
-            <div class="pt-4 flex justify-end space-x-3">
+            <div class="flex justify-end gap-4">
                 <a href="{{ route($user->role->name . '.transactions.index') }}"
-                    class="inline-flex items-center px-6 py-3 bg-gray-100 text-gray-700 font-semibold rounded-full hover:bg-gray-200 border border-gray-300 shadow-sm transition">
-                    <i class="fas fa-times mr-2"></i> Batal
+                class="inline-flex items-center px-6 py-3 rounded-full border border-gray-900 text-gray-900 font-semibold hover:bg-gray-100 transition">
+                    <i class="fas fa-arrow-left mr-2"></i>Batal
                 </a>
                 <button type="submit"
-                    class="inline-flex items-center px-6 py-3 bg-blue-600 text-white font-semibold rounded-full hover:bg-blue-700 shadow transition">
-                    <i class="fas fa-save mr-2"></i> Update Transaksi
+                        class="inline-flex items-center bg-gray-900 text-white px-8 py-3 rounded-full font-semibold hover:bg-gray-700 transition">
+                    <i class="fas fa-save mr-2"></i>Simpan
                 </button>
             </div>
         </form>

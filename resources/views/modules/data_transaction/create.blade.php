@@ -22,100 +22,100 @@
 
     <!-- Form Card -->
     <div class="bg-white shadow-xl rounded-xl ring-1 ring-gray-200 p-8 space-y-6">
-<form action="{{ route($user->role->name . '.transactions.store') }}" method="POST" class="space-y-6">
-    @csrf
+        <form action="{{ route($user->role->name . '.transactions.store') }}" method="POST" class="space-y-6">
+            @csrf
 
-    <!-- Partner -->
-    <div>
-        <label class="block text-sm font-medium text-gray-700 mb-1">Partner <span class="text-red-500">*</span></label>
-        <select name="partner_id"
-                class="w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm bg-white focus:ring-blue-500 focus:border-blue-500 transition">
-            <option value="">-- Pilih Partner --</option>
-            @foreach ($partners as $partner)
-                <option value="{{ $partner->id }}">{{ $partner->name }}</option>
-            @endforeach
-        </select>
-    </div>
+            <!-- Partner -->
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">Partner <span class="text-red-500">*</span></label>
+                <select name="partner_id"
+                        class="w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm bg-white focus:ring-blue-500 focus:border-blue-500 transition">
+                    <option value="">-- Pilih Partner --</option>
+                    @foreach ($partners as $partner)
+                        <option value="{{ $partner->id }}">{{ $partner->name }}</option>
+                    @endforeach
+                </select>
+            </div>
 
-    <!-- Amount -->
-    <div>
-        <label class="block text-sm font-medium text-gray-700 mb-1">Amount (Rp) <span class="text-red-500">*</span></label>
-        <input type="number" name="amount" required placeholder="Contoh: 1500000"
-               class="w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:ring-blue-500 focus:border-blue-500 transition" />
-    </div>
+            <!-- Amount -->
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">Amount (Rp) <span class="text-red-500">*</span></label>
+                <input type="number" name="amount" required placeholder="Contoh: 1500000"
+                    class="w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:ring-blue-500 focus:border-blue-500 transition" />
+            </div>
 
-    <!-- Grid: Type + Status -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-        <!-- Type -->
-        <div>
-            <label class="block text-sm font-medium text-gray-700 mb-1">Type</label>
-            <select name="type" required
-                    class="w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm bg-white focus:ring-blue-500 focus:border-blue-500 transition">
-                <option value="">-- Pilih Tipe --</option>
-                <option value="income">Income</option>
-                <option value="expense">Expense</option>
-            </select>
-        </div>
+            <!-- Grid: Type + Status -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <!-- Type -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Type</label>
+                    <select name="type" required
+                            class="w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm bg-white focus:ring-blue-500 focus:border-blue-500 transition">
+                        <option value="">-- Pilih Tipe --</option>
+                        <option value="income">Income</option>
+                        <option value="expense">Expense</option>
+                    </select>
+                </div>
 
-        <!-- Status -->
-        <div>
-            <label class="block text-sm font-medium text-gray-700 mb-1">Status</label>
-            <select name="status" required
-                    class="w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm bg-white focus:ring-blue-500 focus:border-blue-500 transition">
-                <option value="">-- Pilih Status --</option>
-                <option value="paid">Paid</option>
-                <option value="unpaid">Unpaid</option>
-                <option value="pending">Pending</option>
-            </select>
-        </div>
-    </div>
+                <!-- Status -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Status</label>
+                    <select name="status" required
+                            class="w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm bg-white focus:ring-blue-500 focus:border-blue-500 transition">
+                        <option value="">-- Pilih Status --</option>
+                        <option value="paid">Paid</option>
+                        <option value="unpaid">Unpaid</option>
+                        <option value="pending">Pending</option>
+                    </select>
+                </div>
+            </div>
 
-    <!-- Payment Method -->
-    <div>
-        <label class="block text-sm font-medium text-gray-700 mb-1">Metode Pembayaran</label>
-        <input type="text" name="payment_method" placeholder="Contoh: Transfer Bank"
-               class="w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:ring-blue-500 focus:border-blue-500 transition" required />
-    </div>
+            <!-- Payment Method -->
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">Payment Method</label>
+                <input type="text" name="payment_method" placeholder="Contoh: Transfer Bank"
+                    class="w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:ring-blue-500 focus:border-blue-500 transition" required />
+            </div>
 
-    <!-- Grid: Akun Debit dan Kredit -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-        <!-- Debit Account -->
-        <div>
-            <label class="block text-sm font-medium text-gray-700 mb-1">Akun Debit <span class="text-red-500">*</span></label>
-            <select name="debit_account_id" required
-                    class="w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm bg-white focus:ring-blue-500 focus:border-blue-500 transition">
-                <option value="">-- Pilih Akun Debit --</option>
-                @foreach ($accounts as $account)
-                    <option value="{{ $account->id }}">{{ $account->code }} - {{ $account->name }}</option>
-                @endforeach
-            </select>
-        </div>
+            {{-- <!-- Grid: Akun Debit dan Kredit -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <!-- Debit Account -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Payment Method <span class="text-red-500">*</span></label>
+                    <select name="debit_account_id" required
+                            class="w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm bg-white focus:ring-blue-500 focus:border-blue-500 transition">
+                        <option value="">-- Payment Method --</option>
+                        @foreach ($accounts as $account)
+                            <option value="{{ $account->id }}">{{ $account->code }} - {{ $account->name }}</option>
+                        @endforeach
+                    </select>
+                </div>
 
-        <!-- Credit Account -->
-        <div>
-            <label class="block text-sm font-medium text-gray-700 mb-1">Akun Kredit <span class="text-red-500">*</span></label>
-            <select name="credit_account_id" required
-                    class="w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm bg-white focus:ring-blue-500 focus:border-blue-500 transition">
-                <option value="">-- Pilih Akun Kredit --</option>
-                @foreach ($accounts as $account)
-                    <option value="{{ $account->id }}">{{ $account->code }} - {{ $account->name }}</option>
-                @endforeach
-            </select>
-        </div>
-    </div>
+                <!-- Credit Account -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Akun Kredit <span class="text-red-500">*</span></label>
+                    <select name="credit_account_id" required
+                            class="w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm bg-white focus:ring-blue-500 focus:border-blue-500 transition">
+                        <option value="">-- Pilih Akun Kredit --</option>
+                        @foreach ($accounts as $account)
+                            <option value="{{ $account->id }}">{{ $account->code }} - {{ $account->name }}</option>
+                        @endforeach
+                    </select>
+                </div>
+            </div> --}}
 
-    <!-- Buttons -->
-    <div class="pt-4 flex justify-end space-x-3">
-        <a href="{{ route($user->role->name . '.transactions.index') }}"
-           class="inline-flex items-center px-6 py-3 bg-gray-100 text-gray-700 font-semibold rounded-full hover:bg-gray-200 border border-gray-300 shadow-sm transition">
-            <i class="fas fa-times mr-2"></i> Batal
-        </a>
-        <button type="submit"
-                class="inline-flex items-center px-6 py-3 bg-blue-600 text-white font-semibold rounded-full hover:bg-blue-700 shadow transition">
-            <i class="fas fa-save mr-2"></i> Simpan Transaksi
-        </button>
-    </div>
-</form>
+            <!-- Buttons -->
+            <div class="flex justify-end gap-4">
+                <a href="{{ route($user->role->name . '.transactions.index') }}"
+                class="inline-flex items-center px-6 py-3 rounded-full border border-gray-900 text-gray-900 font-semibold hover:bg-gray-100 transition">
+                    <i class="fas fa-arrow-left mr-2"></i>Batal
+                </a>
+                <button type="submit"
+                        class="inline-flex items-center bg-gray-900 text-white px-8 py-3 rounded-full font-semibold hover:bg-gray-700 transition">
+                    <i class="fas fa-save mr-2"></i>Simpan
+                </button>
+            </div>
+        </form>
 
     </div>
 </div>

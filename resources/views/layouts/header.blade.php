@@ -13,26 +13,27 @@
         </svg>
         </button>
 
-        <!-- SEARCH -->
-        <div class="fixed top-4 left-1/2 transform -translate-x-1/2 w-[400px] z-30">
-        <form class="w-full">
-            <label class="sr-only" for="search">Search here...</label>
-            <div class="relative w-full">
-            <input
-                id="search"
-                type="search"
-                placeholder="Search here..."
-                class="w-full rounded-full border border-[#E2E8F0] bg-white py-2 pl-10 pr-4 text-sm text-[#475569] placeholder-[#94A3B8] focus:outline-none focus:ring-2 focus:ring-[#3B82F6]"
-            />
-            <i class="fas fa-search absolute left-3 top-1/2 -translate-y-1/2 text-[#94A3B8]"></i>
-            </div>
-        </form>
-        </div>
+<!-- SEARCH -->
+<div class="search-container w-[400px] z-30 md:fixed md:top-4 md:left-1/2 md:transform md:-translate-x-1/2">
+  <form class="w-full">
+    <label class="sr-only" for="search">Search here...</label>
+    <div class="relative w-full">
+      <input
+        id="search"
+        type="search"
+        placeholder="Search here..."
+        class="w-full rounded-full border border-[#E2E8F0] bg-white py-2 pl-10 pr-4 text-sm text-[#475569] placeholder-[#94A3B8] focus:outline-none focus:ring-2 focus:ring-[#3B82F6]"
+      />
+      <i class="fas fa-search absolute left-3 top-1/2 -translate-y-1/2 text-[#94A3B8]"></i>
+    </div>
+  </form>
+</div>
+
 
     </div>
 
     <!-- MENU KANAN NAVBAR -->
-    <div class="fixed top-3 right-6 flex items-center space-x-6 z-40">
+    <div class="fixed top-3 right-6 flex items-center space-x-6 z-40 flex-wrap gap-3 navbar-right">
 
         <!-- Language Selector Dropdown -->
         <div x-data="{ langOpen: false, currentLang: 'en' }" class="relative">
@@ -54,7 +55,7 @@
                 x-show="langOpen"
                 x-transition
                 @click.away="langOpen = false"
-                class="absolute right-0 mt-2 w-40 bg-white border border-gray-200 rounded-xl shadow-lg ring-1 ring-black/5 z-50 overflow-hidden"
+                class="absolute right-0 mt-2 w-40 bg-white border border-gray-200 rounded-xl shadow-lg ring-1 ring-black/5 z-50 overflow-hidden dropdown-language"
             >
                 <!-- English -->
                 <button
@@ -64,7 +65,7 @@
                 <img
                     alt="USA Flag"
                     src="https://flagcdn.com/us.svg"
-                    class="w-5 h-5 rounded-full transition duration-150 group-hover:ring-2 group-hover:ring-blue-400 group-hover:ring-offset-1"
+                    class="icon-flag w-5 h-5 rounded-full transition duration-150 group-hover:ring-2 group-hover:ring-blue-400 group-hover:ring-offset-1"
                 />
                 <span>English</span>
                 </button>
@@ -80,7 +81,7 @@
                 <img
                     alt="Indonesian Flag"
                     src="https://flagcdn.com/id.svg"
-                    class="w-5 h-5 rounded-full transition duration-150 group-hover:ring-2 group-hover:ring-blue-400 group-hover:ring-offset-1"
+                    class="icon-flag w-5 h-5 rounded-full transition duration-150 group-hover:ring-2 group-hover:ring-blue-400 group-hover:ring-offset-1"
                 />
                 <span>Bahasa</span>
                 </button>
@@ -89,12 +90,12 @@
 
         <!-- Toggle Mode -->
         <button type="button" @click="isCollapsed = !isCollapsed" aria-label="Toggle dark mode" class="text-[#475569] hover:text-[#1E293B]">
-            <i class="fas fa-sun text-lg"></i>
+            <i class="fas fa-sun text-lg icon-sun"></i>
         </button>
 
         <!-- Notifications -->
         <button type="button" aria-label="Notifications" class="text-[#475569] hover:text-[#1E293B] relative">
-            <i class="fas fa-bell text-lg"></i>
+            <i class="fas fa-bell text-lg icon-bell"></i>
             <span class="absolute top-0 right-0 block w-2 h-2 rounded-full bg-[#EF4444]"></span>
         </button>
 
@@ -106,7 +107,7 @@
                 @click.away="open = false"
                 type="button"
                 aria-label="User profile"
-                class="w-10 h-10 rounded-full overflow-hidden border border-[#CBD5E1] hover:ring-2 hover:ring-[#3B82F6] shadow-sm transition-all duration-200"
+                class="w-10 h-10 rounded-full overflow-hidden border border-[#CBD5E1] hover:ring-2 hover:ring-[#3B82F6] shadow-sm transition-all duration-200 avatar-profile"
             >
                 <img
                 alt="User profile picture"
@@ -119,7 +120,7 @@
             <div
             x-show="open"
             x-transition
-            class="absolute right-0 mt-3 w-52 rounded-xl bg-white border border-gray-200 shadow-xl ring-1 ring-black/5 z-50 overflow-hidden"
+            class="absolute right-0 mt-3 w-52 rounded-xl bg-white border border-gray-200 shadow-xl ring-1 ring-black/5 z-50 overflow-hidden dropdown-profile"
             >
                 <!-- Optional Header -->
                 <div class="px-4 py-2 text-xs text-gray-400 uppercase tracking-wide bg-gray-50">

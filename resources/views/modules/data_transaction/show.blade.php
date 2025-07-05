@@ -64,28 +64,31 @@
                         @endif
                     </td>
                 </tr>
-                <tr class="border-b">
+                {{-- <tr class="border-b">
                     <th class="px-6 py-3 font-medium bg-gray-50">Tanggal</th>
                     <td class="px-6 py-3">
                         {{ \Carbon\Carbon::parse($transaction->start_date)->format('d M Y') }} –
                         {{ \Carbon\Carbon::parse($transaction->end_date)->format('d M Y') }}
                     </td>
-                </tr>
+                </tr> --}}
             </tbody>
         </table>
     </div>
 
     <!-- Actions -->
     <div class="mt-6 flex justify-end gap-3">
-        <a href="{{ route($user->role->name . '.transactions.edit', $transaction->id) }}"
-           class="inline-flex items-center px-4 py-2 bg-yellow-500 text-white rounded hover:bg-yellow-600">
-            <i class="fas fa-edit mr-2"></i> Edit
-        </a>
+        <!-- Buttons -->
+            <div class="flex justify-end gap-4">
+                <a href="{{ route($user->role->name . '.transactions.index') }}"
+                class="inline-flex items-center px-6 py-3 rounded-full border border-gray-900 text-gray-900 font-semibold hover:bg-gray-100 transition">
+                    <i class="fas fa-arrow-left mr-2"></i>Batal
+                </a>
+                <a href="{{ route($user->role->name . '.transactions.edit', $transaction->id) }}"
+                    class="inline-flex items-center bg-gray-900 text-white px-8 py-3 rounded-full font-semibold hover:bg-gray-700 transition">
+                    <i class="fas fa-pen mr-2"></i>Edit
+                </a>
 
-        <a href="{{ route($user->role->name . '.transactions.index') }}"
-           class="inline-flex items-center px-4 py-2 bg-gray-100 text-gray-700 border border-gray-300 rounded hover:bg-gray-200">
-            <i class="fas fa-arrow-left mr-2"></i> Kembali
-        </a>
+            </div>
     </div>
 </div>
 @endsection

@@ -1,40 +1,372 @@
 html, body {
-            overflow-x: hidden;
-            font-family: 'Inter', sans-serif;
-        }
+    overflow-x: hidden;
+    font-family: 'Inter', sans-serif;
+}
 
-        .scrollbar-hide {
-            -ms-overflow-style: none;
-            scrollbar-width: none;
-        }
-        .scrollbar-hide::-webkit-scrollbar {
-            display: none;
-        }
-        #topNav {
-            transition: margin-left 0.3s ease;
-        }
-        #topNav.shrink {
-            margin-left: 4rem !important;
-        }
-        #sidebar {
-            transition: width 0.3s ease;
-        }
-        #sidebar.collapsed {
-            width: 5rem !important;
-        }
-        #sidebar.collapsed .sidebar-label,
-        #sidebar.collapsed .sidebar-logo-text {
-            display: none;
-        }
-        #sidebar .sidebar-logo-text {
-            display: inline;
-        }
-        #mainContent {
-            transition: margin-left 0.3s ease;
-        }
-        #mainContent.ml-16 {
-            margin-left: 4rem !important;
-        }
-        #mainContent.shrink {
-            margin-left: 64px !important;
-        }
+/* Hide scrollbar */
+.scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+.scrollbar-hide::-webkit-scrollbar {
+    display: none;
+}
+
+/* Sidebar dan Topnav Transisi Umum */
+#topNav {
+    transition: margin-left 0.3s ease;
+}
+#topNav.shrink {
+    margin-left: 4rem !important;
+}
+
+#sidebar {
+    transition: width 0.3s ease;
+}
+#sidebar.collapsed {
+    width: 5rem !important;
+}
+#sidebar.collapsed .sidebar-label,
+#sidebar.collapsed .sidebar-logo-text {
+    display: none;
+}
+#sidebar .sidebar-logo-text {
+    display: inline;
+}
+
+#mainContent {
+    transition: margin-left 0.3s ease;
+}
+#mainContent.ml-16 {
+    margin-left: 4rem !important;
+}
+#mainContent.shrink {
+    margin-left: 64px !important;
+}
+
+/* ------------------------------------------
+   📱 Responsive untuk layar Mobile & Tablet
+---------------------------------------------*/
+/* DASHBOARD */
+@media (max-width: 768px) {
+    /* ===== Sidebar Slide-in ===== */
+    #sidebar {
+        position: fixed;
+        z-index: 100;
+        top: 0;
+        left: -100%;
+        width: 70%;
+        max-width: 280px;
+        height: 100vh;
+        background-color: #111426;
+        transition: left 0.3s ease-in-out;
+        box-shadow: 2px 0 8px rgba(0, 0, 0, 0.2);
+        border-top-right-radius: 1rem;
+        border-bottom-right-radius: 1rem;
+        overflow-y: auto;
+    }
+
+    #sidebar.mobile-open {
+        left: 0 !important;
+    }
+
+    /* Overlay Gelap Saat Sidebar Aktif */
+    #sidebarOverlay {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        background: rgba(0, 0, 0, 0.5);
+        z-index: 90;
+    }
+
+    #sidebar.mobile-open ~ #sidebarOverlay {
+        display: block;
+    }
+
+    /* ===== Konten Utama ===== */
+    #mainContent {
+        margin-left: 0 !important;
+        padding: 1rem 1.25rem;
+        transition: all 0.3s ease-in-out;
+        background-color: #F8FAFC;
+        min-height: 100vh;
+    }
+
+    /* ===== Navbar ===== */
+    #topNav {
+        margin-left: 0 !important;
+        padding: 0.75rem 1rem !important;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        background-color: #ffffff !important;
+        border-bottom: 1px solid #E2E8F0;
+    }
+
+    /* ===== Sidebar Collapsed Logo Center ===== */
+    #sidebar.collapsed .sidebar-logo {
+        justify-content: center;
+    }
+
+    /* ===== Scrollbar Sidebar ===== */
+    #sidebar::-webkit-scrollbar {
+        width: 4px;
+    }
+
+    #sidebar::-webkit-scrollbar-thumb {
+        background: rgba(255, 255, 255, 0.2);
+        border-radius: 10px;
+    }
+
+    /* ===== Optional: Smooth content padding on mobile ===== */
+    .dashboard-card,
+    .dashboard-section {
+        border-radius: 0.75rem;
+        background-color: white;
+        padding: 1rem;
+        margin-bottom: 1.25rem;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    }
+
+}
+/* TOTAL INCOME DETAIL */
+/* @media (max-width: 768px) {
+    .max-w-4xl {
+        padding: 1rem !important;
+        margin: 0 1rem !important;
+    }
+
+    h1.text-xl {
+        font-size: 1.1rem !important;
+        text-align: center;
+        margin-bottom: 1.25rem !important;
+        color: #1E293B;
+    }
+
+    .bg-white.shadow.rounded-lg.p-6.space-y-4 {
+        padding: 1rem !important;
+        border-radius: 0.75rem !important;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04) !important;
+    }
+
+    .bg-white.shadow.rounded-lg.p-6.space-y-4 > .flex {
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        gap: 0.4rem !important;
+        padding: 0.3rem 0 !important;
+    }
+
+    .bg-white.shadow.rounded-lg.p-6.space-y-4 > .flex span:first-child {
+        font-size: 0.82rem !important;
+        color: #64748B;
+    }
+
+    .bg-white.shadow.rounded-lg.p-6.space-y-4 > .flex span:last-child {
+        font-size: 0.9rem !important;
+        font-weight: 600;
+        color: #1E293B;
+        align-self: flex-end;
+    }
+
+    .bg-white.shadow.rounded-lg.p-6.space-y-4 > .flex {
+    border-bottom: 1px solid #E2E8F0;
+    padding-bottom: 0.75rem;
+    }
+    .bg-white.shadow.rounded-lg.p-6.space-y-4 > .flex:last-child {
+        border-bottom: none;
+    }
+} */
+
+/* END DASHBOARD */
+
+/* NAVBAR */
+@media (max-width: 768px) {
+  /* NAVBAR */
+  #topNav {
+    margin-left: 0 !important;
+    padding: 0.5rem 1rem !important;
+    height: auto !important;
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.2rem;
+  }
+
+  /* Sidebar Toggle */
+  #sidebarToggle {
+    margin-right: 0.5rem;
+    margin-left: 0.5rem;
+    flex-shrink: 0;
+  }
+
+  /* Search container responsif tapi tidak dorong navbar kanan */
+  #topNav .search-container {
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    transform: none !important;
+    width: 100% !important;
+    max-width: 200px;
+    margin-right: auto;
+    flex-grow: 1;
+    flex-shrink: 1;
+  }
+
+  #topNav form {
+    width: 100% !important;
+  }
+
+  /* Navbar kanan: tetap di kanan, tidak terpengaruh shrink */
+  #topNav .navbar-right {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-shrink: 0;
+    gap: 0.5rem;
+    margin-left: auto;
+  }
+
+  #topNav .navbar-right > * {
+    flex-shrink: 0;
+    min-width: 5px;
+  }
+
+  /* Icon ukuran kecil */
+  #topNav .icon-sun {
+    font-size: 1.3rem !important;
+    margin-left: -20px;
+  }
+  #topNav .icon-flag {
+    font-size: 0.8rem !important;
+  }
+  #topNav .icon-bell {
+    font-size: 1.2rem !important;
+    margin-left: -20px;
+  }
+  #topNav .avatar-profile {
+    width: 28px !important;
+    height: 28px !important;
+    margin-left: -20px;
+  }
+
+  /* Dropdown */
+  #topNav .dropdown-profile,
+  #topNav .dropdown-language {
+    left: auto !important;
+    right: 0 !important;
+    width: 90vw !important;
+    max-width: 220px;
+    margin-top: 1.5rem !important;
+  }
+}
+/* Tambahan untuk viewport lebih kecil */
+@media (max-width: 480px) {
+  #topNav .search-container {
+    max-width: 140px;
+    margin-left: 3px;
+  }
+}
+
+/* SIDEBAR */
+@media (max-width: 768px) {
+    #sidebar {
+        width: 48px !important;
+        overflow-x: hidden;
+        padding-left: 0.25rem !important;
+        padding-right: 0.25rem !important;
+        background-color: #111426 !important;
+        border-top-right-radius: 0.5rem !important;
+        border-bottom-right-radius: 0.5rem !important;
+    }
+
+    /* Sembunyikan logo teks */
+    #sidebar .sidebar-logo-text {
+        display: none !important;
+    }
+
+    /* Sembunyikan label menu */
+    #sidebar .sidebar-label {
+        display: none !important;
+    }
+
+    /* Sembunyikan judul grup menu */
+    #sidebar nav > span {
+        display: none !important;
+    }
+
+    /* Ikon sidebar tampil di tengah, ukuran pas */
+    #sidebar i.fas {
+        font-size: 0.95rem !important;
+        text-align: center;
+        width: 100%;
+        color: #CBD5E1;
+    }
+
+    /* Tampilan menu item */
+    #sidebar a,
+    #sidebar button {
+        justify-content: center !important;
+        padding: 0.6rem 0.25rem !important;
+        border-radius: 0.5rem !important;
+        transition: background 0.2s ease;
+    }
+
+    #sidebar a:hover,
+    #sidebar button:hover {
+        background-color: #1E293B !important;
+    }
+
+    /* Dropdown submenu disembunyikan secara default */
+    #sidebar .sidebar-submenu {
+        display: none !important;
+        padding-left: 0 !important;
+    }
+
+    /* Tampilkan submenu jika parent aktif */
+    #sidebar .menu-parent.active .sidebar-submenu {
+        display: block !important;
+        padding-left: 0.5rem !important;
+    }
+
+    /* Chevron untuk indikasi dropdown */
+    #sidebar i.fa-chevron-right {
+        display: inline-block !important;
+        font-size: 0.75rem !important;
+        margin-top: 0.25rem;
+    }
+
+    /* Spasi antar menu */
+    #sidebar nav > * {
+        margin-bottom: 0.25rem !important;
+    }
+
+    /* Submenu */
+    #sidebar .sidebar-submenu a {
+        padding: 0.5rem !important;
+        border-radius: 0.375rem;
+        justify-content: center !important;
+    }
+
+    /* Label submenu tetap disembunyikan */
+    #sidebar .sidebar-submenu .sidebar-label {
+        display: none !important;
+    }
+
+    /* Ikon submenu */
+    #sidebar .sidebar-submenu i {
+        text-align: center;
+        width: 100%;
+        font-size: 0.9rem !important;
+    }
+}
+
+
+
+
+
+
+
+
+

@@ -36,20 +36,20 @@
         </form>
 
         <div class="flex gap-2 flex-wrap justify-end">
-            <a href="{{ route($user->role->name . '.users.create') }}" class="inline-flex items-center px-2 py-2 text-sm hover:bg-black hover:text-white rounded bg-white text-black shadow border border-black transition">
-                <i class="ti ti-plus mr-1 text-base"></i> Tambah User
+            <a href="{{ route($user->role->name . '.users.create') }}" class="inline-flex items-center px-5 py-2.5 bg-gray-900 text-white font-medium rounded-full shadow hover:bg-gray-800 transition focus:ring-2 focus:ring-gray-700">
+                <i class="ti ti-plus mr-2"></i>Tambah User
             </a>
             {{-- <a href="#" class="inline-flex items-center px-2 py-2 bg-black text-white rounded hover:bg-white hover:text-black border border-black transition">
                 <i class="ti ti-pencil mr-2"></i> Edit Semua User
             </a> --}}
             <form action="{{ route($user->role->name . '.users.resetStatus') }}" method="POST" onsubmit="return confirm('Reset semua status user?')" class="inline">
                 @csrf
-                <button type="submit" class="inline-flex items-center px-2 py-2 hover:bg-red-600 hover:text-white rounded bg-white text-red-600 border border-red-600 transition">
+                <button type="submit" class="inline-flex items-center px-5 py-2.5 bg-gray-900 text-white font-medium rounded-full shadow hover:bg-gray-800 transition focus:ring-2 focus:ring-gray-700">
                     <i class="ti ti-refresh-alert mr-2"></i> Reset Status
                 </button>
             </form>
             <a href="{{ route($user->role->name . '.users.download') }}"
-            class="inline-flex items-center px-2 py-2 hover:bg-black hover:text-white rounded bg-white text-black border border-black transition">
+            class="inline-flex items-center px-5 py-2.5 bg-gray-900 text-white font-medium rounded-full shadow hover:bg-gray-800 transition focus:ring-2 focus:ring-gray-700">
             <i class="ti ti-download mr-2"></i> Unduh Data User
             </a>
         </div>
@@ -111,18 +111,17 @@
                         <td class="px-6 py-4">
                             {{ optional($user->created_at)->format('d M Y') ?? '-' }}
                         </td>
-                        <td class="px-6 py-4 text-center space-x-2">
+                        <td class="px-6 py-4 text-center space-x-3 whitespace-nowrap"">
                             <a href="{{ route($user->role->name . '.users.edit', $user->id) }}"
-                                class="inline-flex items-center px-3 py-1.5 text-xs font-medium rounded bg-blue-100 text-blue-700 hover:bg-blue-200 transition">
-                                <i class="ti ti-pencil mr-1"></i>Edit
+                                title="Edit" class="text-blue-500 hover:text-blue-700 transition">
+                                <i class="fas fa-edit mb-2"></i>
                             </a>
                             <form action="{{ route($user->role->name . '.users.destroy', $user->id) }}" method="POST"
-                                onsubmit="return confirm('Yakin hapus user {{ $user->name }}?')" class="inline">
+                                    onsubmit="return confirm('Yakin hapus user {{ $user->name }}?')" class="inline-block" onsubmit="return confirm('Yakin ingin menghapus project ini?')">
                                 @csrf
                                 @method('DELETE')
-                                <button type="submit"
-                                    class="inline-flex items-center px-3 py-1.5 text-xs font-medium rounded bg-red-100 text-red-700 hover:bg-red-200 transition">
-                                    <i class="ti ti-trash mr-1"></i>Hapus
+                                <button type="submit" title="Hapus" class="text-red-500 hover:text-red-700 transition focus:outline-none">
+                                    <i class="fas fa-trash-alt"></i>
                                 </button>
                             </form>
                         </td>
