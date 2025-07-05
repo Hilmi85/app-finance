@@ -125,7 +125,7 @@ $user = auth()->user();
         <div class="md:col-span-12 bg-white rounded-2xl p-4 sm:p-6 shadow-md mt-6 overflow-x-auto">
             <h3 class="text-base sm:text-lg font-bold text-[#1E293B] mb-4">Grafik Pendapatan Bulanan</h3>
             <div class="w-full min-w-[320px] sm:min-w-full">
-              <canvas id="incomeChart" height="100" class="w-full"></canvas>
+              <canvas id="incomeChart" height="200" class="w-full"></canvas>
             </div>
         </div>
     </div>
