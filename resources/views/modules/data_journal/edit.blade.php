@@ -4,7 +4,7 @@
     $user = Auth::user();
 @endphp
 @section('content')
-<div class="container mx-auto px-6 py-10 max-w-3xl">
+<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 mt-10 mb-20">
     <!-- Breadcrumb -->
     <nav class="text-sm text-gray-500 mb-5" aria-label="Breadcrumb">
         <div class="flex justify-end text-xs text-[#94A3B8] mb-4 space-x-1 select-none">
@@ -17,19 +17,17 @@
         </div>
     </nav>
 
-    <!-- Title -->
-    <h2 class="text-xl font-semibold text-gray-800 mb-6">Edit Data Journal</h2>
-
     <!-- Form -->
     <form action="{{ route($user->role->name . '.journals.update', $journal->id) }}" method="POST"
         class="space-y-6 bg-white p-6 rounded-lg shadow ring-1 ring-gray-200">
+        <h2 class="text-xl font-semibold text-gray-800 mb-6">Edit Data Journal</h2>
         @csrf
         @method('PUT')
 
         <!-- Date -->
         <div>
             <label class="block text-sm font-medium text-gray-700 mb-1">
-                <i class="fas fa-calendar mr-2 text-gray-500"></i>Date <span class="text-red-500">*</span>
+                Date <span class="text-red-500">*</span>
             </label>
             <input type="date" name="date"
                 class="w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:ring-blue-500 focus:border-blue-500 transition"
@@ -39,7 +37,7 @@
         <!-- Description -->
         <div>
             <label class="block text-sm font-medium text-gray-700 mb-1">
-                <i class="fas fa-align-left mr-2 text-gray-500"></i>Description <span class="text-red-500">*</span>
+                Description <span class="text-red-500">*</span>
             </label>
             <textarea name="description" rows="3"
                 class="w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:ring-blue-500 focus:border-blue-500 transition"
@@ -49,7 +47,7 @@
         <!-- Reference -->
         <div>
             <label class="block text-sm font-medium text-gray-700 mb-1">
-                <i class="fas fa-link mr-2 text-gray-500"></i>Reference
+                Reference
             </label>
             <input type="text" name="reference" placeholder="REF-001"
                 class="w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:ring-blue-500 focus:border-blue-500 transition"
@@ -59,7 +57,7 @@
         <!-- Product ID -->
         <div>
             <label class="block text-sm font-medium text-gray-700 mb-1">
-                <i class="fas fa-box mr-2 text-gray-500"></i>Product ID
+                Product ID
             </label>
             <input type="text" name="product_id" placeholder="PRD123"
                 class="w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:ring-blue-500 focus:border-blue-500 transition"
@@ -69,7 +67,7 @@
         <!-- Created By -->
         <div>
             <label class="block text-sm font-medium text-gray-700 mb-1">
-                <i class="fas fa-user-edit mr-2 text-gray-500"></i>Created By
+                Created By
             </label>
             <input type="text" name="created_by" placeholder="Admin"
                 class="w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:ring-blue-500 focus:border-blue-500 transition"
@@ -79,7 +77,7 @@
         <!-- Approved By -->
         <div>
             <label class="block text-sm font-medium text-gray-700 mb-1">
-                <i class="fas fa-user-check mr-2 text-gray-500"></i>Approved By
+                Approved By
             </label>
             <input type="text" name="approved_by" placeholder="Manager"
                 class="w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:ring-blue-500 focus:border-blue-500 transition"
@@ -89,7 +87,7 @@
         <!-- Status -->
         <div>
             <label class="block text-sm font-medium text-gray-700 mb-1">
-                <i class="fas fa-info-circle mr-2 text-gray-500"></i>Status <span class="text-red-500">*</span>
+                Status <span class="text-red-500">*</span>
             </label>
             <select name="status"
                 class="w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm bg-white focus:ring-blue-500 focus:border-blue-500 transition"
@@ -102,16 +100,18 @@
         </div>
 
         <!-- Buttons -->
-        <div class="pt-4 flex justify-end space-x-3">
-            <a href="{{ route($user->role->name . '.journals.index') }}"
-                class="inline-flex items-center px-6 py-3 bg-gray-100 text-gray-700 font-semibold rounded-full hover:bg-gray-200 border border-gray-300 shadow-sm transition">
-                <i class="fas fa-times mr-2"></i> Batal
-            </a>
-            <button type="submit"
-                class="inline-flex items-center px-6 py-3 bg-blue-600 text-white font-semibold rounded-full hover:bg-blue-700 shadow transition">
-                <i class="fas fa-save mr-2"></i> Simpan Perubahan
-            </button>
-        </div>
+        <div class="flex justify-end">
+                <div class="flex flex-row gap-2 sm:gap-3">
+                    <a href="{{ route($user->role->name . '.journals.index') }}"
+                    class="inline-flex items-center justify-center px-3 py-1.5 sm:px-3 sm:py-1.5 rounded-full border border-gray-900 text-gray-900 text-xs sm:text-sm font-semibold hover:bg-gray-100 transition">
+                        <i class="fas fa-arrow-left mr-1"></i>Batal
+                    </a>
+                    <button type="submit"
+                            class="inline-flex items-center justify-center bg-gray-900 text-white px-3 py-1.5 sm:px-3 sm:py-1.5 rounded-full font-semibold text-xs sm:text-sm hover:bg-gray-700 transition">
+                        <i class="fas fa-save mr-1"></i>Simpan
+                    </button>
+                </div>
+            </div>
     </form>
 </div>
 @endsection

@@ -6,7 +6,7 @@
 @endphp
 
 @section('content')
-<div class="container mx-auto px-6 py-10">
+<div class="container mx-auto px-4 sm:px-6 lg:px-8 py-10">
 
     <!-- Breadcrumb -->
     <nav class="text-sm text-gray-500 mb-5" aria-label="Breadcrumb">
@@ -17,40 +17,57 @@
         </div>
     </nav>
 
-    <!-- Title + Button -->
-    {{-- <div class="flex justify-between items-center mb-4"> --}}
-        {{-- <h2 class="text-lg font-semibold text-slate-800">Client Billing</h2>
-        <a href="{{ route($user->role->name . '.payables.create') }}" class="bg-black text-white px-4 py-2 rounded-md hover:bg-gray-800 transition">
-            Add New
-        </a>
-    </div> --}}
+    <!-- Title & Button -->
+    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 sm:gap-4 mb-4">
+        <h2 class="text-base sm:text-lg font-semibold text-slate-800">Data Billing</h2>
+    </div>
+
+    <!-- Filter -->
+    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-4 gap-2 sm:gap-4 text-xs sm:text-sm">
+        <div class="flex items-center gap-2">
+            <select class="border border-gray-300 rounded-md px-2 py-1">
+                <option>10</option>
+                <option>25</option>
+                <option>50</option>
+                <option>100</option>
+            </select>
+            <span class="text-gray-600">entries per page</span>
+        </div>
+
+        <div>
+            <input type="text" placeholder="Search..."
+                class="w-full sm:w-auto border border-gray-300 rounded-md px-2 py-1" />
+        </div>
+    </div>
 
     <!-- Table -->
-    <div class="overflow-x-auto bg-white shadow rounded-lg">
-        <table class="min-w-full divide-y divide-gray-200 text-sm text-gray-700">
-            <thead class="bg-gray-50 text-left font-bold">
+    <div class="overflow-x-auto bg-white rounded-xl shadow-sm ring-1 ring-gray-200">
+        <table class="min-w-full w-full text-xs sm:text-sm text-left">
+            <thead class="bg-slate-50 text-[10px] sm:text-xs text-slate-600 uppercase">
                 <tr>
-                    <th class="px-4 py-3 font-medium">Invoice</th>
-                    <th class="px-4 py-3 font-medium">Vendor</th>
-                    <th class="px-4 py-3 font-medium">Amount</th>
-                    <th class="px-4 py-3 font-medium">Due Date</th>
-                    <th class="px-4 py-3 font-medium">Status</th>
-                    <th class="px-4 py-3 font-medium">Created At</th>
-                    <th class="px-4 py-3 font-medium">Paid At</th>
-                    <th class="px-4 py-3 font-medium">Aksi</th>
+                    <th class="px-4 py-3">#</th>
+                    <th class="px-4 py-3">Invoice</th>
+                    <th class="px-4 py-3">Vendor</th>
+                    <th class="px-4 py-3">Amount</th>
+                    <th class="px-4 py-3">Due Date</th>
+                    <th class="px-4 py-3">Status</th>
+                    <th class="px-4 py-3">Created At</th>
+                    <th class="px-4 py-3">Paid At</th>
+                    <th class="px-4 py-3">===</th>
                 </tr>
             </thead>
-            <tbody class="divide-y divide-gray-100">
+            <tbody class="bg-white divide-y divide-gray-100">
                 @forelse ($payables as $payable)
                     <tr>
-                        <td class="px-4 py-2">{{ $payable->invoice_number }}</td>
-                        <td class="px-4 py-2">{{ $payable->partner?->name ?? '-' }}</td>
-                        <td class="px-4 py-2">Rp {{ number_format($payable->amount, 0, ',', '.') }}</td>
-                        <td class="px-4 py-2">{{ \Carbon\Carbon::parse($payable->due_date)->format('d M Y') }}</td>
-                        <td class="px-4 py-2 capitalize">{{ $payable->status }}</td>
-                        <td class="px-4 py-2">{{ \Carbon\Carbon::parse($payable->created_at)->format('d M Y') }}</td>
-                        <td class="px-4 py-2">{{ $payable->paid_at ? \Carbon\Carbon::parse($payable->paid_at)->format('d M Y') : '-' }}</td>
-                        <td class="px-4 py-2 whitespace-nowrap space-x-3">
+                        <td class="px-4 py-3">{{ $payable->id }}</td>
+                        <td class="px-4 py-3">{{ $payable->invoice_number }}</td>
+                        <td class="px-4 py-3">{{ $payable->partner?->name ?? '-' }}</td>
+                        <td class="px-4 py-3">Rp {{ number_format($payable->amount, 0, ',', '.') }}</td>
+                        <td class="px-4 py-3">{{ \Carbon\Carbon::parse($payable->due_date)->format('d M Y') }}</td>
+                        <td class="px-4 py-3 capitalize">{{ $payable->status }}</td>
+                        <td class="px-4 py-3">{{ \Carbon\Carbon::parse($payable->created_at)->format('d M Y') }}</td>
+                        <td class="px-4 py-3">{{ $payable->paid_at ? \Carbon\Carbon::parse($payable->paid_at)->format('d M Y') : '-' }}</td>
+                        <td class="px-4 py-3 whitespace-nowrap space-x-3">
                             <a href="{{ route($user->role->name . '.payables.show', $payable->id) }}" class="text-slate-600 hover:text-slate-900 transition" title="Detail">
                                 <i class="fas fa-eye"></i>
                             </a>
@@ -74,6 +91,24 @@
             </tbody>
         </table>
     </div>
+        <!-- Pagination -->
+    <div class="flex flex-col md:flex-row justify-between items-center mt-6 text-[10px] sm:text-sm text-gray-500">
+        <div class="mb-2 md:mb-0">Showing 1 to 10 of 100 results</div>
 
+        <div class="inline-flex overflow-hidden rounded-md shadow-sm bg-gray-800">
+            <!-- Tombol sebelumnya -->
+            <span class="px-2 py-1 sm:px-3 sm:py-2 text-gray-500 cursor-not-allowed select-none">&laquo;</span>
+
+            <!-- Tombol nomor halaman -->
+            <a href="#" class="px-2 py-1 sm:px-3 sm:py-2 bg-gray-700 text-white font-medium">1</a>
+            <a href="#" class="px-2 py-1 sm:px-3 sm:py-2 text-gray-300 hover:text-white hover:bg-gray-700 transition">2</a>
+            <a href="#" class="px-2 py-1 sm:px-3 sm:py-2 text-gray-300 hover:text-white hover:bg-gray-700 transition">3</a>
+            <span class="px-2 py-1 sm:px-3 sm:py-2 text-gray-500">...</span>
+            <a href="#" class="px-2 py-1 sm:px-3 sm:py-2 text-gray-300 hover:text-white hover:bg-gray-700 transition">10</a>
+
+            <!-- Tombol selanjutnya -->
+            <a href="#" class="px-2 py-1 sm:px-3 sm:py-2 text-gray-300 hover:text-white hover:bg-gray-700 transition">&raquo;</a>
+        </div>
+    </div>
 </div>
 @endsection

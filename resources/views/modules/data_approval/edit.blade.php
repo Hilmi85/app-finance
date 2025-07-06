@@ -12,10 +12,10 @@
             <span class="text-[#3B82F6] font-semibold"> Edit </span>
         </div>
     </nav>
-    <h2 class="text-lg font-semibold mb-6 text-slate-800">Edit Approval Budget</h2>
+
 
     <div class="bg-white shadow rounded-lg p-6 space-y-6 border border-gray-200">
-
+        <h2 class="text-lg font-semibold mb-6 text-slate-800">Edit Approval Budget</h2>
         <div>
             <label class="block text-sm font-medium text-gray-700 mb-1">Judul Budget</label>
             <p class="text-gray-900">{{ $budget->title }}</p>
@@ -48,14 +48,16 @@
             </div>
 
             <div class="flex justify-end">
-                <a href="{{ route($user->role->name . '.approvals.index') }}"
-                   class="bg-gray-200 text-gray-700 px-4 py-2 rounded-md hover:bg-gray-300 mr-2">
-                    Batal
-                </a>
-                <button type="submit"
-                    class="bg-green-600 text-white px-6 py-2 rounded-md font-semibold hover:bg-green-700 transition">
-                    Simpan Perubahan
-                </button>
+                <div class="flex flex-row gap-2 sm:gap-3">
+                    <a href="{{ route($user->role->name . '.approvals.index') }}"
+                    class="inline-flex items-center justify-center px-3 py-1.5 sm:px-3 sm:py-1.5 rounded-full border border-gray-900 text-gray-900 text-xs sm:text-sm font-semibold hover:bg-gray-100 transition">
+                        <i class="fas fa-arrow-left mr-1"></i>Batal
+                    </a>
+                    <button type="submit"
+                            class="inline-flex items-center justify-center bg-gray-900 text-white px-3 py-1.5 sm:px-3 sm:py-1.5 rounded-full font-semibold text-xs sm:text-sm hover:bg-gray-700 transition">
+                        <i class="fas fa-save mr-1"></i>Simpan
+                    </button>
+                </div>
             </div>
         </form>
     </div>

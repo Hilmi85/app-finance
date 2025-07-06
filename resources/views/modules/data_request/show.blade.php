@@ -65,16 +65,18 @@
     </div>
 
     <!-- Actions -->
-    <div class="mt-6 flex justify-end gap-3">
-        <a href="{{ route($user->role->name . '.requests.edit', $requestData->id) }}"
-           class="inline-flex items-center px-4 py-2 bg-yellow-500 text-white rounded hover:bg-yellow-600">
-            <i class="fas fa-edit mr-2"></i> Edit
-        </a>
-
-        <a href="{{ route($user->role->name . '.requests.index') }}"
-           class="inline-flex items-center px-4 py-2 bg-gray-100 text-gray-700 border border-gray-300 rounded hover:bg-gray-200">
-            <i class="fas fa-arrow-left mr-2"></i> Kembali
-        </a>
+    <div class="mt-6 flex justify-end">
+        <!-- Buttons -->
+        <div class="flex flex-row gap-2 sm:gap-3">
+            <a href="{{ route($user->role->name . '.requests.index') }}"
+                class="inline-flex items-center justify-center px-3 py-1.5 sm:px-3 sm:py-1.5 rounded-full border border-gray-900 text-gray-900 text-xs sm:text-sm font-semibold hover:bg-gray-100 transition">
+                <i class="fas fa-arrow-left mr-1"></i>Batal
+            </a>
+            <a href="{{ route($user->role->name . '.requests.edit', $requestData->id) }}"
+                class="inline-flex items-center bg-gray-900 text-white px-3 py-1.5 sm:px-3 sm:py-1.5 text-xs sm:text-sm rounded-full font-semibold hover:bg-gray-700 transition">
+                <i class="fas fa-pen mr-2"></i>Edit
+            </a>
+        </div>
     </div>
 </div>
 @endsection

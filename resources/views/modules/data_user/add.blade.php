@@ -11,15 +11,15 @@
         <div class="flex justify-end text-xs text-[#94A3B8] mb-4 space-x-1 select-none">
             <span> Admin | <a href="{{ route($user->role->name . '.users.index') }}" class="hover:underline hover:text-gray-700"> User</a></span>
             <i class="fas fa-chevron-right text-[#3B82F6]"></i>
-            <span class="text-[#3B82F6] font-semibold"> Add </span>
+            <span class="text-[#3B82F6] font-semibold"> Create </span>
         </div>
     </nav>
     <div class="bg-white rounded-2xl p-6 shadow-md hover:shadow-xl transition-all duration-300 relative overflow-hidden">
         <div class="flex justify-between items-center mb-6">
-            <h2 class="text-xl font-bold text-[#1E293B] tracking-tight">➕ Tambah User</h2>
-            <a href="{{ route($user->role->name . '.users.index') }}" class="text-sm text-gray-500 hover:text-black transition">
+            <h2 class="text-xl font-bold text-[#1E293B] tracking-tight"> Tambah User</h2>
+            {{-- <a href="{{ route($user->role->name . '.users.index') }}" class="text-sm text-gray-500 hover:text-black transition">
                 ← Kembali
-            </a>
+            </a> --}}
         </div>
 
         @if (session('success'))
@@ -100,13 +100,17 @@
                 </label>
             </div>
 
-            <div class="flex justify-end gap-4 pt-4">
-                <button
-                    type="submit"
-                    class="text-sm font-semibold text-[#3B82F6] border border-[#3B82F6] rounded-lg px-4 py-2 hover:bg-[#EFF6FF] transition duration-200"
-                >
-                    <i class="fas fa-save mr-1"></i> Simpan User
-                </button>
+            <div class="flex justify-end">
+                <div class="flex flex-row gap-2 sm:gap-3">
+                    <a href="{{ route($user->role->name . '.users.index') }}"
+                    class="inline-flex items-center justify-center px-3 py-1.5 sm:px-3 sm:py-1.5 rounded-full border border-gray-900 text-gray-900 text-xs sm:text-sm font-semibold hover:bg-gray-100 transition">
+                        <i class="fas fa-arrow-left mr-1"></i>Batal
+                    </a>
+                    <button type="submit"
+                            class="inline-flex items-center justify-center bg-gray-900 text-white px-3 py-1.5 sm:px-3 sm:py-1.5 rounded-full font-semibold text-xs sm:text-sm hover:bg-gray-700 transition">
+                        <i class="fas fa-save mr-1"></i>Simpan
+                    </button>
+                </div>
             </div>
         </form>
 

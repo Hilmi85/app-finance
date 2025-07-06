@@ -76,19 +76,18 @@
     </div>
 
     <!-- Actions -->
-    <div class="mt-6 flex justify-end gap-3">
+    <div class="mt-6 flex justify-end">
         <!-- Buttons -->
-            <div class="flex justify-end gap-4">
-                <a href="{{ route($user->role->name . '.transactions.index') }}"
-                class="inline-flex items-center px-6 py-3 rounded-full border border-gray-900 text-gray-900 font-semibold hover:bg-gray-100 transition">
-                    <i class="fas fa-arrow-left mr-2"></i>Batal
-                </a>
-                <a href="{{ route($user->role->name . '.transactions.edit', $transaction->id) }}"
-                    class="inline-flex items-center bg-gray-900 text-white px-8 py-3 rounded-full font-semibold hover:bg-gray-700 transition">
-                    <i class="fas fa-pen mr-2"></i>Edit
-                </a>
-
-            </div>
+        <div class="flex flex-row gap-2 sm:gap-3">
+            <a href="{{ route($user->role->name . '.transactions.index') }}"
+                class="inline-flex items-center justify-center px-3 py-1.5 sm:px-3 sm:py-1.5 rounded-full border border-gray-900 text-gray-900 text-xs sm:text-sm font-semibold hover:bg-gray-100 transition">
+                <i class="fas fa-arrow-left mr-1"></i>Batal
+            </a>
+            <a href="{{ route($user->role->name . '.transactions.edit', $transaction->id) }}"
+                class="inline-flex items-center bg-gray-900 text-white px-3 py-1.5 sm:px-3 sm:py-1.5 text-xs sm:text-sm rounded-full font-semibold hover:bg-gray-700 transition">
+                <i class="fas fa-pen mr-2"></i>Edit
+            </a>
+        </div>
     </div>
 </div>
 @endsection

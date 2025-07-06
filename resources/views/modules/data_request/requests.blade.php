@@ -4,7 +4,7 @@
     $dashboardRoute = auth()->user()?->role?->name ? auth()->user()->role->name . '.dashboard' : '#';
 @endphp
 @section('content')
-<div class="container mx-auto px-6 py-10">
+<div class="container mx-auto px-4 sm:px-6 lg:px-8 py-10">
     <!-- Breadcrumb -->
     <nav class="text-sm text-gray-500 mb-5" aria-label="Breadcrumb">
         <div class="flex justify-end text-xs text-[#94A3B8] mb-4 space-x-1 select-none">
@@ -15,44 +15,45 @@
     </nav>
 
     <!-- Title -->
-    <div class="flex justify-between items-center mb-4">
-        <h2 class="text-lg font-semibold text-slate-800">Project Request</h2>
-        <a href="{{ route($user->role->name . '.requests.create') }}" class="bg-black text-white px-4 py-2 rounded-md hover:bg-gray-800 transition">
-            Add New
+    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 sm:gap-4 mb-4">
+        <h2 class="text-base sm:text-lg font-semibold text-slate-800">Data Request</h2>
+        <a href="{{ route($user->role->name . '.requests.create') }}"
+        class="inline-flex items-center px-3 sm:px-4 py-1.5 sm:py-2.5 bg-gray-900 text-white text-[10px] sm:text-sm font-medium rounded-full shadow hover:bg-gray-800 transition focus:ring-2 focus:ring-gray-700">
+            <i class="ti ti-plus"></i> Tambah Data
         </a>
     </div>
 
-    <div class="flex flex-wrap justify-between items-center mb-4 gap-2">
-        <!-- Entries per page -->
-        <div>
-            <select class="border border-gray-300 rounded-md px-2 py-1 text-sm">
+    <!-- Filter -->
+    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-4 gap-2 sm:gap-4 text-xs sm:text-sm">
+        <div class="flex items-center gap-2">
+            <select class="border border-gray-300 rounded-md px-2 py-1">
                 <option>10</option>
                 <option>25</option>
                 <option>50</option>
                 <option>100</option>
             </select>
-            <span class="text-sm text-gray-600">entries per page</span>
+            <span class="text-gray-600">entries per page</span>
         </div>
 
-        <!-- Search -->
         <div>
-            <input type="text" placeholder="Search..." class="border border-gray-300 rounded-md px-3 py-2 text-sm" />
+            <input type="text" placeholder="Search..."
+                class="w-full sm:w-auto border border-gray-300 rounded-md px-2 py-1" />
         </div>
     </div>
 
     <!-- Table -->
-    <div class="overflow-x-auto bg-white shadow rounded-lg">
-        <table class="min-w-full divide-y divide-gray-200 text-sm text-gray-700">
-            <thead class="bg-gray-50 text-left font-bold">
+    <div class="overflow-x-auto bg-white rounded-xl shadow-sm ring-1 ring-gray-200">
+        <table class="min-w-full w-full text-xs sm:text-sm text-left">
+            <thead class="bg-gray-50 text-left font-boldbg-slate-50 text-[10px] sm:text-xs text-slate-600 uppercase">
                 <tr>
-                    <th class="px-4 py-3 font-medium">ID</th>
-                    <th class="px-4 py-3 font-medium">Judul</th>
-                    <th class="px-4 py-3 font-medium">Vendor</th>
-                    <th class="px-4 py-3 font-medium">User</th>
-                    <th class="px-4 py-3 font-medium">Status</th>
-                    <th class="px-4 py-3 font-medium">Disetujui Oleh</th>
-                    <th class="px-4 py-3 font-medium">Tanggal Disetujui</th>
-                    <th class="px-4 py-3 font-medium">Aksi</th>
+                    <th class="px-4 py-3 whitespace-nowrap">#</th>
+                    <th class="px-4 py-3">Title</th>
+                    <th class="px-4 py-3">Vendor Name</th>
+                    <th class="px-4 py-3">User</th>
+                    <th class="px-4 py-3">Status</th>
+                    <th class="px-4 py-3">Approved By</th>
+                    <th class="px-4 py-3">Approved At</th>
+                    <th class="px-4 py-3 text-center">===</th>
                 </tr>
             </thead>
             <tbody class="divide-y divide-gray-100">

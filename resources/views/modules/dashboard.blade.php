@@ -29,7 +29,7 @@ $user = auth()->user();
                     Selamat Datang, {{ $user->name }} 👋
                 </h3>
                 <p class="text-sm text-indigo-100 mb-4 leading-relaxed">
-                    Anda login sebagai <span class="font-bold">{{ ucfirst($user->role->name) }}</span>. Pantau data keuangan Anda dengan mudah.
+                    Anda login sebagai <span class="font-bold">{{ ucfirst($user->role->name) }}</span>. Pantau data transaksi anda secara berkala.
                 </p>
 
                 <ul class="text-sm text-indigo-100 space-y-1 mb-6">
@@ -38,9 +38,9 @@ $user = auth()->user();
                     <li>🕒 <span class="text-indigo-50">Terakhir Pembayaran:</span> <strong class="text-white">{{ $latestPaidAt ? \Carbon\Carbon::parse($latestPaidAt)->format('d M Y') : '-' }}</strong></li>
                 </ul>
 
-                <a href="{{ route($user->role->name . '.reports.income') }}"
+                <a href="{{ route($user->role->name . '.transactions.index') }}"
                 class="inline-block bg-emerald-500 hover:bg-emerald-600 px-5 py-2 rounded-lg text-sm font-bold text-white shadow-md hover:shadow-lg transition duration-300 ease-in-out">
-                    📊 Lihat Laporan
+                    📊 Lihat Transaksi
                 </a>
             </div>
 

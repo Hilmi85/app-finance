@@ -8,53 +8,68 @@
 @section('content')
 <link href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css" rel="stylesheet">
 
-<div class="container mx-auto mt-10 px-4">
-    <nav class="text-sm text-gray-500 mb-1" aria-label="Breadcrumb">
-        <div class="flex justify-end text-xs text-[#94A3B8] mb-4 space-x-1 select-none">
-            <span> Admin | <a href="{{ route($dashboardRoute) }}" class="hover:underline hover:text-gray-700">Dashboard</a></span>
-                <i class="fas fa-chevron-right text-[#3B82F6]"></i>
-            <span class="text-[#3B82F6] font-semibold">User</span>
+<div class="container mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <!-- Breadcrumb -->
+    <nav class="text-sm mb-6">
+        <div class="flex flex-wrap justify-end items-center text-xs text-slate-400 space-x-1 select-none">
+            <span>Admin | <a href="{{ route($dashboardRoute) }}" class="hover:underline hover:text-slate-600">Dashboard</a></span>
+            <i class="fas fa-chevron-right text-blue-500"></i>
+            <span class="text-blue-600 font-semibold"> User Role</span>
         </div>
     </nav>
-    <h2 class="font-semibold text-[#1E293B] mb-4">User Role</h2>
 
-    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6 mt-10">
-        <form action="{{ route($user->role->name . '.users.index') }}" method="GET" class="flex gap-2 flex-wrap">
-            <input
-                type="text"
-                name="search"
-                value="{{ request('search') }}"
-                placeholder="Cari nama atau email..."
-                class="px-4 py-2 w-full md:w-64 rounded border border-gray-300 shadow-sm focus:ring-black focus:border-black"
-            >
-            <button
-                type="submit"
-                class="inline-flex items-center px-4 py-1 hover:bg-black hover:text-white rounded-xl bg-white text-black border border-black transition"
-            >
-                <i class="ti ti-search mr-2"></i> Cari
-            </button>
-        </form>
+    <h2 class="text-base sm:text-lg font-semibold text-slate-800 mb-5">Data User Role</h2>
 
-        <div class="flex gap-2 flex-wrap justify-end">
-            <a href="{{ route($user->role->name . '.users.create') }}" class="inline-flex items-center px-5 py-2.5 bg-gray-900 text-white font-medium rounded-full shadow hover:bg-gray-800 transition focus:ring-2 focus:ring-gray-700">
-                <i class="ti ti-plus mr-2"></i>Tambah User
-            </a>
-            {{-- <a href="#" class="inline-flex items-center px-2 py-2 bg-black text-white rounded hover:bg-white hover:text-black border border-black transition">
-                <i class="ti ti-pencil mr-2"></i> Edit Semua User
-            </a> --}}
-            <form action="{{ route($user->role->name . '.users.resetStatus') }}" method="POST" onsubmit="return confirm('Reset semua status user?')" class="inline">
-                @csrf
-                <button type="submit" class="inline-flex items-center px-5 py-2.5 bg-gray-900 text-white font-medium rounded-full shadow hover:bg-gray-800 transition focus:ring-2 focus:ring-gray-700">
-                    <i class="ti ti-refresh-alert mr-2"></i> Reset Status
+    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-4 text-xs sm:text-sm">
+
+        {{-- KIRI ATAS: Form Search & Tambah --}}
+        <div class="flex flex-col sm:flex-row gap-2 w-full sm:w-auto">
+
+            <!-- Form Search -->
+            <form action="{{ route($user->role->name . '.users.index') }}" method="GET" class="flex gap-2 w-full sm:w-auto">
+                <input
+                    type="text"
+                    name="search"
+                    value="{{ request('search') }}"
+                    placeholder="Cari nama atau email..."
+                    class=" sm:w-21 border border-gray-300 rounded-md px-2 py-1 text-xs sm:text-sm"
+                >
+                <button
+                    type="submit"
+                    class="inline-flex items-center justify-center px-3 py-1.5 bg-white text-black border border-black rounded-xl hover:bg-black hover:text-white transition text-xs sm:text-sm"
+                >
+                    <i class="ti ti-search mr-1 sm:mr-2"></i> Cari
                 </button>
             </form>
-            <a href="{{ route($user->role->name . '.users.download') }}"
-            class="inline-flex items-center px-5 py-2.5 bg-gray-900 text-white font-medium rounded-full shadow hover:bg-gray-800 transition focus:ring-2 focus:ring-gray-700">
-            <i class="ti ti-download mr-2"></i> Unduh Data User
+        </div>
+
+        {{-- KANAN ATAS: Reset & Unduh --}}
+        <div class="flex flex-col gap-2 w-full sm:w-auto items-end sm:items-start mt-2 sm:mt-0">
+            <!-- Tambah -->
+            <a href="{{ route($user->role->name . '.users.create') }}"
+            class="inline-flex items-center justify-center px-3 py-1.5 bg-gray-900 text-white text-xs sm:text-sm font-medium rounded-full shadow hover:bg-gray-800 transition focus:ring-2 focus:ring-gray-700">
+                <i class="ti ti-plus mr-1 sm:mr-2"></i>Tambah Data
             </a>
+            <div class="inline-flex items-center justify-center gap-2 w-full sm:w-auto">
+                <!-- Reset -->
+            <form action="{{ route($user->role->name . '.users.resetStatus') }}" method="POST"
+                onsubmit="return confirm('Reset semua status user?')" class="inline w-full sm:w-auto">
+                @csrf
+                <button type="submit"
+                        class="inline-flex items-center justify-center w-full sm:w-auto px-3 py-1.5 bg-gray-900 text-white text-xs sm:text-sm font-medium rounded-full shadow hover:bg-gray-800 transition focus:ring-2 focus:ring-gray-700">
+                    <i class="ti ti-refresh-alert mr-1 sm:mr-2"></i> Reset Status
+                </button>
+            </form>
+
+            <!-- Download -->
+            <a href="{{ route($user->role->name . '.users.download') }}"
+            class="inline-flex items-center justify-center w-full sm:w-auto px-3 py-1.5 bg-gray-900 text-white text-xs sm:text-sm font-medium rounded-full shadow hover:bg-gray-800 transition focus:ring-2 focus:ring-gray-700">
+                <i class="ti ti-download mr-1 sm:mr-2"></i> Download Data User
+            </a>
+            </div>
         </div>
     </div>
-    <div class="border border-gray-400"></div>
+
 
     @if(request('search'))
         <div class="text-sm text-gray-600 mb-2">
@@ -78,61 +93,85 @@
             document.querySelectorAll('[role="alert"]').forEach(el => el.style.display = "none");
         }, 5000);
     </script>
-    <div class="overflow-x-auto mt-6">
-        <table class="min-w-full bg-white shadow-md rounded-2xl overflow-hidden">
-            <thead class="bg-[#F1F5F9] text-[#1E293B] text-sm uppercase tracking-wider">
+
+    <div class="overflow-x-auto bg-white rounded-xl shadow-sm ring-1 ring-gray-200">
+        <table class="min-w-full w-full text-xs sm:text-sm text-left">
+            <thead class="bg-slate-50 text-[10px] sm:text-xs text-slate-600 uppercase">
                 <tr>
-                    <th class="text-left px-6 py-4">Nama</th>
-                    <th class="text-left px-6 py-4">Email</th>
-                    <th class="text-left px-6 py-4">Role</th>
-                    <th class="text-left px-6 py-4">Status</th>
-                    <th class="text-left px-6 py-4">Tanggal Dibuat</th>
-                    <th class="text-center px-6 py-4">Aksi</th>
+                    <th class="px-4 py-3 text-left whitespace-nowrap">Nama</th>
+                    <th class="px-4 py-3 text-left">Email</th>
+                    <th class="px-4 py-3 text-left">Role</th>
+                    <th class="px-4 py-3 text-center">Status</th>
+                    <th class="px-4 py-3 text-left">Dibuat</th>
+                    <th class="px-4 py-3 text-left">Diupdate</th>
+                    <th class="px-4 py-3 text-center">Aksi</th>
                 </tr>
             </thead>
-            <tbody class="text-sm text-[#475569] divide-y divide-gray-200">
+            <tbody class="bg-white divide-y divide-gray-100">
                 @forelse ($data_user as $user)
-                    <tr class="hover:bg-gray-50 transition duration-150">
-                        <td class="px-6 py-4 font-medium">{{ $user->name }}</td>
-                        <td class="px-6 py-4">{{ $user->email }}</td>
-                        <td class="px-6 py-4">
+                    <tr class="hover:bg-gray-50 transition">
+                        <td class="px-4 py-3 font-medium text-slate-800">{{ $user->name }}</td>
+                        <td class="px-4 py-3 text-slate-600">{{ $user->email }}</td>
+                        <td class="px-4 py-3">
                             @if ($user->role_id == 1)
                                 <span class="text-green-600 font-semibold">Admin</span>
                             @elseif ($user->role_id == 2)
                                 <span class="text-indigo-600 font-semibold">Staff</span>
                             @endif
                         </td>
-                        <td class="px-6 py-4">
+                        <td class="px-4 py-3 text-center">
                             <span class="inline-flex items-center px-2 py-1 text-xs rounded-full {{ $user->is_active ? 'bg-green-100 text-green-700' : 'bg-yellow-100 text-yellow-700' }}">
                                 <i class="ti ti-circle-filled text-xs mr-1"></i>
                                 {{ $user->is_active ? 'Aktif' : 'Tidak Aktif' }}
                             </span>
                         </td>
-                        <td class="px-6 py-4">
-                            {{ optional($user->created_at)->format('d M Y') ?? '-' }}
-                        </td>
-                        <td class="px-6 py-4 text-center space-x-3 whitespace-nowrap"">
-                            <a href="{{ route($user->role->name . '.users.edit', $user->id) }}"
+                        <td class="px-4 py-3">{{ optional($user->created_at)->format('d M Y') ?? '-' }}</td>
+                        <td class="px-4 py-3">{{ optional($user->updated_at)->format('d M Y') ?? '-' }}</td>
+                        <td class="px-4 py-3 text-center">
+                            <div class="inline-flex items-center gap-2">
+                                <a href="{{ route($user->role->name . '.users.edit', $user->id) }}"
                                 title="Edit" class="text-blue-500 hover:text-blue-700 transition">
-                                <i class="fas fa-edit mb-2"></i>
-                            </a>
-                            <form action="{{ route($user->role->name . '.users.destroy', $user->id) }}" method="POST"
-                                    onsubmit="return confirm('Yakin hapus user {{ $user->name }}?')" class="inline-block" onsubmit="return confirm('Yakin ingin menghapus project ini?')">
-                                @csrf
-                                @method('DELETE')
-                                <button type="submit" title="Hapus" class="text-red-500 hover:text-red-700 transition focus:outline-none">
-                                    <i class="fas fa-trash-alt"></i>
-                                </button>
-                            </form>
+                                    <i class="fas fa-edit"></i>
+                                </a>
+                                <form action="{{ route($user->role->name . '.users.destroy', $user->id) }}" method="POST"
+                                    onsubmit="return confirm('Yakin hapus user {{ $user->name }}?')" class="inline-block">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" title="Hapus" class="text-red-500 hover:text-red-700 transition focus:outline-none">
+                                        <i class="fas fa-trash-alt"></i>
+                                    </button>
+                                </form>
+                            </div>
                         </td>
                     </tr>
-                    @empty
+                @empty
                     <tr>
-                        <td colspan="6" class="text-center px-6 py-4 text-gray-500">Tidak ada user ditemukan.</td>
+                        <td colspan="7" class="text-center px-6 py-4 text-gray-500">Tidak ada user ditemukan.</td>
                     </tr>
                 @endforelse
             </tbody>
         </table>
+    </div>
+
+
+        <!-- Pagination -->
+    <div class="flex flex-col md:flex-row justify-between items-center mt-6 text-[10px] sm:text-sm text-gray-500">
+        <div class="mb-2 md:mb-0">Showing 1 to 10 of 100 results</div>
+
+        <div class="inline-flex overflow-hidden rounded-md shadow-sm bg-gray-800">
+            <!-- Tombol sebelumnya -->
+            <span class="px-2 py-1 sm:px-3 sm:py-2 text-gray-500 cursor-not-allowed select-none">&laquo;</span>
+
+            <!-- Tombol nomor halaman -->
+            <a href="#" class="px-2 py-1 sm:px-3 sm:py-2 bg-gray-700 text-white font-medium">1</a>
+            <a href="#" class="px-2 py-1 sm:px-3 sm:py-2 text-gray-300 hover:text-white hover:bg-gray-700 transition">2</a>
+            <a href="#" class="px-2 py-1 sm:px-3 sm:py-2 text-gray-300 hover:text-white hover:bg-gray-700 transition">3</a>
+            <span class="px-2 py-1 sm:px-3 sm:py-2 text-gray-500">...</span>
+            <a href="#" class="px-2 py-1 sm:px-3 sm:py-2 text-gray-300 hover:text-white hover:bg-gray-700 transition">10</a>
+
+            <!-- Tombol selanjutnya -->
+            <a href="#" class="px-2 py-1 sm:px-3 sm:py-2 text-gray-300 hover:text-white hover:bg-gray-700 transition">&raquo;</a>
+        </div>
     </div>
     <div class="mt-8">
         {{ $data_user->withQueryString()->links() }}

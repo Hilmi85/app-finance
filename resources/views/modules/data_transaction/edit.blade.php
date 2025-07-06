@@ -15,11 +15,6 @@
         </div>
     </nav>
 
-    <!-- Title -->
-    <h2 class="text-2xl font-bold text-slate-800 mb-6 flex items-center gap-3">
-        Edit Transaksi
-    </h2>
-
     <!-- Notifikasi Error -->
     @if ($errors->any())
         <div class="mb-6 bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded">
@@ -33,6 +28,10 @@
 
     <!-- Form Card -->
     <div class="bg-white shadow-xl rounded-xl ring-1 ring-gray-200 p-8 space-y-6">
+        <!-- Title -->
+        <h2 class="text-2xl font-bold text-slate-800 mb-10 flex items-center gap-3">
+            Edit Transaksi
+        </h2>
         <form action="{{ route($user->role->name . '.transactions.update', $transaction->id) }}" method="POST" class="space-y-6">
             @csrf
             @method('PUT')
@@ -41,11 +40,9 @@
             <div>
                 <label class="block text-sm font-medium text-gray-700 mb-1">Partner <span class="text-red-500">*</span></label>
                 <div class="relative">
-                    <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-gray-400">
-                        <i class="fas fa-user"></i>
-                    </span>
+
                     <select name="partner_id"
-                        class="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:ring-blue-500 focus:border-blue-500 transition">
+                        class="w-full pl-3 pr-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:ring-blue-500 focus:border-blue-500 transition">
                         <option value="">-- Pilih Partner --</option>
                         @foreach($partners as $partner)
                             <option value="{{ $partner->id }}" {{ old('partner_id', $transaction->partner_id) == $partner->id ? 'selected' : '' }}>
@@ -60,12 +57,9 @@
             <div>
                 <label class="block text-sm font-medium text-gray-700 mb-1">Amount (Rp) <span class="text-red-500">*</span></label>
                 <div class="relative">
-                    <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-gray-400">
-                        <i class="fas fa-money-bill-wave"></i>
-                    </span>
                     <input type="number" name="amount" value="{{ old('amount', $transaction->amount) }}"
                         placeholder="Contoh: 1500000"
-                        class="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:ring-blue-500 focus:border-blue-500 transition" />
+                        class="w-full pl-3 pr-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:ring-blue-500 focus:border-blue-500 transition" />
                 </div>
             </div>
 
@@ -97,12 +91,9 @@
             <div>
                 <label class="block text-sm font-medium text-gray-700 mb-1">Metode Pembayaran</label>
                 <div class="relative">
-                    <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-gray-400">
-                        <i class="fas fa-credit-card"></i>
-                    </span>
                     <input type="text" name="payment_method" value="{{ old('payment_method', $transaction->payment_method) }}"
                         placeholder="Transfer Bank"
-                        class="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:ring-blue-500 focus:border-blue-500 transition" />
+                        class="w-full pl-3 pr-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:ring-blue-500 focus:border-blue-500 transition" />
                 </div>
             </div>
 
@@ -143,15 +134,17 @@
             </div> --}}
 
             <!-- Buttons -->
-            <div class="flex justify-end gap-4">
-                <a href="{{ route($user->role->name . '.transactions.index') }}"
-                class="inline-flex items-center px-6 py-3 rounded-full border border-gray-900 text-gray-900 font-semibold hover:bg-gray-100 transition">
-                    <i class="fas fa-arrow-left mr-2"></i>Batal
-                </a>
-                <button type="submit"
-                        class="inline-flex items-center bg-gray-900 text-white px-8 py-3 rounded-full font-semibold hover:bg-gray-700 transition">
-                    <i class="fas fa-save mr-2"></i>Simpan
-                </button>
+            <div class="flex justify-end">
+                <div class="flex flex-row gap-2 sm:gap-3">
+                    <a href="{{ route($user->role->name . '.transactions.index') }}"
+                    class="inline-flex items-center justify-center px-3 py-1.5 sm:px-3 sm:py-1.5 rounded-full border border-gray-900 text-gray-900 text-xs sm:text-sm font-semibold hover:bg-gray-100 transition">
+                        <i class="fas fa-arrow-left mr-1"></i>Batal
+                    </a>
+                    <button type="submit"
+                            class="inline-flex items-center justify-center bg-gray-900 text-white px-3 py-1.5 sm:px-3 sm:py-1.5 rounded-full font-semibold text-xs sm:text-sm hover:bg-gray-700 transition">
+                        <i class="fas fa-save mr-1"></i>Simpan
+                    </button>
+                </div>
             </div>
         </form>
     </div>

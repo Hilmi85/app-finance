@@ -15,12 +15,13 @@
         </div>
     </nav>
     <div class="bg-white rounded-2xl p-6 shadow-md hover:shadow-xl transition-all duration-300 relative overflow-hidden">
-        <div class="flex justify-between items-center mb-6">
-            <h2 class="text-xl font-bold text-[#1E293B] tracking-tight">✏️ Edit User</h2>
+        <h2 class="text-xl font-bold text-[#1E293B] tracking-tight"> Edit User</h2>
+        {{-- <div class="flex justify-between items-center mb-6">
+            <h2 class="text-xl font-bold text-[#1E293B] tracking-tight"> Edit User</h2>
             <a href="{{ route($user->role->name . '.users.index') }}" class="text-sm text-gray-500 hover:text-black transition">
                 ← Kembali
             </a>
-        </div>
+        </div> --}}
 
         @if (session('success'))
             <div class="bg-green-100 text-green-800 p-3 rounded mb-4 text-sm font-medium">
@@ -99,12 +100,18 @@
             </div>
 
             <div class="flex justify-end gap-4 pt-4">
-                <button
-                    type="submit"
-                    class="text-sm font-semibold text-[#3B82F6] border border-[#3B82F6] rounded-lg px-4 py-2 hover:bg-[#EFF6FF] transition duration-200"
-                >
-                    <i class="fas fa-save mr-1"></i> Simpan Perubahan
-                </button>
+                <div class="flex justify-end">
+                <div class="flex flex-row gap-2 sm:gap-3">
+                    <a href="{{ route($user->role->name . '.users.index') }}"
+                    class="inline-flex items-center justify-center px-3 py-1.5 sm:px-3 sm:py-1.5 rounded-full border border-gray-900 text-gray-900 text-xs sm:text-sm font-semibold hover:bg-gray-100 transition">
+                        <i class="fas fa-arrow-left mr-1"></i>Batal
+                    </a>
+                    <button type="submit"
+                            class="inline-flex items-center justify-center bg-gray-900 text-white px-3 py-1.5 sm:px-3 sm:py-1.5 rounded-full font-semibold text-xs sm:text-sm hover:bg-gray-700 transition">
+                        <i class="fas fa-save mr-1"></i>Simpan
+                    </button>
+                </div>
+            </div>
             </div>
         </form>
         <img

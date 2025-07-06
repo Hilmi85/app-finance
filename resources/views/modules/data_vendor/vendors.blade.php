@@ -10,7 +10,7 @@
     <!-- Breadcrumb -->
     <nav class="text-sm text-gray-500 mb-10" aria-label="Breadcrumb">
         <div class="flex justify-end text-xs text-[#94A3B8] mb-4 space-x-1 select-none">
-            <span> Admin | 
+            <span> Admin |
                 <a href="{{ route($dashboardRoute) }}" class="hover:underline hover:text-gray-700">Dashboard</a>
             </span>
             <i class="fas fa-chevron-right text-[#3B82F6]"></i>
@@ -18,54 +18,59 @@
         </div>
     </nav>
 
-    <!-- Title -->
-    <div class="flex justify-between items-center mb-4">
-        <h2 class="text-lg font-semibold text-slate-800">Vendors</h2>
-        <a href="{{ route($user->role->name . '.vendors.create') }}" class="bg-black text-white px-4 py-2 rounded-md hover:bg-gray-800 transition">
-            Add Vendor
+    <!-- Title & Button -->
+    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 sm:gap-4 mb-4">
+        <h2 class="text-base sm:text-lg font-semibold text-slate-800">Data Vendor</h2>
+        <a href="{{ route($user->role->name . '.vendors.create') }}"
+        class="inline-flex items-center px-3 sm:px-4 py-1.5 sm:py-2.5 bg-gray-900 text-white text-[10px] sm:text-sm font-medium rounded-full shadow hover:bg-gray-800 transition focus:ring-2 focus:ring-gray-700">
+            <i class="ti ti-plus"></i> Tambah Data
         </a>
     </div>
 
     <!-- Filter/Search -->
-    <div class="flex flex-wrap justify-between items-center mb-4 gap-2">
-        <div>
-            <select class="border border-gray-300 rounded-md px-2 py-1 text-sm">
+    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-4 gap-2 sm:gap-4 text-xs sm:text-sm">
+        <div class="flex items-center gap-2">
+            <select class="border border-gray-300 rounded-md px-2 py-1">
                 <option>10</option>
                 <option>25</option>
                 <option>50</option>
                 <option>100</option>
             </select>
-            <span class="text-sm text-gray-600">entries per page</span>
+            <span class="text-gray-600">entries per page</span>
         </div>
+
         <div>
-            <input type="text" placeholder="Search..." class="border border-gray-300 rounded-md px-3 py-2 text-sm" />
+            <input type="text" placeholder="Search..."
+                class="w-full sm:w-auto border border-gray-300 rounded-md px-2 py-1" />
         </div>
     </div>
 
     <!-- Table Scroll Wrapper -->
-    <div class="overflow-x-auto w-full bg-white shadow-md rounded-lg">
-        <table class="min-w-[900px] w-full text-sm text-left text-gray-600 divide-y divide-gray-200">
-            <thead class="bg-gray-100 text-xs font-semibold uppercase text-gray-500">
+    <div class="overflow-x-auto bg-white rounded-xl shadow-sm ring-1 ring-gray-200">
+        <table class="min-w-full w-full text-xs sm:text-sm text-left">
+            <thead class="bg-slate-50 text-[10px] sm:text-xs text-slate-600 uppercase">
                 <tr>
-                    <th class="px-6 py-4">Nama Vendor</th>
-                    <th class="px-6 py-4">Tipe</th>
-                    <th class="px-6 py-4">Kontak</th>
-                    <th class="px-6 py-4">Email</th>
-                    <th class="px-6 py-4">No. HP</th>
-                    <th class="px-6 py-4">Alamat</th>
-                    <th class="px-6 py-4 text-center">Aksi</th>
+                    <th class="px-4 py-3 whitespace-nowrap">#</th>
+                    <th class="px-4 py-3 whitespace-nowrap">Name Vendor</th>
+                    <th class="px-4 py-3">Type</th>
+                    <th class="px-4 py-3">Contact</th>
+                    <th class="px-4 py-3">Email</th>
+                    <th class="px-4 py-3">No.</th>
+                    <th class="px-4 py-3">Address</th>
+                    <th class="px-4 py-3 text-center">===</th>
                 </tr>
             </thead>
             <tbody class="divide-y divide-gray-100 bg-white">
                 @forelse ($vendors as $vendor)
                     <tr class="hover:bg-gray-50">
-                        <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">{{ $vendor->name }}</td>
-                        <td class="px-6 py-4 text-blue-700 font-medium whitespace-nowrap capitalize">{{ $vendor->type }}</td>
-                        <td class="px-6 py-4 whitespace-nowrap">{{ $vendor->contact_person ?? '-' }}</td>
-                        <td class="px-6 py-4 whitespace-nowrap">{{ $vendor->email ?? '-' }}</td>
-                        <td class="px-6 py-4 whitespace-nowrap">{{ $vendor->phone ?? '-' }}</td>
-                        <td class="px-6 py-4 max-w-sm truncate" title="{{ $vendor->address }}">{{ $vendor->address ?? '-' }}</td>
-                        <td class="px-6 py-4 text-center whitespace-nowrap">
+                        <td class="px-4 py-3 font-medium text-gray-900 whitespace-nowrap">{{ $vendor->id }}</td>
+                        <td class="px-4 py-3 font-medium text-gray-900 whitespace-nowrap">{{ $vendor->name }}</td>
+                        <td class="px-4 py-3 text-blue-700 font-medium whitespace-nowrap capitalize">{{ $vendor->type }}</td>
+                        <td class="px-4 py-3 whitespace-nowrap">{{ $vendor->contact_person ?? '-' }}</td>
+                        <td class="px-4 py-3 whitespace-nowrap">{{ $vendor->email ?? '-' }}</td>
+                        <td class="px-4 py-3 whitespace-nowrap">{{ $vendor->phone ?? '-' }}</td>
+                        <td class="px-4 py-3 max-w-sm truncate" title="{{ $vendor->address }}">{{ $vendor->address ?? '-' }}</td>
+                        <td class="px-4 py-3 text-center whitespace-nowrap">
                             <div class="flex items-center justify-center space-x-3">
                                 <!-- Edit -->
                                 <a href="{{ route($user->role->name . '.vendors.edit', $vendor->id) }}" title="Edit" class="text-blue-500 hover:text-blue-700">

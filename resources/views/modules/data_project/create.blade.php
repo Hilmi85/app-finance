@@ -19,8 +19,6 @@
         </div>
     </nav>
 
-    <h2 class="text-2xl font-semibold text-slate-800 mb-6">Tambah Project</h2>
-
     <!-- Notifikasi Error -->
     @if ($errors->any())
         <div class="mb-6 bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded-md">
@@ -34,6 +32,7 @@
 
     <!-- Form -->
     <div class="bg-white shadow-xl rounded-xl ring-1 ring-gray-200 p-8 space-y-6">
+        <h2 class="text-2xl font-semibold text-slate-800 mb-10">Tambah Project</h2>
         <form action="{{ route($user->role->name . '.projects.store') }}" method="POST" class="space-y-8">
             @csrf
 
@@ -41,7 +40,7 @@
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div>
                     <label for="name" class="block text-sm font-medium text-gray-700 mb-1">
-                        <i class="fas fa-briefcase mr-2 text-gray-500"></i>Nama Project
+                        Nama Project
                     </label>
                     <input type="text" name="name" id="name" value="{{ old('name') }}" required
                         placeholder="Masukkan nama project"
@@ -50,7 +49,7 @@
 
                 <div>
                     <label for="status" class="block text-sm font-medium text-gray-700 mb-1">
-                        <i class="fas fa-tasks mr-2 text-gray-500"></i>Status
+                        Status
                     </label>
                     <select name="status" id="status" required
                             class="w-full border border-gray-300 rounded-lg px-4 py-2.5 shadow-sm focus:ring-gray-900 focus:border-gray-900 transition">
@@ -67,7 +66,7 @@
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div>
                     <label for="start_date" class="block text-sm font-medium text-gray-700 mb-1">
-                        <i class="fas fa-calendar-alt mr-2 text-gray-500"></i>Tanggal Mulai
+                        Tanggal Mulai
                     </label>
                     <input type="date" name="start_date" id="start_date" value="{{ old('start_date') }}" required
                         class="w-full border border-gray-300 rounded-lg px-4 py-2.5 shadow-sm focus:ring-gray-900 focus:border-gray-900 transition" />
@@ -75,7 +74,7 @@
 
                 <div>
                     <label for="end_date" class="block text-sm font-medium text-gray-700 mb-1">
-                        <i class="fas fa-calendar-check mr-2 text-gray-500"></i>Tanggal Selesai
+                        Tanggal Selesai
                     </label>
                     <input type="date" name="end_date" id="end_date" value="{{ old('end_date') }}" required
                         class="w-full border border-gray-300 rounded-lg px-4 py-2.5 shadow-sm focus:ring-gray-900 focus:border-gray-900 transition" />
@@ -85,7 +84,7 @@
             <!-- Deskripsi -->
             <div>
                 <label for="description" class="block text-sm font-medium text-gray-700 mb-1">
-                    <i class="fas fa-align-left mr-2 text-gray-500"></i>Deskripsi
+                    Deskripsi
                 </label>
                 <textarea name="description" id="description" rows="6"
                         class="w-full border border-gray-300 rounded-lg px-4 py-3 shadow-sm focus:ring-gray-900 focus:border-gray-900 transition">
@@ -103,15 +102,17 @@
             </script>
 
             <!-- Tombol -->
-            <div class="flex justify-end gap-4">
-                <a href="{{ route($user->role->name . '.projects.index') }}"
-                class="inline-flex items-center px-6 py-3 rounded-full border border-gray-900 text-gray-900 font-semibold hover:bg-gray-100 transition">
-                    <i class="fas fa-arrow-left mr-2"></i>Batal
-                </a>
-                <button type="submit"
-                        class="inline-flex items-center bg-gray-900 text-white px-8 py-3 rounded-full font-semibold hover:bg-gray-700 transition">
-                    <i class="fas fa-save mr-2"></i>Simpan Project
-                </button>
+            <div class="flex justify-end">
+                <div class="flex flex-row gap-2 sm:gap-3">
+                    <a href="{{ route($user->role->name . '.projects.index') }}"
+                    class="inline-flex items-center justify-center px-3 py-1.5 sm:px-3 sm:py-1.5 rounded-full border border-gray-900 text-gray-900 text-xs sm:text-sm font-semibold hover:bg-gray-100 transition">
+                        <i class="fas fa-arrow-left mr-1"></i>Batal
+                    </a>
+                    <button type="submit"
+                            class="inline-flex items-center justify-center bg-gray-900 text-white px-3 py-1.5 sm:px-3 sm:py-1.5 rounded-full font-semibold text-xs sm:text-sm hover:bg-gray-700 transition">
+                        <i class="fas fa-save mr-1"></i>Simpan
+                    </button>
+                </div>
             </div>
         </form>
     </div>

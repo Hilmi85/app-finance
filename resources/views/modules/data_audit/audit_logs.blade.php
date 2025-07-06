@@ -24,13 +24,13 @@
                 name="user"
                 value="{{ request('user') }}"
                 placeholder="User name"
-                class="flex-grow min-w-[180px] border border-gray-300 rounded-md px-3 py-2 text-sm text-gray-800 focus:ring-2 focus:ring-gray-800 focus:border-gray-800 focus:outline-none"
+                class="flex-grow min-w-[120px] border border-gray-300 rounded-md px-2 py-1.5 text-xs sm:px-3 sm:py-2 sm:text-sm text-gray-800 focus:ring-2 focus:ring-gray-800 focus:border-gray-800 focus:outline-none"
                 autocomplete="off"
-            >
+            />
 
             <select
                 name="action"
-                class="border border-gray-300 rounded-md px-3 py-2 text-sm text-gray-800 focus:ring-2 focus:ring-gray-800 focus:border-gray-800 focus:outline-none"
+                class="border border-gray-300 rounded-md px-2 py-1.5 text-xs sm:px-3 sm:py-2 sm:text-sm text-gray-800 focus:ring-2 focus:ring-gray-800 focus:border-gray-800 focus:outline-none"
             >
                 <option value="">-- Action --</option>
                 @foreach (['created', 'updated', 'deleted', 'login', 'logout'] as $action)
@@ -44,27 +44,27 @@
                 type="date"
                 name="date_from"
                 value="{{ request('date_from') }}"
-                class="border border-gray-300 rounded-md px-3 py-2 text-sm text-gray-800 focus:ring-2 focus:ring-gray-800 focus:border-gray-800"
-            >
+                class="border border-gray-300 rounded-md px-2 py-1.5 text-xs sm:px-3 sm:py-2 sm:text-sm text-gray-800 focus:ring-2 focus:ring-gray-800 focus:border-gray-800"
+            />
 
             <input
                 type="date"
                 name="date_to"
                 value="{{ request('date_to') }}"
-                class="border border-gray-300 rounded-md px-3 py-2 text-sm text-gray-800 focus:ring-2 focus:ring-gray-800 focus:border-gray-800"
-            >
+                class="border border-gray-300 rounded-md px-2 py-1.5 text-xs sm:px-3 sm:py-2 sm:text-sm text-gray-800 focus:ring-2 focus:ring-gray-800 focus:border-gray-800"
+            />
 
             <div class="flex gap-2">
                 <button
                     type="submit"
-                    class="bg-black hover:bg-gray-900 text-white text-sm font-medium px-5 py-2 rounded-md transition"
-                >
+                    class="inline-flex items-center px-3 sm:px-4 py-1.5 sm:py-2.5 bg-gray-900 text-white text-[10px] sm:text-sm font-medium rounded-full shadow hover:bg-gray-800 transition focus:ring-2 focus:ring-gray-700"
+                ><i class="ti ti-filter mr-1 sm:mr-2"></i>
                     Filter
                 </button>
                 <a
                     href="{{ route($user->role->name . '.audit_logs.index') }}"
-                    class="bg-gray-200 hover:bg-gray-300 text-gray-800 text-sm font-medium px-5 py-2 rounded-md transition"
-                >
+                    class="inline-flex items-center px-3 sm:px-4 py-1.5 sm:py-2.5 bg-gray-900 text-white text-[10px] sm:text-sm font-medium rounded-full shadow hover:bg-gray-800 transition focus:ring-2 focus:ring-gray-700"
+                ><i class="ti ti-refresh mr-1 sm:mr-2"></i>
                     Reset
                 </a>
             </div>
@@ -72,25 +72,25 @@
     </form>
 
     {{-- Table --}}
-    <div class="overflow-x-auto rounded-lg shadow border border-gray-200">
-        <table class="min-w-full divide-y divide-gray-200 text-sm">
-            <thead class="bg-gray-100 text-xs uppercase text-gray-600 font-semibold tracking-wider">
+    <div class="overflow-x-auto bg-white rounded-xl shadow-sm ring-1 ring-gray-200">
+        <table class="min-w-[720px] w-full text-xs sm:text-sm text-left">
+            <thead class="bg-slate-50 text-[10px] sm:text-xs text-slate-600 uppercase">
                 <tr>
-                    <th class="px-4 py-3 text-left">ID</th>
-                    <th class="px-4 py-3 text-left">User</th>
-                    <th class="px-4 py-3 text-left">Action</th>
-                    <th class="px-4 py-3 text-left">Table</th>
-                    <th class="px-4 py-3 text-left">Record ID</th>
-                    <th class="px-4 py-3 text-left">Changes</th>
-                    <th class="px-4 py-3 text-left">Date</th>
+                    <th class="px-2 sm:px-4 py-2 sm:py-3 whitespace-nowrap">#</th>
+                    <th class="px-2 sm:px-4 py-2 sm:py-3">User</th>
+                    <th class="px-2 sm:px-4 py-2 sm:py-3">Action</th>
+                    <th class="px-2 sm:px-4 py-2 sm:py-3">Table</th>
+                    <th class="px-2 sm:px-4 py-2 sm:py-3">Record ID</th>
+                    <th class="px-2 sm:px-4 py-2 sm:py-3 text-center">Changes</th>
+                    <th class="px-2 sm:px-4 py-2 sm:py-3">Date</th>
                 </tr>
             </thead>
             <tbody class="bg-white divide-y divide-gray-100">
                 @forelse ($logs as $log)
                     <tr class="hover:bg-gray-50">
-                        <td class="px-4 py-3 font-medium text-gray-700">{{ $log->id }}</td>
-                        <td class="px-4 py-3 text-gray-800">{{ $log->user->name ?? 'System' }}</td>
-                        <td class="px-4 py-3">
+                        <td class="px-2 sm:px-4 py-2 sm:py-3 font-medium text-slate-800">{{ $log->id }}</td>
+                        <td class="px-2 sm:px-4 py-2 sm:py-3">{{ $log->user->name ?? 'System' }}</td>
+                        <td class="px-2 sm:px-4 py-2 sm:py-3">
                             @php
                                 $color = match($log->action) {
                                     'created' => 'bg-green-100 text-green-700',
@@ -101,16 +101,16 @@
                                     default   => 'bg-gray-200 text-gray-800',
                                 };
                             @endphp
-                            <span class="px-3 py-1 rounded-full text-xs font-semibold {{ $color }} capitalize">
+                            <span class="px-2 sm:px-4 py-2 sm:py-3 rounded-full text-xs font-semibold {{ $color }} capitalize">
                                 {{ $log->action }}
                             </span>
                         </td>
-                        <td class="px-4 py-3 text-gray-600">{{ $log->table_name }}</td>
-                        <td class="px-4 py-3 text-gray-700">{{ $log->record_id }}</td>
-                        <td class="px-4 py-3 whitespace-pre-wrap max-w-xl overflow-auto text-xs font-mono" style="max-height: 160px;">
+                        <td class="px-2 sm:px-4 py-2 sm:py-3">{{ $log->table_name }}</td>
+                        <td class="px-2 sm:px-4 py-2 sm:py-3">{{ $log->record_id }}</td>
+                        <td class="px-2 sm:px-4 py-2 sm:py-3 whitespace-pre-wrap max-w-xl overflow-auto text-xs font-mono" style="max-height: 160px;">
                             {{ json_encode($log->changes, JSON_PRETTY_PRINT) }}
                         </td>
-                        <td class="px-4 py-3 text-gray-600">{{ $log->created_at->format('d M Y H:i:s') }}</td>
+                        <td class="px-2 sm:px-4 py-2 sm:py-3">{{ $log->created_at->format('d M Y H:i:s') }}</td>
                     </tr>
                 @empty
                     <tr>

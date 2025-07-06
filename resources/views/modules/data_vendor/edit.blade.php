@@ -20,20 +20,20 @@
     </nav>
 
     <!-- Title -->
-    <h2 class="font-semibold text-[#1E293B] text-xl mb-6">
-        <i class="fas fa-pen-to-square mr-2 text-blue-500"></i> Edit Vendor
-    </h2>
+
 
     <!-- Form -->
     <form action="{{ route($user->role->name . '.vendors.update', $vendor->id) }}" method="POST"
         class="space-y-6 bg-white p-6 rounded-lg shadow ring-1 ring-gray-200">
         @csrf
         @method('PUT')
-
+        <h2 class="font-semibold text-[#1E293B] text-xl mb-6">
+            Edit Vendor
+        </h2>
         <!-- Nama Partner -->
         <div>
             <label for="name" class="block text-sm font-medium text-gray-700 mb-1">
-                <i class="fas fa-building mr-2 text-gray-500"></i>Nama Vendor
+                Nama Vendor
             </label>
             <input type="text" name="name" id="name"
                 class="w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:ring-2 focus:ring-blue-500 focus:outline-none"
@@ -45,7 +45,7 @@
         <!-- Tipe Partner -->
         <div>
             <label for="type" class="block text-sm font-medium text-gray-700 mb-1">
-                <i class="fas fa-tags mr-2 text-gray-500"></i>Tipe
+                Tipe
             </label>
             <select name="type" id="type"
                 class="w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:ring-2 focus:ring-blue-500 focus:outline-none">
@@ -58,7 +58,7 @@
         <!-- Kontak Person -->
         <div>
             <label for="contact_person" class="block text-sm font-medium text-gray-700 mb-1">
-                <i class="fas fa-user mr-2 text-gray-500"></i>Kontak Person
+                Kontak Person
             </label>
             <input type="text" name="contact_person" id="contact_person"
                 class="w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:ring-2 focus:ring-blue-500 focus:outline-none"
@@ -69,7 +69,7 @@
         <!-- Email -->
         <div>
             <label for="email" class="block text-sm font-medium text-gray-700 mb-1">
-                <i class="fas fa-envelope mr-2 text-gray-500"></i>Email
+                Email
             </label>
             <input type="email" name="email" id="email"
                 class="w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:ring-2 focus:ring-blue-500 focus:outline-none"
@@ -80,7 +80,7 @@
         <!-- Nomor HP -->
         <div>
             <label for="phone" class="block text-sm font-medium text-gray-700 mb-1">
-                <i class="fas fa-phone mr-2 text-gray-500"></i>Nomor HP
+                Nomor HP
             </label>
             <input type="text" name="phone" id="phone"
                 class="w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:ring-2 focus:ring-blue-500 focus:outline-none"
@@ -91,7 +91,7 @@
         <!-- Alamat -->
         <div>
             <label for="address" class="block text-sm font-medium text-gray-700 mb-1">
-                <i class="fas fa-map-marker-alt mr-2 text-gray-500"></i>Alamat
+                Alamat
             </label>
             <textarea name="address" id="address" rows="3"
                 class="w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:ring-2 focus:ring-blue-500 focus:outline-none"
@@ -99,12 +99,18 @@
         </div>
 
         <!-- Tombol Submit -->
-        <div class="text-right pt-4">
-            <button type="submit"
-                class="inline-flex items-center px-6 py-2 bg-blue-600 text-white font-medium rounded-full shadow hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 transition">
-                <i class="fas fa-save mr-2"></i> Simpan
-            </button>
-        </div>
+        <div class="flex justify-end">
+                <div class="flex flex-row gap-2 sm:gap-3">
+                    <a href="{{ route($user->role->name . '.vendors.index') }}"
+                    class="inline-flex items-center justify-center px-3 py-1.5 sm:px-3 sm:py-1.5 rounded-full border border-gray-900 text-gray-900 text-xs sm:text-sm font-semibold hover:bg-gray-100 transition">
+                        <i class="fas fa-arrow-left mr-1"></i>Batal
+                    </a>
+                    <button type="submit"
+                            class="inline-flex items-center justify-center bg-gray-900 text-white px-3 py-1.5 sm:px-3 sm:py-1.5 rounded-full font-semibold text-xs sm:text-sm hover:bg-gray-700 transition">
+                        <i class="fas fa-save mr-1"></i>Simpan
+                    </button>
+                </div>
+            </div>
     </form>
 </div>
 @endsection

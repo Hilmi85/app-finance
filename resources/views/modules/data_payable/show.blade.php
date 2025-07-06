@@ -9,7 +9,7 @@
     <!-- Breadcrumb -->
     <nav class="text-sm text-gray-500 mb-5" aria-label="Breadcrumb">
         <div class="flex justify-end text-xs text-[#94A3B8] mb-4 space-x-1 select-none">
-            <span> Admin | 
+            <span> Admin |
                 <a href="{{ route($user->role->name . '.payables.index') }}" class="hover:underline hover:text-gray-700">Payables</a>
             </span>
             <span class="text-[#3B82F6]">›</span>
@@ -59,15 +59,18 @@
     </div>
 
     <!-- Actions -->
-    <div class="mt-6 flex justify-end gap-3">
-        <a href="{{ route($user->role->name . '.payables.index') }}"
-           class="px-5 py-2 text-sm font-medium text-gray-600 bg-gray-100 border border-gray-300 rounded hover:bg-gray-200">
-            Kembali
-        </a>
-        <a href="{{ route($user->role->name . '.payables.edit', $payable->id) }}"
-           class="px-5 py-2 text-sm font-medium text-white bg-blue-600 rounded hover:bg-blue-700">
-            Edit
-        </a>
+    <div class="mt-6 flex justify-end">
+        <!-- Buttons -->
+        <div class="flex flex-row gap-2 sm:gap-3">
+            <a href="{{ route($user->role->name . '.payables.index') }}"
+                class="inline-flex items-center justify-center px-3 py-1.5 sm:px-3 sm:py-1.5 rounded-full border border-gray-900 text-gray-900 text-xs sm:text-sm font-semibold hover:bg-gray-100 transition">
+                <i class="fas fa-arrow-left mr-1"></i>Batal
+            </a>
+            <a href="{{ route($user->role->name . '.payables.edit', $payable->id) }}"
+                class="inline-flex items-center bg-gray-900 text-white px-3 py-1.5 sm:px-3 sm:py-1.5 text-xs sm:text-sm rounded-full font-semibold hover:bg-gray-700 transition">
+                <i class="fas fa-pen mr-2"></i>Edit
+            </a>
+        </div>
     </div>
 </div>
 @endsection
