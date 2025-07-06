@@ -93,11 +93,77 @@
             <i class="fas fa-sun text-lg icon-sun"></i>
         </button>
 
-        <!-- Notifications -->
-        <button type="button" aria-label="Notifications" class="text-[#475569] hover:text-[#1E293B] relative">
-            <i class="fas fa-bell text-lg icon-bell"></i>
-            <span class="absolute top-0 right-0 block w-2 h-2 rounded-full bg-[#EF4444]"></span>
-        </button>
+        <!-- Notifikasi Bell dan Dropdown -->
+        <div x-data="{ open: false }" class="relative">
+            <!-- Tombol Notifikasi -->
+            <button @click="open = !open" aria-label="Notifications"
+                class="text-[#475569] hover:text-[#1E293B] relative focus:outline-none">
+                <i class="fas fa-bell text-lg"></i>
+                <span class="absolute top-0 right-0 block w-2 h-2 rounded-full bg-[#EF4444] animate-ping"></span>
+            </button>
+
+            <!-- Panel Notifikasi -->
+            <div x-show="open" x-transition @click.away="open = false"
+                class="absolute right-0 mt-3 w-80 bg-white shadow-xl rounded-lg z-50 border border-gray-200 text-sm"
+                x-cloak>
+
+                <!-- Header -->
+                <div class="flex items-center justify-between px-4 py-3 border-b">
+                    <h3 class="font-semibold text-gray-700">Notifications</h3>
+                    <button class="text-gray-400 hover:text-gray-600 text-sm">
+                        <i class="fas fa-plus"></i>
+                    </button>
+                </div>
+
+                <!-- Tab -->
+                <div class="flex border-b text-xs text-gray-500 font-medium">
+                    <button class="flex-1 text-center py-2 text-blue-600 border-b-2 border-blue-600">
+                        All <span
+                            class="ml-1 text-[10px] bg-blue-100 text-blue-600 px-1.5 py-0.5 rounded-full">24</span>
+                    </button>
+                    <button class="flex-1 text-center py-2 hover:text-blue-600">Projects</button>
+                    <button class="flex-1 text-center py-2 hover:text-blue-600">Team</button>
+                </div>
+
+                <!-- Isi Notifikasi -->
+                <div class="max-h-80 overflow-y-auto divide-y divide-gray-100">
+                    <!-- Notif 1 -->
+                    <div class="flex items-start gap-3 px-4 py-3">
+                        <div class="text-blue-500"><i class="fas fa-gift text-xl"></i></div>
+                        <div>
+                            <p class="font-semibold text-sm text-gray-700">Your order is placed</p>
+                            <p class="text-xs text-gray-500 truncate">Dummy text of the printing and typesetting industry...</p>
+                        </div>
+                        <span class="text-[10px] ml-auto text-gray-400 whitespace-nowrap">2 min ago</span>
+                    </div>
+
+                    <!-- Notif 2 -->
+                    <div class="flex items-start gap-3 px-4 py-3">
+                        <div class="text-purple-500"><i class="fas fa-users text-xl"></i></div>
+                        <div>
+                            <p class="font-semibold text-sm text-gray-700">Meeting with designers</p>
+                            <p class="text-xs text-gray-500 truncate">It is a long established fact...</p>
+                        </div>
+                        <span class="text-[10px] ml-auto text-gray-400 whitespace-nowrap">10 min ago</span>
+                    </div>
+
+                    <!-- Notif 3 -->
+                    <div class="flex items-start gap-3 px-4 py-3">
+                        <div class="text-indigo-500"><i class="fas fa-check-circle text-xl"></i></div>
+                        <div>
+                            <p class="font-semibold text-sm text-gray-700">UX 3 Task complete</p>
+                            <p class="text-xs text-gray-500 truncate">Dummy text of the printing...</p>
+                        </div>
+                        <span class="text-[10px] ml-auto text-gray-400 whitespace-nowrap">40 min ago</span>
+                    </div>
+                </div>
+
+                <!-- Footer -->
+                <div class="px-4 py-2 text-center text-sm text-blue-600 hover:underline border-t cursor-pointer">
+                    View All
+                </div>
+            </div>
+        </div>
 
         <!-- User Profile -->
         <div x-data="{ open: false }" class="relative">
