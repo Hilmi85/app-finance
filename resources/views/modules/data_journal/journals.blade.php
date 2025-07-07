@@ -54,7 +54,6 @@
                     <th class="px-4 py-3">Created By</th>
                     <th class="px-4 py-3">Approved By</th>
                     <th class="px-4 py-3">Status</th>
-                    <th class="px-4 py-3">Created At</th>
                     <th class="px-4 py-3">===</th>
                 </tr>
             </thead>

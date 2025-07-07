@@ -47,7 +47,6 @@ Route::middleware(['web', 'auth', 'is_admin'])->name('admin.')->group(function (
     Route::post('/admin/users/reset-status', [UserController::class, 'resetStatus'])->name('users.resetStatus');
 
     // BUDGET
-    // BUDGET
     Route::get('/admin/budgets', [BudgetController::class, 'index'])->name('budgets.index');
     Route::get('/admin/budgets/create', [BudgetController::class, 'create'])->name('budgets.create');
     Route::get('/admin/budgets/{id}/edit', [BudgetController::class, 'edit'])->name('budgets.edit');

@@ -22,13 +22,13 @@
     <nav class="flex flex-col px-3 py-2">
         <span class="mb-3 text-[9px] uppercase">Manajemen Pengguna</span>
 
-    <a href="{{ route($dashboardRoute) }}"
-        class="flex items-center gap-4 px-3 py-2 rounded-md bg-opacity-90 transition-all duration-300 ease-in-out transform origin-left opacity-100 hover:bg-opacity-95 font-bold
-        {{ request()->routeIs($dashboardRoute) ? 'text-[#3B82F6] bg-[#1E293B]' : 'text-[#6B768C] hover:bg-[#1E293B] hover:text-white' }}">
-        <i class="fas fa-th-large text-lg mr-2 {{ request()->routeIs($dashboardRoute) ? 'text-[#3B82F6]' : '' }}"></i>
-        <span class="sidebar-label">Dashboard</span>
-        <span class="ml-auto bg-[#22C55E] text-black text-[10px] font-semibold rounded-full px-2 py-0.5 sidebar-label">New</span>
-    </a>
+        <a href="{{ route($dashboardRoute) }}"
+            class="flex items-center gap-4 px-3 py-2 rounded-md bg-opacity-90 transition-all duration-300 ease-in-out transform origin-left opacity-100 hover:bg-opacity-95 font-bold
+            {{ request()->routeIs($dashboardRoute) ? 'text-[#3B82F6] bg-[#1E293B]' : 'text-[#6B768C] hover:bg-[#1E293B] hover:text-white' }}">
+            <i class="fas fa-th-large text-lg mr-2 {{ request()->routeIs($dashboardRoute) ? 'text-[#3B82F6]' : '' }}"></i>
+            <span class="sidebar-label">Dashboard</span>
+            <span class="ml-auto bg-[#22C55E] text-black text-[10px] font-semibold rounded-full px-2 py-0.5 sidebar-label">New</span>
+        </a>
 
         @php
             $menus = [
@@ -38,12 +38,18 @@
             ];
         @endphp
 
+        {{-- Loop through menus --}}
+
         @foreach ($menus as $item)
             @if($user->role && in_array($user->role->name, $item['roles']))
-                <a href="{{ route($user->role->name . '.' . $item['route']) }}"
-                    class="flex items-center gap-4 px-3 py-2 rounded-md transition relative
-                    {{ request()->routeIs($item['route']) ? 'bg-[#1E293B] text-[#3B82F6]' : 'hover:bg-[#1E293B] hover:text-white' }}">
-                    <i class="fas fa-{{ $item['icon'] }} text-lg {{ request()->routeIs($item['route']) ? 'text-[#3B82F6]' : '' }}"></i>
+                @php
+                    $fullRoute = $user->role->name . '.' . $item['route'];
+                    $isActive = request()->routeIs($fullRoute);
+                @endphp
+                <a href="{{ route($fullRoute) }}"
+                    class="flex items-center gap-4 px-3 py-2 rounded-md transition-colors duration-200 ease-in-out relative
+                    {{ $isActive ? 'bg-[#1E293B] text-[#3B82F6]' : 'hover:bg-[#1E293B] hover:text-white text-[#6B768C]' }}">
+                    <i class="fas fa-{{ $item['icon'] }} text-lg {{ $isActive ? 'text-[#3B82F6]' : '' }}"></i>
                     <span class="sidebar-label">{{ $item['label'] }}</span>
 
                     @isset($item['chevron'])
@@ -53,30 +59,70 @@
             @endif
         @endforeach
 
-        <span class="mt-6 mb-2 text-[9px] uppercase">Anggaran</span>
+
+        <span class="mt-6 mb-2 text-[9px] uppercase">Manajemen Project</span>
 
         @php
             $menus2 = [
                 ['icon'=>'box-open', 'label'=>'Projects', 'route'=>'projects.index', 'roles'=>['admin','staff']],
-                ['icon'=>'file-invoice', 'label'=>'Budgets', 'route'=>'budgets.index', 'roles'=>['admin','staff']],
                 ['icon'=>'clipboard-check', 'label'=>'Approvals', 'route'=>'approvals.index', 'roles'=>['admin']],
             ];
         @endphp
 
         @foreach ($menus2 as $item)
             @if($user->role && in_array($user->role->name, $item['roles']))
-                <a href="{{ route($user->role->name . '.' . $item['route']) }}"
-                    class="flex items-center gap-4 px-3 py-2 rounded-md transition relative
-                    {{ request()->routeIs($item['route']) ? 'bg-[#1E293B] text-[#3B82F6]' : ' hover:bg-[#1E293B] hover:text-white' }}">
-                    <i class="fas fa-{{ $item['icon'] }} text-lg {{ request()->routeIs($item['route']) ? '' : '' }}"></i>
+                @php
+                    $fullRoute = $user->role->name . '.' . $item['route'];
+                    $isActive = request()->routeIs($fullRoute);
+                @endphp
+                <a href="{{ route($fullRoute) }}"
+                class="flex items-center gap-4 px-3 py-2 rounded-md transition-colors duration-200 ease-in-out relative
+                {{ $isActive ? 'bg-[#1E293B] text-[#3B82F6]' : 'hover:bg-[#1E293B] hover:text-white text-[#6B768C]' }}">
+                    <i class="fas fa-{{ $item['icon'] }} text-lg {{ $isActive ? 'text-[#3B82F6]' : '' }}"></i>
                     <span class="sidebar-label">{{ $item['label'] }}</span>
-
-                    @isset($item['chevron'])
-                        <i class="fas fa-chevron-right ml-auto text-xs sidebar-label"></i>
-                    @endisset
                 </a>
             @endif
         @endforeach
+
+        {{-- Budgets --}}
+        @if($user->role && in_array($user->role->name, ['admin','staff']))
+            <div x-data="{ openJournals: {{ request()->routeIs($user->role->name . '.budgets.*') ? 'true' : 'false' }} }" class="relative">
+                <button @click="openJournals = !openJournals"
+                    class="flex items-center w-full gap-4 px-3 py-2 rounded-md transition-colors duration-200 ease-in-out relative
+                    {{ request()->routeIs($user->role->name . '.budgets.*') ? 'bg-[#1E293B] text-[#3B82F6]' : 'hover:bg-[#1E293B] hover:text-white text-[#6B768C]' }}"
+                    title="budgets">
+
+                    <div><i class="fas fa-money-bill-wave text-lg"></i></div>
+                    <span class="sidebar-label">Budgets</span>
+                    <i :class="openJournals ? 'rotate-90' : ''"
+                    class="fas fa-chevron-right text-xs ml-auto transition-transform duration-300 ease-in-out"></i>
+                </button>
+
+                {{-- Vertical line --}}
+                <div x-show="openJournals" x-transition
+                    class="absolute left-[10px] top-[48px] h-[calc(100%-48px)] w-[1px] bg-gray-600"></div>
+
+                {{-- Dropdown items --}}
+                <div x-show="openJournals" x-transition class="ml-4 mt-2 flex flex-col space-y-2 text-sm">
+                    <a href="{{ route($user->role->name . '.budgets.index') }}"
+                    class="py-1 px-2 rounded-md transition-colors duration-200 ease-in-out
+                    {{ request()->routeIs($user->role->name . '.budgets.index') ? 'bg-[#1E293B] text-[#3B82F6]' : 'hover:bg-[#1E293B] hover:text-white text-[#6B768C]' }}"
+                    title="Budget Internal">
+                        <i class="fas fa-money-bill text-sm mr-1 ml-1"></i>
+                        <span class="sidebar-label">Budget Internal</span>
+                    </a>
+
+                    <a href="{{ route($user->role->name . '.budgets.index') }}"
+                    class="py-1 px-2 rounded-md transition-colors duration-200 ease-in-out
+                    {{ request()->routeIs($user->role->name . '.budgets.index') ? 'bg-[#1E293B] text-[#3B82F6]' : 'hover:bg-[#1E293B] hover:text-white text-[#6B768C]' }}"
+                    title="Budget Eksternal">
+                        <i class="fas fa-money-bill-wave text-sm mr-1 ml-1"></i>
+                        <span class="sidebar-label">Budget Eksternal</span>
+                    </a>
+                </div>
+            </div>
+        @endif
+        {{-- END BUDGETS --}}
 
         {{-- KEMITRAAN --}}
         @if($user->role && in_array($user->role->name, ['admin','staff']))
@@ -147,7 +193,6 @@
         {{-- PAYROLL --}}
         {{-- @if($user->role && in_array($user->role->name, ['admin'])) --}}
             {{-- <span class="mt-6 mb-1 text-[9px] uppercase">Payroll</span>
-
             <div x-data="{ openPayroll: {{ request()->routeIs('payroll.*') ? 'true' : 'false' }} }" class="relative">
                 <button @click="openPayroll = !openPayroll"
                     class="flex items-center w-full gap-4 px-3 py-2 rounded-md transition relative
