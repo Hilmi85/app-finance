@@ -85,43 +85,44 @@
         @endforeach
 
         {{-- Budgets --}}
-        @if($user->role && in_array($user->role->name, ['admin','staff']))
-            <div x-data="{ openJournals: {{ request()->routeIs($user->role->name . '.budgets.*') ? 'true' : 'false' }} }" class="relative">
-                <button @click="openJournals = !openJournals"
-                    class="flex items-center w-full gap-4 px-3 py-2 rounded-md transition-colors duration-200 ease-in-out relative
-                    {{ request()->routeIs($user->role->name . '.budgets.*') ? 'bg-[#1E293B] text-[#3B82F6]' : 'hover:bg-[#1E293B] hover:text-white text-[#6B768C]' }}"
-                    title="budgets">
+    @if($user->role && in_array($user->role->name, ['admin','staff']))
+        <div x-data="{ openJournals: {{ request()->routeIs($user->role->name . '.budgets.*') ? 'true' : 'false' }} }" class="relative">
+            <button @click="openJournals = !openJournals"
+                class="flex items-center w-full gap-4 px-3 py-2 rounded-md transition-colors duration-200 ease-in-out relative
+                {{ request()->routeIs($user->role->name . '.budgets.*') ? 'bg-[#1E293B] text-[#3B82F6]' : 'hover:bg-[#1E293B] hover:text-white text-[#6B768C]' }}"
+                title="budgets">
 
-                    <div><i class="fas fa-money-bill-wave text-lg"></i></div>
-                    <span class="sidebar-label">Budgets</span>
-                    <i :class="openJournals ? 'rotate-90' : ''"
-                    class="fas fa-chevron-right text-xs ml-auto transition-transform duration-300 ease-in-out"></i>
-                </button>
+                <div><i class="fas fa-money-bill-wave text-lg"></i></div>
+                <span class="sidebar-label">Budgets</span>
+                <i :class="openJournals ? 'rotate-90' : ''"
+                class="fas fa-chevron-right text-xs ml-auto transition-transform duration-300 ease-in-out"></i>
+            </button>
 
-                {{-- Vertical line --}}
-                <div x-show="openJournals" x-transition
-                    class="absolute left-[10px] top-[48px] h-[calc(100%-48px)] w-[1px] bg-gray-600"></div>
+            {{-- Vertical line --}}
+            <div x-show="openJournals" x-transition
+                class="absolute left-[10px] top-[48px] h-[calc(100%-48px)] w-[1px] bg-gray-600"></div>
 
-                {{-- Dropdown items --}}
-                <div x-show="openJournals" x-transition class="ml-4 mt-2 flex flex-col space-y-2 text-sm">
-                    <a href="{{ route($user->role->name . '.budgets.index') }}"
-                    class="py-1 px-2 rounded-md transition-colors duration-200 ease-in-out
-                    {{ request()->routeIs($user->role->name . '.budgets.index') ? 'bg-[#1E293B] text-[#3B82F6]' : 'hover:bg-[#1E293B] hover:text-white text-[#6B768C]' }}"
-                    title="Budget Internal">
-                        <i class="fas fa-money-bill text-sm mr-1 ml-1"></i>
-                        <span class="sidebar-label">Budget Internal</span>
-                    </a>
+            {{-- Dropdown items --}}
+            <div x-show="openJournals" x-transition class="ml-4 mt-2 flex flex-col space-y-2 text-sm">
+                <a href="{{ route($user->role->name . '.budgets.index') }}"
+                class="py-1 px-2 rounded-md transition-colors duration-200 ease-in-out
+                {{ request()->routeIs($user->role->name . '.budgets.index') ? 'bg-[#1E293B] text-[#3B82F6]' : 'hover:bg-[#1E293B] hover:text-white text-[#6B768C]' }}"
+                title="Budget Internal">
+                    <i class="fas fa-money-bill text-sm mr-1 ml-1"></i>
+                    <span class="sidebar-label">Budget Internal</span>
+                </a>
 
-                    <a href="{{ route($user->role->name . '.budgets.index') }}"
-                    class="py-1 px-2 rounded-md transition-colors duration-200 ease-in-out
-                    {{ request()->routeIs($user->role->name . '.budgets.index') ? 'bg-[#1E293B] text-[#3B82F6]' : 'hover:bg-[#1E293B] hover:text-white text-[#6B768C]' }}"
-                    title="Budget Eksternal">
-                        <i class="fas fa-money-bill-wave text-sm mr-1 ml-1"></i>
-                        <span class="sidebar-label">Budget Eksternal</span>
-                    </a>
-                </div>
+                <a href="{{ route($user->role->name . '.budgets.index') }}"
+                class="py-1 px-2 rounded-md transition-colors duration-200 ease-in-out
+                {{ request()->routeIs($user->role->name . '.budgets.index') ? 'bg-[#1E293B] text-[#3B82F6]' : 'hover:bg-[#1E293B] hover:text-white text-[#6B768C]' }}"
+                title="Budget Eksternal">
+                    <i class="fas fa-money-bill-wave text-sm mr-1 ml-1"></i>
+                    <span class="sidebar-label">Budget Eksternal</span>
+                </a>
             </div>
-        @endif
+        </div>
+    @endif
+
         {{-- END BUDGETS --}}
 
         {{-- KEMITRAAN --}}

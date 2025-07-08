@@ -1,25 +1,26 @@
-<!-- Footer Section -->
-<footer class="w-full mt-10 px-6 md:px-10 py-6 shadow-sm bg-white rounded-lg p-5 fixed-bottom">
-    <div class="flex flex-col md:flex-row items-center justify-between gap-4">
-        <!-- Brand or Copyright -->
-        <div class="flex items-center space-x-2 text-sm text-[#64748B] font-medium">
+<footer class="w-full bg-white text-slate-600 border-t mt-10 py-6 px-4 sm:px-6 lg:px-8 text-sm">
+    <div class="max-w-screen-xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+
+        <!-- Left (Copyright) -->
+        <div class="flex items-center gap-2">
             <i class="fas fa-leaf text-green-500"></i>
-            <span>&copy; {{ date('Y') }} <span class="font-semibold text-[#1E293B]">YourCompany</span>. All rights reserved.</span>
+            <span>&copy; {{ date('Y') }} <span class="font-semibold text-slate-800">YourCompany</span>. All rights reserved.</span>
         </div>
 
-        <!-- Navigation Links -->
-        <div class="flex space-x-5 text-sm font-medium">
-            <a href="#" class="hover:text-[#3B82F6] transition-colors duration-200">Privacy Policy</a>
-            <a href="#" class="hover:text-[#3B82F6] transition-colors duration-200">Terms</a>
-            <a href="#" class="hover:text-[#3B82F6] transition-colors duration-200">Contact</a>
+        <!-- Center (Nav Links) -->
+        <div class="flex flex-col sm:flex-row gap-2 sm:gap-6">
+            <a href="#" class="hover:text-blue-500 transition-colors">Privacy</a>
+            <a href="#" class="hover:text-blue-500 transition-colors">Terms</a>
+            <a href="#" class="hover:text-blue-500 transition-colors">Contact</a>
         </div>
 
-        <!-- Social Media Icons -->
-        <div class="flex space-x-4 text-[#94A3B8]">
-            <a href="#" class="hover:text-[#1DA1F2] transition"><i class="fab fa-twitter"></i></a>
-            <a href="#" class="hover:text-[#1877F2] transition"><i class="fab fa-facebook-f"></i></a>
-            <a href="#" class="hover:text-[#0A66C2] transition"><i class="fab fa-linkedin-in"></i></a>
-            <a href="#" class="hover:text-[#EF4444] transition"><i class="fab fa-youtube"></i></a>
+        <!-- Right (Social Icons) -->
+        <div class="flex justify-center sm:justify-end gap-4 text-slate-400 text-lg">
+            <a href="#" class="hover:text-blue-400"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="hover:text-blue-600"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="hover:text-blue-500"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#" class="hover:text-red-500"><i class="fab fa-youtube"></i></a>
         </div>
+
     </div>
 </footer>

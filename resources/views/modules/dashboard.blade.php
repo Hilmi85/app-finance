@@ -7,9 +7,11 @@ $user = auth()->user();
 @section('title', 'Dashboard')
 
 @section('content')
-<div class="flex-1 transition-all duration-300 ease-in-out overflow-y-auto h-screen scrollbar-hide">
-  <main class="flex-1 p-4 sm:p-6 md:p-8 overflow-y-auto bg-[#F9FAFC] text-[#1E293B] font-['Inter',sans-serif] scrollbar-hide">
+{{-- <div class="flex-1 transition-all duration-300 ease-in-out  h-screen scrollbar-hide">
+  <main class="flex-1 p-4 sm:p-6 md:p-8  bg-[#F9FAFC] text-[#1E293B] font-['Inter',sans-serif] scrollbar-hide"> --}}
 
+<div class="">
+  <main class="container p-4 sm:p-6 md:p-8 bg-[#F9FAFC] text-[#1E293B] font-['Inter', sans-serif] scrollbar-hide">
     {{-- Breadcrumb --}}
     <div class="breadcrumb flex justify-end text-[10px] sm:text-xs text-[#94A3B8] mb-4 space-x-1 select-none">
       <span>Admin | Dashboard</span>
@@ -129,11 +131,12 @@ $user = auth()->user();
             </div>
         </div>
     </div>
+      </main>
+</div>
 
     {{-- Footer --}}
     @include('layouts.footer')
-  </main>
-</div>
+
 @endsection
 
 @push('scripts')

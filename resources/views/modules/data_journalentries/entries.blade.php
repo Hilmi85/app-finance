@@ -110,5 +110,9 @@
             <a href="#" class="px-2 py-1 sm:px-3 sm:py-2 text-gray-300 hover:text-white hover:bg-gray-700 transition">&raquo;</a>
         </div>
     </div>
+    </div>
+    <div class="mt-16 sm:mt-20 lg:mt-24">
+    @include('layouts.footer')
 </div>
+
 @endsection

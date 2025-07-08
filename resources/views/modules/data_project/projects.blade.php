@@ -134,5 +134,9 @@
     @else
     <p class="text-center text-slate-400 text-lg mt-20">Belum ada project yang tersedia.</p>
     @endif
+    </div>
+    <div class="mt-16 sm:mt-20 lg:mt-24">
+    @include('layouts.footer')
 </div>
+
 @endsection
