@@ -5,7 +5,7 @@
 @endphp
 
 @section('content')
-<div class="container mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-10 mb-20">
 
     <!-- Breadcrumb -->
     <nav class="text-sm mb-6">
@@ -150,10 +150,9 @@
     <p class="text-center text-gray-400 text-lg mt-20">Belum ada transaksi yang tersedia.</p>
     @endif
     </div>
-
-<div class="mt-16 sm:mt-20 lg:mt-24">
-    @include('layouts.footer')
-</div>
-
+    
+    <div class="mt-16 sm:mt-20 lg:mt-24">
+        @include('layouts.footer')
+    </div>
 
 @endsection

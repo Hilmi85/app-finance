@@ -93,8 +93,6 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     });
 
-
-
     // ✅ Dropdown sidebar
     document.querySelectorAll('#sidebar .menu-parent').forEach(function (parent) {
         parent.addEventListener('click', function () {

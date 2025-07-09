@@ -4,7 +4,7 @@
     $dashboardRoute = auth()->user()?->role?->name ? auth()->user()->role->name . '.dashboard' : '#';
 @endphp
 @section('content')
-<div class="container mx-auto px-4 py-8 mt-3">
+    <div class="container mx-auto px-4 py-8 mt-3">
     <!-- Breadcrumb -->
     <nav class="text-sm text-gray-500 mb-10" aria-label="Breadcrumb">
         <div class="flex justify-end text-xs text-[#94A3B8] mb-4 space-x-1 select-none">
@@ -126,8 +126,9 @@
         {{ $logs->withQueryString()->links() }}
     </div>
     </div>
+
     <div class="mt-16 sm:mt-20 lg:mt-24">
-    @include('layouts.footer')
-</div>
+        @include('layouts.footer')
+    </div>
 
 @endsection

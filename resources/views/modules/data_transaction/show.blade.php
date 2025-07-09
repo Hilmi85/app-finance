@@ -90,4 +90,7 @@
         </div>
     </div>
 </div>
+<div class="mt-16 sm:mt-20 lg:mt-24">
+    @include('layouts.footer')
+</div>
 @endsection

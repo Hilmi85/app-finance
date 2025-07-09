@@ -6,7 +6,7 @@
 @endphp
 
 @section('content')
-<div class="container mx-auto mt-10 px-4">
+    <div class="container mx-auto mt-10 px-4 py-10 mb-20">
     <!-- Breadcrumb -->
     <nav class="text-sm text-gray-500 mb-10" aria-label="Breadcrumb">
         <div class="flex justify-end text-xs text-[#94A3B8] mb-4 space-x-1 select-none">
@@ -110,8 +110,9 @@
         </div>
     </div>
     </div>
+
     <div class="mt-16 sm:mt-20 lg:mt-24">
-    @include('layouts.footer')
-</div>
+        @include('layouts.footer')
+    </div>
 
 @endsection

@@ -4,7 +4,7 @@
     $dashboardRoute = auth()->user()?->role?->name ? auth()->user()->role->name . '.dashboard' : '#';
 @endphp
 @section('content')
-<div class="container mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-10 mb-20">
     <!-- Breadcrumb -->
     <nav class="text-sm mb-6">
         <div class="flex flex-wrap justify-end items-center text-xs text-slate-400 space-x-1 select-none">
@@ -111,8 +111,9 @@
         </div>
     </div>
     </div>
+
     <div class="mt-16 sm:mt-20 lg:mt-24">
-    @include('layouts.footer')
-</div>
+        @include('layouts.footer')
+    </div>
 
 @endsection
