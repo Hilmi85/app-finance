@@ -82,13 +82,18 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
     // ✅ Klik menu item (mode mobile) -> auto close
-    document.querySelectorAll("#sidebar a, #sidebar button").forEach(link => {
-        link.addEventListener("click", () => {
-            if (window.innerWidth <= 768 && sidebar.classList.contains("mobile-open")) {
-                closeMobileSidebar();
-            }
-        });
+    document.addEventListener("click", function (event) {
+        const isMobile = window.innerWidth <= 768;
+        const isClickOutside = !sidebar.contains(event.target) &&
+                            !mobileMenuBtn.contains(event.target) &&
+                            !sidebarToggle.contains(event.target);
+
+        if (isMobile && sidebar.classList.contains("mobile-open") && isClickOutside) {
+            closeMobileSidebar();
+        }
     });
+
+
 
     // ✅ Dropdown sidebar
     document.querySelectorAll('#sidebar .menu-parent').forEach(function (parent) {
