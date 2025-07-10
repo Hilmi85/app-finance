@@ -6,6 +6,9 @@ use App\Http\Controllers\Controller;
 use App\Models\Payable;
 use App\Models\Partner;
 use Illuminate\Support\Carbon;
+use Maatwebsite\Excel\Facades\Excel;
+use App\Exports\IncomeReportExport;
+
 
 class DashboardController extends Controller
 {
@@ -46,5 +49,9 @@ class DashboardController extends Controller
             'months',
             'monthlyIncomes'
         ));
+    }
+    public function exportIncomeReport()
+    {
+        return Excel::download(new IncomeReportExport, 'laporan_pendapatan.xlsx');
     }
 }

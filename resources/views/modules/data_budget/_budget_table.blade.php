@@ -8,12 +8,10 @@
 <!-- Title & Action -->
 <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
     <h2 class="text-xl sm:text-2xl font-bold text-slate-800">Daftar Budget</h2>
-    @if ($type === 'internal')
         <a href="{{ route($user->role->name . '.budgets.create') }}"
            class="inline-flex items-center bg-gray-900 hover:bg-gray-800 text-white px-4 py-2 rounded-full text-sm font-semibold shadow transition">
             <i class="fas fa-plus mr-2 text-xs"></i> Tambah Budget
         </a>
-    @endif
 </div>
 
 <!-- Filter Form -->

@@ -5,12 +5,23 @@ namespace App\Http\Controllers\Modules;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\JournalEntry;
+use App\Exports\JournalEntriesExport;
+use Maatwebsite\Excel\Facades\Excel;
 
 class JournalEntriesController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $entries = JournalEntry::latest()->get();
+        $query = JournalEntry::query();
+
+        if ($search = $request->input('search')) {
+            $query->where('description', 'like', "%{$search}%")
+                ->orWhere('journal_id', 'like', "%{$search}%")
+                ->orWhere('account_id', 'like', "%{$search}%");
+        }
+
+        $entries = $query->latest()->paginate($request->input('per_page', 10));
+
         return view('modules.data_journalentries.entries', compact('entries'));
     }
 
@@ -38,6 +49,10 @@ class JournalEntriesController extends Controller
         return view('modules.data_journalentries.edit', compact('entry'));
     }
 
+    public function export()
+    {
+        return Excel::download(new JournalEntriesExport, 'journal_entries.xlsx');
+    }
 }
 
 

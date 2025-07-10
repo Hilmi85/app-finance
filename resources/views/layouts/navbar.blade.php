@@ -113,9 +113,9 @@
                     <span class="sidebar-label">Budget Internal</span>
                 </a>
 
-                <a href="{{ route($user->role->name . '.budgets.index') }}"
+                <a href="{{ route($user->role->name . '.budgets_external.index') }}"
                 class="py-1 px-2 rounded-md transition-colors duration-200 ease-in-out
-                {{ request()->routeIs($user->role->name . '.budgets.index') ? 'bg-[#1E293B] text-[#3B82F6]' : 'hover:bg-[#1E293B] hover:text-white text-[#6B768C]' }}"
+                {{ request()->routeIs($user->role->name . '.budgets_external.index') ? 'bg-[#1E293B] text-[#3B82F6]' : 'hover:bg-[#1E293B] hover:text-white text-[#6B768C]' }}"
                 title="Budget Eksternal">
                     <i class="fas fa-money-bill-wave text-sm mr-1 ml-1"></i>
                     <span class="sidebar-label">Budget Eksternal</span>

@@ -4,6 +4,7 @@ use App\Http\Controllers\Modules\DashboardController;
 use App\Http\Controllers\Modules\JournalEntriesController;
 use App\Http\Controllers\Modules\TransactionController;
 use App\Http\Controllers\Modules\BudgetController;
+use App\Http\Controllers\Modules\BudgetExternalController;
 use App\Http\Controllers\Modules\ProjectController;
 use App\Http\Controllers\Modules\UserController;
 use App\Http\Controllers\Modules\VendorController;
@@ -21,6 +22,8 @@ use App\Http\Controllers\Modules\PayableController;
 use App\Http\Controllers\Modules\ProjectRequestController;
 use App\Http\Controllers\Modules\SalaryController;
 use App\Http\Controllers\Modules\LoanController;
+use App\Exports\IncomeReportExport;
+use Maatwebsite\Excel\Facades\Excel;
 
 Route::get('/', function () {
     return view('welcome');
@@ -33,6 +36,8 @@ Route::get('/register', [RegisterController::class, 'index'])->name('register');
 
 //admin
 Route::middleware(['web', 'auth', 'is_admin'])->name('admin.')->group(function () {
+    Route::get('/export/income-report', function () {return Excel::download(new IncomeReportExport, 'income-report.xlsx');})->name('report.export');
+    Route::get('/entries/export', [JournalEntriesController::class, 'export'])->name('entries.export');
     Route::get('/admin/dashboard', [DashboardController::class, 'index'])->name('dashboard');
     Route::get('/admin/reports/income', [ReportController::class, 'incomeSummary'])->name('reports.income');
 
@@ -54,10 +59,18 @@ Route::middleware(['web', 'auth', 'is_admin'])->name('admin.')->group(function (
     Route::post('/admin/budgets', [BudgetController::class, 'store'])->name('budgets.store');
     Route::put('/admin/budgets/{id}', [BudgetController::class, 'update'])->name('budgets.update');
     Route::delete('/admin/budgets/{id}', [BudgetController::class, 'destroy'])->name('budgets.destroy');
-Route::post('/admin/budgets', [BudgetController::class, 'store'])->name('budgets.store');
-// Setujui budget (hanya admin)
-Route::post('/admin/budgets/{id}/approve', [BudgetController::class, 'approve'])->name('budgets.approve');
+    Route::post('/admin/budgets', [BudgetController::class, 'store'])->name('budgets.store');
+    Route::post('/admin/budgets/{id}/approve', [BudgetController::class, 'approve'])->name('budgets.approve');
 
+    Route::get('/admin/budgets-external', [BudgetExternalController::class, 'index'])->name('budgets_external.index');
+    Route::get('/admin/budgets-external/create', [BudgetExternalController::class, 'create'])->name('budgets_external.create');
+    Route::get('/admin/budgets-external/{id}/edit', [BudgetExternalController::class, 'edit'])->name('budgets_external.edit');
+    Route::get('/admin/budgets-external/{id}', [BudgetExternalController::class, 'show'])->name('budgets_external.show');
+    Route::post('/admin/budgets-external', [BudgetExternalController::class, 'store'])->name('budgets_external.store');
+    Route::put('/admin/budgets-external/{id}', [BudgetExternalController::class, 'update'])->name('budgets_external.update');
+    Route::delete('/admin/budgets-external/{id}', [BudgetExternalController::class, 'destroy'])->name('budgets_external.destroy');
+    Route::post('/admin/budgets', [BudgetExternalController::class, 'store'])->name('budgets.store');
+    Route::post('/admin/budgets/{id}/approve', [BudgetExternalController::class, 'approve'])->name('budgets.approve');
 
     // PROJECT
     Route::get('/admin/Projects', [ProjectController::class, 'index'])->name('projects.index');

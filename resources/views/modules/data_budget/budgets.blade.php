@@ -8,14 +8,7 @@
         'budgets' => $internalBudgets,
         'type' => 'internal'
     ])
-
-    <h2 class="text-lg font-bold text-slate-800 mt-10 mb-4">Budget Client / Request (Proyek dari Client)</h2>
-
-    @include('modules.data_budget._budget_table', [
-        'budgets' => $clientBudgets,
-        'type' => 'client'
-    ])
-    </div>
+</div>
 
     <div class="mt-16 sm:mt-20 lg:mt-24">
         @include('layouts.footer')

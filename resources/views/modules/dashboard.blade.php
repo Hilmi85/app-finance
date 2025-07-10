@@ -77,10 +77,10 @@ $user = auth()->user();
 
             {{-- Actions --}}
             <div class="mt-6 sm:mt-8 flex flex-col sm:flex-row gap-3 z-10 relative">
-                <button
-                    class="flex-1 py-2 px-4 text-sm font-medium text-[#2563EB] bg-white border border-[#3B82F6] rounded-lg shadow hover:bg-[#EFF6FF] hover:shadow-md transition-all duration-200 flex items-center justify-center gap-2">
-                    <i class="fas fa-receipt text-[#2563EB]"></i> Laporan Pendapatan
-                </button>
+              <a href="{{ route($user->role->name . '.report.export') }}"
+                class="flex-1 py-2 px-4 text-sm font-medium text-[#2563EB] bg-white border border-[#3B82F6] rounded-lg shadow hover:bg-[#EFF6FF] hover:shadow-md transition-all duration-200 flex items-center justify-center gap-2">
+                  <i class="fas fa-file-excel text-[#2563EB]"></i> Laporan Pendapatan
+              </a>
 
                 <a href="{{ route($user->role->name . '.reports.income') }}"
                 class="flex-1 py-2 px-4 text-sm font-medium text-[#DC2626] bg-white border border-[#FCA5A5] rounded-lg shadow hover:bg-[#FEE2E2] hover:shadow-md transition-all duration-200 flex items-center justify-center gap-2">
