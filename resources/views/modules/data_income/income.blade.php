@@ -1,33 +1,54 @@
 @extends('layouts.app')
 
 @section('content')
-    <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-10 mb-20">
-        <h1 class="text-lg sm:text-xl font-semibold mb-6">Income Summary Report</h1>
+<div class="mx-auto max-w-4xl px-6 py-16">
+    <div class="mb-12">
+        <h1 class="text-3xl font-extrabold text-gray-900 tracking-tight leading-snug">
+        Income Summary Report
+        </h1>
+        <p class="text-gray-500 mt-2 text-base">Latest overview of your income performance</p>
+    </div>
 
-        <div class="bg-white shadow rounded-lg p-4 sm:p-6 divide-y divide-slate-200 text-sm sm:text-base">
-            <div class="py-2 flex flex-col sm:flex-row justify-between gap-1 sm:gap-4">
-                <span>Total Paid (Gross Income):</span>
-                <span class="font-bold text-green-600 text-right sm:text-left">Rp {{ number_format($totalPaid, 0, ',', '.') }}</span>
+    <div class="grid gap-6">
+        {{-- Total Paid --}}
+        <div class="bg-white border-l-4 border-green-500 shadow-sm rounded-xl p-6 hover:shadow-md transition">
+            <div class="text-sm text-gray-500 mb-1">Total Paid (Gross)</div>
+            <div class="text-2xl font-semibold text-green-700 tracking-tight">
+                Rp {{ number_format($totalPaid, 0, ',', '.') }}
             </div>
+        </div>
 
-            <div class="py-2 flex flex-col sm:flex-row justify-between gap-1 sm:gap-4">
-                <span>Total Budget Used:</span>
-                <span class="text-right sm:text-left">Rp{{ number_format($totalBudgetUsed, 0, ',', '.') }}</span>
+        {{-- Budget Used --}}
+        <div class="bg-white border-l-4 border-yellow-400 shadow-sm rounded-xl p-6 hover:shadow-md transition">
+            <div class="text-sm text-gray-500 mb-1">Total Budget Used</div>
+            <div class="text-xl font-medium text-gray-800">
+                Rp{{ number_format($totalBudgetUsed, 0, ',', '.') }}
             </div>
+        </div>
 
-            <div class="py-2 flex flex-col sm:flex-row justify-between gap-1 sm:gap-4">
-                <span>Net Income (after Budget):</span>
-                <span class="font-bold text-blue-600 text-right sm:text-left">Rp{{ number_format($netIncome, 0, ',', '.') }}</span>
+        {{-- Net Income --}}
+        <div class="bg-white border-l-4 border-blue-500 shadow-sm rounded-xl p-6 hover:shadow-md transition">
+            <div class="text-sm text-gray-500 mb-1">Net Income (After Budget)</div>
+            <div class="text-2xl font-semibold text-blue-700 tracking-tight">
+                Rp{{ number_format($netIncome, 0, ',', '.') }}
             </div>
+        </div>
 
-            <div class="py-2 flex flex-col sm:flex-row justify-between gap-1 sm:gap-4">
-                <span>Last Payment Received:</span>
-                <span class="text-right sm:text-left">{{ $latestPaidAt ? $latestPaidAt->format('d M Y') : '-' }}</span>
+        {{-- Last Payment --}}
+        <div class="bg-white border-l-4 border-purple-500 shadow-sm rounded-xl p-6 hover:shadow-md transition">
+            <div class="text-sm text-gray-500 mb-1">Last Payment Received</div>
+            <div class="text-base text-gray-700">
+                {{ $latestPaidAt ? $latestPaidAt->format('d M Y') : '-' }}
             </div>
         </div>
     </div>
 
-    <div class="mt-16 sm:mt-20 lg:mt-24">
-        @include('layouts.footer')
+    <div class="mt-10 text-sm text-gray-400 text-center">
+        Report generated on {{ now()->format('d M Y') }}
     </div>
+</div>
+
+<div class="mt-24">
+    @include('layouts.footer')
+</div>
 @endsection
