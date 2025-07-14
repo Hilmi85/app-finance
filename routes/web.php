@@ -36,10 +36,11 @@ Route::get('/register', [RegisterController::class, 'index'])->name('register');
 
 //admin
 Route::middleware(['web', 'auth', 'is_admin'])->name('admin.')->group(function () {
-    Route::get('/export/income-report', function () {return Excel::download(new IncomeReportExport, 'income-report.xlsx');})->name('report.export');
+
+   Route::get('/export/income-report', function () {return Excel::download(new IncomeReportExport, 'income-report.xlsx');})->name('report.export');
     Route::get('/entries/export', [JournalEntriesController::class, 'export'])->name('entries.export');
-    Route::get('/admin/dashboard', [DashboardController::class, 'index'])->name('dashboard');
     Route::get('/admin/reports/income', [ReportController::class, 'incomeSummary'])->name('reports.income');
+    Route::get('/admin/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
     // USER
     Route::get('/admin/users', [UserController::class, 'index'])->name('users.index');
@@ -185,6 +186,9 @@ Route::middleware(['web', 'auth', 'is_admin'])->name('admin.')->group(function (
 //staff
 Route::middleware(['web', 'auth', 'is_staff'])->name('staff.')->group(function () {
     Route::get('/staff/reports/income', [ReportController::class, 'incomeSummary'])->name('reports.income');
+    Route::get('/export/income-report', function () {return Excel::download(new IncomeReportExport, 'income-report.xlsx');})->name('report.export');
+    Route::get('/entries/export', [JournalEntriesController::class, 'export'])->name('entries.export');
+    // Route::get('/admin/reports/income', [ReportController::class, 'incomeSummary'])->name('reports.income');
     Route::get('/staff/dashboard', [DashboardController::class, 'index'])->name('dashboard');
     // USER
     Route::get('/staff/users', [UserController::class, 'index'])->name('users.index');
@@ -204,6 +208,16 @@ Route::middleware(['web', 'auth', 'is_staff'])->name('staff.')->group(function (
     Route::post('/staff/budgets', [BudgetController::class, 'store'])->name('budgets.store');
     Route::put('/staff/budgets/{id}', [BudgetController::class, 'update'])->name('budgets.update');
     Route::delete('/staff/budgets/{id}', [BudgetController::class, 'destroy'])->name('budgets.destroy');
+
+    Route::get('/staff/budgets-external', [BudgetExternalController::class, 'index'])->name('budgets_external.index');
+    Route::get('/staff/budgets-external/create', [BudgetExternalController::class, 'create'])->name('budgets_external.create');
+    Route::get('/staff/budgets-external/{id}/edit', [BudgetExternalController::class, 'edit'])->name('budgets_external.edit');
+    Route::get('/staff/budgets-external/{id}', [BudgetExternalController::class, 'show'])->name('budgets_external.show');
+    Route::post('/staff/budgets-external', [BudgetExternalController::class, 'store'])->name('budgets_external.store');
+    Route::put('/staff/budgets-external/{id}', [BudgetExternalController::class, 'update'])->name('budgets_external.update');
+    Route::delete('/staff/budgets-external/{id}', [BudgetExternalController::class, 'destroy'])->name('budgets_external.destroy');
+    Route::post('/staff/budgets', [BudgetExternalController::class, 'store'])->name('budgets.store');
+    Route::post('/staff/budgets/{id}/approve', [BudgetExternalController::class, 'approve'])->name('budgets.approve');
 
     // PROJECT
     Route::get('/staff/Projects', [ProjectController::class, 'index'])->name('projects.index');

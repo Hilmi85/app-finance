@@ -24,7 +24,7 @@ public function index()
     {
         $request->validate([
             'name'            => 'required|string|max:255',
-            'type'            => 'required|in:supplier,client,mitra',
+            'type'            => 'required|in:vendor,client',
             'contact_person'  => 'nullable|string|max:255',
             'email'           => 'nullable|email|max:255',
             'phone'           => 'nullable|string|max:20',

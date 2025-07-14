@@ -43,18 +43,20 @@
                     </select>
                 </div>
             </div>
-            <div>
-                <label class="block text-sm font-medium text-gray-700 mb-1">Status</label>
-                <div class="relative">
-                    <select name="status"
-                        class="w-full pl-3 pr-4 py-2 border border-gray-300 rounded-lg shadow-sm bg-white focus:ring-blue-500 focus:border-blue-500 transition">
-                        <option value="">-- Pilih Status --</option>
-                        <option value="pending" {{ old('status', $requestData->status) == 'pending' ? 'selected' : '' }}>Pending</option>
-                        <option value="approved" {{ old('status', $requestData->status) == 'approved' ? 'selected' : '' }}>Approved</option>
-                        <option value="rejected" {{ old('status', $requestData->status) == 'rejected' ? 'selected' : '' }}>Rejected</option>
-                    </select>
+            @if($user->role->name === 'admin')
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Status</label>
+                    <div class="relative">
+                        <select name="status"
+                            class="w-full pl-3 pr-4 py-2 border border-gray-300 rounded-lg shadow-sm bg-white focus:ring-blue-500 focus:border-blue-500 transition">
+                            <option value="">-- Pilih Status --</option>
+                            <option value="pending" {{ old('status', $requestData->status) == 'pending' ? 'selected' : '' }}>Pending</option>
+                            <option value="approved" {{ old('status', $requestData->status) == 'approved' ? 'selected' : '' }}>Approved</option>
+                            <option value="rejected" {{ old('status', $requestData->status) == 'rejected' ? 'selected' : '' }}>Rejected</option>
+                        </select>
+                    </div>
                 </div>
-            </div>
+            @endif
             <div>
                 {{-- <label class="block text-sm font-medium text-gray-700 mb-1">Disetujui Oleh</label> --}}
                 <div class="relative">

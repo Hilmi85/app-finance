@@ -100,7 +100,7 @@
                                 <i class="fas fa-trash-alt"></i>
                             </button>
                             </form>
-                            @if($request->status !== 'approved')
+                            @if($request->status !== 'approved' && $user->role->name === 'admin')
                                 <form action="{{ route($user->role->name . '.project_requests.approve', $request->id) }}" method="POST" class="inline">
                                     @csrf
                                     <button type="submit"
