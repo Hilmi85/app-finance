@@ -33,6 +33,6 @@ protected $fillable = [
 public function payable()
 {
     return $this->hasOne(Payable::class);
-}
+}   
 
 }

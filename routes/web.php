@@ -37,8 +37,8 @@ Route::get('/register', [RegisterController::class, 'index'])->name('register');
 //admin
 Route::middleware(['web', 'auth', 'is_admin'])->name('admin.')->group(function () {
 
-   Route::get('/export/income-report', function () {return Excel::download(new IncomeReportExport, 'income-report.xlsx');})->name('report.export');
-    Route::get('/entries/export', [JournalEntriesController::class, 'export'])->name('entries.export');
+    Route::get('admin/export/income-report', function () {return Excel::download(new IncomeReportExport, 'income-report.xlsx');})->name('report.export');
+    Route::get('admin/entries/export', [JournalEntriesController::class, 'export'])->name('entries.export');
     Route::get('/admin/reports/income', [ReportController::class, 'incomeSummary'])->name('reports.income');
     Route::get('/admin/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 

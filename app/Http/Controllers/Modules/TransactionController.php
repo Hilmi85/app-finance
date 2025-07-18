@@ -26,7 +26,7 @@ class TransactionController extends Controller
 public function create()
 {
     $partners = Partner::all();
-    $accounts = Account::all(); // asumsi: kamu sudah punya model Account
+    $accounts = Account::all(); 
 
     return view('modules.data_transaction.create', compact('partners', 'accounts'));
 }

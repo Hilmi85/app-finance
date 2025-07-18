@@ -28,15 +28,14 @@ class Payable extends Model
     {
         return $this->belongsTo(Partner::class, 'partner_id');
     }
-
     public function projectRequest()
-{
-    return $this->belongsTo(ProjectRequest::class);
-}
-public function transaction()
-{
-    return $this->belongsTo(Transaction::class);
-}
+    {
+        return $this->belongsTo(ProjectRequest::class);
+    }
+    public function transaction()
+    {
+        return $this->belongsTo(Transaction::class);
+    }
 
 
 }

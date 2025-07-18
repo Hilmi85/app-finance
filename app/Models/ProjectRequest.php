@@ -41,10 +41,10 @@ class ProjectRequest extends Model
         return $this->hasMany(Budget::class, 'project_request_id');
     }
 
-public function totalPaid()
-{
-    return $this->payables()->where('status', 'paid')->sum('amount');
-}
+    public function totalPaid()
+    {
+        return $this->payables()->where('status', 'paid')->sum('amount');
+    }
 
 
 public function totalBudgetUsed()

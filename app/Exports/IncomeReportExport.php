@@ -5,7 +5,7 @@ namespace App\Exports;
 use App\Models\Payable;
 use Illuminate\Support\Carbon;
 use Maatwebsite\Excel\Concerns\{
-    FromCollection, WithHeadings, WithStyles, WithColumnWidths, WithEvents, ShouldAutoSize
+    FromCollection, WithHeadings, WithStyles, WithEvents, ShouldAutoSize
 };
 use PhpOffice\PhpSpreadsheet\Worksheet\Worksheet;
 use Maatwebsite\Excel\Events\AfterSheet;
