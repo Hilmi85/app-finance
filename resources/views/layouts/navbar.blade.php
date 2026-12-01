@@ -13,10 +13,14 @@
         }">
 
         <div class="flex items-center justify-left mb-5 mt-2 border-gray-700 transition-all duration-300 ease-in-out">
-            {{-- <i class="fas fa-wallet text-xl text-[#1E293B]"></i> --}}
-            <img src="{{ asset('btc.png') }}" alt="Logo" class="w-14 h-14 ml-2 object-contain drop-shadow-lg">
-            <span class="text-2xl font-extrabold text-white sidebar-label sidebar-logo-text transition-all duration-300 ease-in-out font-mono tracking-wide">
-                FINANCIA
+            <div class="sidebar-brand-mark ml-2" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none">
+                    <path d="M4 18.5V11m5 7.5V5.5m5 13v-5m5 5V8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+                    <path d="M3 20.5h18" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+                </svg>
+            </div>
+            <span class="text-lg font-bold text-white sidebar-label sidebar-logo-text transition-all duration-300 ease-in-out tracking-tight">
+                Finance App
             </span>
         </div>
 

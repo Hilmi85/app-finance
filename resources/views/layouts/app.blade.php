@@ -3,8 +3,8 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#f5f7fb">
-    <title>@yield('title', 'Financia')</title>
+    <meta name="theme-color" content="#f2f4ef">
+    <title>@yield('title', 'Finance App')</title>
 
     <!-- CDN Eksternal -->
     <script src="https://cdn.tailwindcss.com"></script>

@@ -110,13 +110,13 @@
                 datasets: [{
                     label: 'Pendapatan',
                     data: {!! json_encode($monthlyIncomes) !!},
-                    borderColor: '#2563eb',
-                    backgroundColor: 'rgba(37, 99, 235, 0.08)',
+                    borderColor: '#315f43',
+                    backgroundColor: 'rgba(49, 95, 67, 0.09)',
                     borderWidth: 2.5,
                     pointRadius: 3,
                     pointHoverRadius: 5,
                     pointBackgroundColor: '#ffffff',
-                    pointBorderColor: '#2563eb',
+                    pointBorderColor: '#315f43',
                     pointBorderWidth: 2,
                     fill: true,
                     tension: 0.35,
@@ -128,7 +128,7 @@
                 plugins: {
                     legend: { display: false },
                     tooltip: {
-                        backgroundColor: '#172033',
+                        backgroundColor: '#173b31',
                         padding: 12,
                         displayColors: false,
                         callbacks: {
@@ -140,14 +140,14 @@
                     x: {
                         grid: { display: false },
                         border: { display: false },
-                        ticks: { color: '#8792a2' },
+                        ticks: { color: '#77867c' },
                     },
                     y: {
                         beginAtZero: true,
                         border: { display: false, dash: [4, 4] },
-                        grid: { color: '#edf1f6' },
+                        grid: { color: '#edf1ec' },
                         ticks: {
-                            color: '#8792a2',
+                            color: '#77867c',
                             callback: (value) => 'Rp ' + Number(value).toLocaleString('id-ID'),
                         },
                     },

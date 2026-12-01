@@ -16,7 +16,7 @@
         </button>
         <div class="topbar-context">
             <span>Ruang kerja</span>
-            <strong>Financia</strong>
+            <strong>Finance App</strong>
         </div>
     </div>
 
