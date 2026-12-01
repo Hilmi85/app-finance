@@ -1,9 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>@yield('title', 'My App')</title>
+    <meta name="theme-color" content="#f5f7fb">
+    <title>@yield('title', 'Financia')</title>
 
     <!-- CDN Eksternal -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -12,32 +13,29 @@
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- Tambahkan ini di head -->
     <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
 
     <!-- CSS Lokal -->
     <link rel="stylesheet" href="{{ asset('css/custom.css') }}">
 </head>
-<body class="bg-[#F9FAFC] text-[#1E293B] min-h-screen flex flex-col">
+<body class="app-shell min-h-screen flex flex-col">
 
     {{-- Header --}}
     @include('layouts.header')
 
-    <div class="flex pt-16">
+    <div class="app-layout flex pt-16">
         {{-- Sidebar --}}
         @include('layouts.navbar')
 
         {{-- Main Content --}}
-<main id="mainContent" class="w-full overflow-x-hidden lg:ml-64 px-4">
+<main id="mainContent" class="w-full min-w-0 flex-1 overflow-x-hidden">
 
             @yield('content')
         </main>
     </div>
 
-    <!-- JS Lokal dan Eksternal -->
+    <!-- JavaScript lokal -->
     <script src="{{ asset('js/custom.js') }}"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
     @stack('scripts')
 
 </body>

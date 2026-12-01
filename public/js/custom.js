@@ -1,116 +1,83 @@
-document.addEventListener("DOMContentLoaded", function () {
-    const sidebarToggle = document.getElementById("sidebarToggle");
-    const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+document.addEventListener("DOMContentLoaded", () => {
     const sidebar = document.getElementById("sidebar");
+    const toggle = document.getElementById("sidebarToggle");
     const mainContent = document.getElementById("mainContent");
-    const topNav = document.getElementById("topNav");
-    const sidebarLabels = sidebar.querySelectorAll(".sidebar-label");
-    const overlay = document.getElementById("sidebarOverlay"); // ✅ ID harus cocok dengan elemen overlay
+    const topbar = document.getElementById("topNav");
+    const overlay = document.getElementById("sidebarOverlay");
+    const mobileQuery = window.matchMedia("(max-width: 768px)");
 
-    function openMobileSidebar() {
-        sidebar.classList.add("mobile-open");
-        overlay?.classList.add("show");
+    const updateDate = () => {
+        const date = document.getElementById("current-time");
+        if (!date) return;
 
-        sidebarLabels.forEach(label => {
-            label.style.display = "inline";
-            label.style.fontSize = "0.75rem";
-            label.style.whiteSpace = "nowrap";
-        });
-    }
+        date.textContent = new Intl.DateTimeFormat("id-ID", {
+            weekday: "long",
+            day: "numeric",
+            month: "long",
+            year: "numeric",
+        }).format(new Date());
+    };
 
-    function closeMobileSidebar() {
+    updateDate();
+    window.setInterval(updateDate, 60_000);
+
+    if (!sidebar || !toggle) return;
+
+    const closeMobileSidebar = () => {
         sidebar.classList.remove("mobile-open");
         overlay?.classList.remove("show");
+        document.body.classList.remove("sidebar-open");
+        toggle.setAttribute("aria-expanded", "false");
+    };
 
-        sidebarLabels.forEach(label => {
-            label.style.display = "none";
-        });
-    }
-
-    function toggleSidebar() {
-        const isMobile = window.innerWidth <= 768;
-
-        if (isMobile) {
-            if (sidebar.classList.contains("mobile-open")) {
-                closeMobileSidebar();
-            } else {
-                openMobileSidebar();
-            }
-        } else {
-            // Mode Desktop
-            sidebar.classList.toggle("collapsed");
-
-            const isCollapsed = sidebar.classList.contains("collapsed");
-
-            if (isCollapsed) {
-                mainContent?.classList.remove("ml-64");
-                mainContent?.classList.add("ml-16");
-                topNav?.classList.remove("ml-64");
-                topNav?.classList.add("shrink");
-
-                sidebarLabels.forEach(label => {
-                    label.style.display = "none";
-                });
-            } else {
-                mainContent?.classList.remove("ml-16");
-                mainContent?.classList.add("ml-64");
-                topNav?.classList.remove("shrink");
-                topNav?.classList.add("ml-64");
-
-                sidebarLabels.forEach(label => {
-                    label.style.display = "inline";
-                    label.style.fontSize = "0.875rem";
-                });
-            }
+    toggle.addEventListener("click", () => {
+        if (mobileQuery.matches) {
+            const isOpen = sidebar.classList.toggle("mobile-open");
+            overlay?.classList.toggle("show", isOpen);
+            document.body.classList.toggle("sidebar-open", isOpen);
+            toggle.setAttribute("aria-expanded", String(isOpen));
+            return;
         }
-    }
 
-    sidebarToggle?.addEventListener("click", toggleSidebar);
-    mobileMenuBtn?.addEventListener("click", toggleSidebar);
-    overlay?.addEventListener("click", closeMobileSidebar); // ✅ klik overlay = tutup sidebar
+        const isCollapsed = sidebar.classList.toggle("collapsed");
+        mainContent?.classList.toggle("sidebar-collapsed", isCollapsed);
+        topbar?.classList.toggle("shrink", isCollapsed);
+        toggle.setAttribute("aria-expanded", String(!isCollapsed));
+    });
 
-    // ✅ Klik luar sidebar (mode mobile) -> auto close
-    document.addEventListener("click", function (event) {
-        const isMobile = window.innerWidth <= 768;
-        const isClickOutside = !sidebar.contains(event.target) &&
-                               !mobileMenuBtn.contains(event.target) &&
-                               !sidebarToggle.contains(event.target);
+    overlay?.addEventListener("click", closeMobileSidebar);
 
-        if (isMobile && sidebar.classList.contains("mobile-open") && isClickOutside) {
+    document.addEventListener("click", (event) => {
+        if (
+            mobileQuery.matches &&
+            sidebar.classList.contains("mobile-open") &&
+            !sidebar.contains(event.target) &&
+            !toggle.contains(event.target)
+        ) {
             closeMobileSidebar();
         }
     });
 
-    // ✅ Klik menu item (mode mobile) -> auto close
-    document.addEventListener("click", function (event) {
-        const isMobile = window.innerWidth <= 768;
-        const isClickOutside = !sidebar.contains(event.target) &&
-                            !mobileMenuBtn.contains(event.target) &&
-                            !sidebarToggle.contains(event.target);
-
-        if (isMobile && sidebar.classList.contains("mobile-open") && isClickOutside) {
+    document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && sidebar.classList.contains("mobile-open")) {
             closeMobileSidebar();
+            toggle.focus();
         }
     });
 
-    // ✅ Dropdown sidebar
-    document.querySelectorAll('#sidebar .menu-parent').forEach(function (parent) {
-        parent.addEventListener('click', function () {
-            parent.classList.toggle('active');
+    sidebar.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", () => {
+            if (mobileQuery.matches) closeMobileSidebar();
         });
     });
-});
 
-// ✅ Logout confirmation
-function confirmLogout() {
-    if (confirm("Apakah Anda yakin ingin logout?")) {
-        document.getElementById('logout-form').submit();
-    }
-}
-
-// ✅ Alpine.js state init
-document.addEventListener('alpine:init', () => {
-    Alpine.store('sidebar', {
-        collapsed: false
+    mobileQuery.addEventListener("change", (event) => {
+        if (!event.matches) closeMobileSidebar();
     });
 });
+
+window.confirmLogout = () => {
+    if (window.confirm("Apakah Anda yakin ingin keluar?")) {
+        document.getElementById("logout-form")?.submit();
+    }
+};

@@ -21,21 +21,20 @@
         </div>
 
     <nav class="flex flex-col px-3 py-2">
-        <span class="mb-3 text-[9px] uppercase">Manajemen Pengguna</span>
+        <span class="mb-3 text-[9px] uppercase">Menu utama</span>
 
         <a href="{{ route($dashboardRoute) }}"
             class="flex items-center md:gap-4 gap-2 px-3 py-2 rounded-md bg-opacity-90 transition-all duration-300 ease-in-out transform origin-left opacity-100 hover:bg-opacity-95 font-bold
             {{ request()->routeIs($dashboardRoute) ? 'text-[#3B82F6] bg-[#1E293B]' : 'text-[#6B768C] hover:bg-[#1E293B] hover:text-white' }}">
             <i class="fas fa-th-large text-lg mr-2 {{ request()->routeIs($dashboardRoute) ? 'text-[#3B82F6]' : '' }}"></i>
             <span class="sidebar-label">Dashboard</span>
-            <span class="ml-auto bg-[#22C55E] text-black text-[10px] font-semibold rounded-full px-2 py-0.5 sidebar-label">New</span>
         </a>
 
         @php
             $menus = [
-                ['icon'=>'retweet', 'label'=>'Transactions', 'route'=>'transactions.index', 'roles'=>['admin','staff']],
-                ['icon'=>'user-shield', 'label'=>'User Roles', 'route'=>'users.index', 'roles'=>['admin']],
-                ['icon'=>'file-invoice', 'label'=>'Audit Logs', 'route'=>'audit_logs.index', 'roles'=>['admin','staff']]
+                ['icon'=>'retweet', 'label'=>'Transaksi', 'route'=>'transactions.index', 'roles'=>['admin','staff']],
+                ['icon'=>'user-shield', 'label'=>'Pengguna', 'route'=>'users.index', 'roles'=>['admin']],
+                ['icon'=>'file-invoice', 'label'=>'Log Aktivitas', 'route'=>'audit_logs.index', 'roles'=>['admin','staff']]
             ];
         @endphp
 
@@ -61,12 +60,12 @@
         @endforeach
 
 
-        <span class="mt-6 mb-2 text-[9px] uppercase">Manajemen Project</span>
+        <span class="mt-6 mb-2 text-[9px] uppercase">Proyek</span>
 
         @php
             $menus2 = [
-                ['icon'=>'box-open', 'label'=>'Projects', 'route'=>'projects.index', 'roles'=>['admin','staff']],
-                ['icon'=>'clipboard-check', 'label'=>'Approvals', 'route'=>'approvals.index', 'roles'=>['admin']],
+                ['icon'=>'box-open', 'label'=>'Daftar Proyek', 'route'=>'projects.index', 'roles'=>['admin','staff']],
+                ['icon'=>'clipboard-check', 'label'=>'Persetujuan', 'route'=>'approvals.index', 'roles'=>['admin']],
             ];
         @endphp
 
@@ -128,7 +127,7 @@
 
         {{-- KEMITRAAN --}}
         @if($user->role && in_array($user->role->name, ['admin','staff']))
-            <span class="mt-6 mb-2 text-[9px] uppercase">Kemitraan</span>
+        <span class="mt-6 mb-2 text-[9px] uppercase">Operasional</span>
 
             <div x-data="{ openKemitraan: {{ request()->routeIs('kemitraan.*') ? 'true' : 'false' }} }" class="relative">
                 <button @click="openKemitraan = !openKemitraan"
@@ -144,7 +143,7 @@
                     </div>
 
                     {{-- Label hanya terlihat jika sidebar tidak collapsed --}}
-                    <span class="sidebar-label">Kemitraan</span>
+                    <span class="sidebar-label">Mitra & tagihan</span>
 
                     {{-- Chevron kanan/bawah: tetap ditampilkan walau sidebar tertutup --}}
                     <i :class="openKemitraan ? 'rotate-90' : ''"
@@ -163,21 +162,21 @@
                        {{ request()->routeIs($user->role->name . '.vendors.index') ? 'bg-[#1E293B] text-[#3B82F6]' : 'hover:bg-[#1E293B] hover:text-white' }}"
                         title="Vendors/Clients">
                         <i class="fas fa-handshake text-sm mr-2 ml-1"></i>
-                        <span class="sidebar-label">Vendor/Clients</span>
+                        <span class="sidebar-label">Vendor & klien</span>
                     </a>
                     <a href="{{ route($user->role->name . '.requests.index') }}"
                     class="py-1 px-2 rounded-md transition
                     {{ request()->routeIs($user->role->name . '.requests.index') ? 'bg-[#1E293B] text-[#3B82F6]' : 'hover:bg-[#1E293B] hover:text-white' }}"
                     title="Project Request">
                         <i class="fas fa-clipboard-list text-sm mr-4 ml-1"></i>
-                        <span class="sidebar-label">Project Request</span>
+                        <span class="sidebar-label">Permintaan proyek</span>
                     </a>
                     <a href="{{ route($user->role->name . '.payables.index') }}"
                     class="py-1 px-2 rounded-md transition
                     {{ request()->routeIs($user->role->name . '.payables.index') ? 'bg-[#1E293B] text-[#3B82F6]' : 'hover:bg-[#1E293B] hover:text-white' }}"
                     title="Payables">
                         <i class="fas fa-file-invoice-dollar text-sm mr-4 ml-1"></i>
-                        <span class="sidebar-label">Billing</span>
+                        <span class="sidebar-label">Tagihan</span>
                     </a>
                     {{-- <a href="{{ route($user->role->name . '.receivables.index') }}"
                     class="py-1 px-2 rounded-md transition
@@ -236,7 +235,7 @@
 
         {{-- JOURNAL --}}
         @if($user->role && in_array($user->role->name, ['admin','staff']))
-            <span class="mt-6 mb-1 text-[9px] uppercase">Pembukuan</span>
+            <span class="mt-6 mb-1 text-[9px] uppercase">Keuangan</span>
 
             <div x-data="{ openJournals: {{ request()->routeIs($user->role->name . '.journals.*') ? 'true' : 'false' }} }" class="relative">
                 <button @click="openJournals = !openJournals"
@@ -253,7 +252,7 @@
                     </div>
 
                     {{-- Label hanya muncul jika sidebar tidak collapsed --}}
-                    <span class="sidebar-label">Journals</span>
+                    <span class="sidebar-label">Jurnal</span>
 
                     {{-- Chevron kanan/bawah --}}
                     <i :class="openJournals ? 'rotate-90' : ''"
@@ -273,14 +272,14 @@
                     {{ request()->routeIs($user->role->name . '.journals.index') ? 'bg-[#1E293B] text-[#3B82F6]' : 'hover:bg-[#1E293B] hover:text-white' }}"
                     title="Journals">
                         <i class="fas fa-book text-sm mr-1 ml-1"></i>
-                        <span class="sidebar-label">Journals</span>
+                        <span class="sidebar-label">Daftar jurnal</span>
                     </a>
                     <a href="{{ route($user->role->name . '.entries.index') }}"
                     class="py-1 px-2 rounded-md transition
                     {{ request()->routeIs($user->role->name . '.entries.index') ? 'bg-[#1E293B] text-[#3B82F6]' : 'hover:bg-[#1E293B] hover:text-white' }}"
                     title="Journal Entries">
                         <i class="fas fa-book text-sm mr-1 ml-1"></i>
-                        <span class="sidebar-label">Journal Entries</span>
+                        <span class="sidebar-label">Entri jurnal</span>
                     </a>
                 </div>
             </div>
@@ -288,19 +287,19 @@
         {{-- END JOURNAL --}}
 
 
-        <span class="mt-6 mb-1 text-[9px] uppercase"> Components</span>
+        <span class="mt-6 mb-1 text-[9px] uppercase">Preferensi</span>
         <a href="{{ route($user->role->name . '.settings') }}"
            class="flex items-center md:gap-4 gap-2 px-3 py-2 rounded-md transition
            {{ request()->routeIs($user->role->name . '.settings') ? 'bg-[#1E293B] text-[#3B82F6]' : ' hover:bg-[#1E293B] hover:text-white' }}">
             <i class="fas fa-cogs text-lg"></i>
-            <span class="sidebar-label">Settings</span>
+            <span class="sidebar-label">Pengaturan</span>
         </a>
 
         <a href="{{ route('logout') }}"
             onclick="event.preventDefault(); confirmLogout();"
             class="flex items-center md:gap-4 gap-2 px-3 py-2 rounded-md hover:bg-[#1E293B] hover:text-white transition">
                 <i class="fas fa-sign-out-alt text-lg"></i>
-                <span class="sidebar-label">Logout</span>
+                <span class="sidebar-label">Keluar</span>
             </a>
 
             <form id="logout-form" action="{{ route('logout') }}" method="POST" class="hidden">
